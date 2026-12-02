@@ -171,6 +171,22 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Novig Fee Mode Toggle (Take Net of Fee vs Make $0 Fee) -->
+            <div id="novigFeeToggleContainer" class="flex items-center justify-between pt-0.5 text-[10.5px] px-0.5">
+                <div class="flex items-center space-x-1 text-slate-400 font-medium">
+                    <span>Novig Mode:</span>
+                    <span id="activeFeeLabel" class="text-amber-300 font-bold">Take (0.03 Pre / 0.06 Live)</span>
+                </div>
+                <div class="inline-flex p-0.5 bg-slate-900 rounded-lg border border-slate-800">
+                    <button id="feeBtnTaker" onclick="setNovigFeeMode('taker')" class="px-2 py-0.5 rounded-md font-bold text-[10px] bg-amber-500 text-slate-950 shadow-xs transition">
+                        💸 Take (Fee)
+                    </button>
+                    <button id="feeBtnMaker" onclick="setNovigFeeMode('maker')" class="px-2 py-0.5 rounded-md font-bold text-[10px] text-slate-400 hover:text-slate-200 transition">
+                        🏷️ Make ($0)
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -305,6 +321,14 @@
                                 <div id="calcHedgeStake" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-black text-amber-400 text-center leading-[1.6]">$265.00</div>
                             </div>
                         </div>
+                        <div class="mt-2">
+                            <label class="block text-[9.5px] font-semibold text-slate-400 mb-1">Hedge Book Fee (Novig):</label>
+                            <select id="calcNovigFee" onchange="calculateArb()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] font-bold text-slate-200 focus:border-emerald-500 focus:outline-none">
+                                <option value="0">No Fee (Retail / Make $0)</option>
+                                <option value="0.03">Novig Pre-Game Take (0.03)</option>
+                                <option value="0.06">Novig Live Take (0.06)</option>
+                            </select>
+                        </div>
                     </div>
 
                     <!-- Payout Summary Card -->
@@ -312,6 +336,10 @@
                         <div class="flex justify-between items-center text-[11px]">
                             <span class="text-slate-400">Total Capital Outlay:</span>
                             <span class="font-bold text-white" id="calcTotalOutlay">$475.00</span>
+                        </div>
+                        <div id="calcFeeRow" class="hidden flex justify-between items-center text-[11px]">
+                            <span class="text-amber-300">Est. Novig Taker Fee:</span>
+                            <span class="font-bold text-amber-400" id="calcFeeAmount">-$0.00</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1 border-t border-slate-900 text-[10px]">
                             <div class="bg-slate-900/90 rounded-lg px-2 py-1 border border-slate-800 flex justify-between items-center">
@@ -363,6 +391,14 @@
                                 <label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Hedge Odds (Short):</label>
                                 <input type="text" id="fbHedgeOdds" value="-330" oninput="calculateFreeBet()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-black text-cyan-400 text-center focus:border-cyan-400 focus:outline-none">
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10.5px] font-semibold text-slate-400 mb-1">Hedge Book Fee (Novig):</label>
+                            <select id="fbNovigFee" onchange="calculateFreeBet()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-slate-200 focus:border-cyan-400 focus:outline-none">
+                                <option value="0">No Fee (Retail / Make $0)</option>
+                                <option value="0.03">Novig Pre-Game Take (0.03)</option>
+                                <option value="0.06">Novig Live Take (0.06)</option>
+                            </select>
                         </div>
                     </div>
 
@@ -618,16 +654,86 @@
         let currentPropCategory = 'ALL';
         let searchQuery = '';
         let showNovigMode = 'retail'; // 'retail' (guaranteed books) or 'all' (includes Novig)
+        let novigFeeMode = localStorage.getItem('oddshub_novig_fee_mode') || 'taker'; // 'taker' or 'maker'
         let currentArbFilter = 'all'; // 'all', 'retail', 'novig'
         let currentCalcTab = 'arb'; // 'arb', 'freebet', 'convert'
         let appData = window.INITIAL_DATA || { matchups: [], arbs: [], props: [] };
 
-        // Odds conversion helper for comparison
+        // Odds conversion & Novig fee helpers
         function americanToDec(p) {
             if (p === null || p === undefined || p === '') return 0;
             const num = parseFloat(String(p).replace('+', ''));
             if (isNaN(num) || num === 0) return 0;
             return num > 0 ? (1 + num / 100) : (1 + 100 / Math.abs(num));
+        }
+
+        function americanToImplied(p) {
+            if (p === null || p === undefined || p === '') return 0;
+            const num = parseFloat(String(p).replace('+', ''));
+            if (isNaN(num) || num === 0) return 0;
+            return num > 0 ? (100 / (num + 100)) : (Math.abs(num) / (Math.abs(num) + 100));
+        }
+
+        function impliedToAmerican(p) {
+            if (!p || p <= 0 || p >= 1) return null;
+            return p >= 0.5 ? -Math.round((100 * p) / (1 - p)) : Math.round((100 * (1 - p)) / p);
+        }
+
+        function isGameLive(commenceTime) {
+            if (!commenceTime) return false;
+            try {
+                const parts = commenceTime.trim().split(/[\s-]+/);
+                const month = parseInt(parts[1], 10);
+                const offset = (month >= 3 && month <= 10) ? 'GMT-0400' : 'GMT-0500';
+                const d = new Date(commenceTime.replace(/-/g, '/') + ' ' + offset);
+                return !isNaN(d.getTime()) && (new Date() > d);
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function getNovigFeeCoeff(isLive) {
+            if (novigFeeMode === 'maker') return 0;
+            return isLive ? 0.06 : 0.03;
+        }
+
+        function getNovigEffectiveImplied(rawPrice, coeff) {
+            const p = americanToImplied(rawPrice);
+            if (!p || !coeff || coeff <= 0) return p;
+            return p + coeff * p * (1 - p);
+        }
+
+        function getNovigEffectivePrice(rawPrice, coeff) {
+            if (rawPrice === null || rawPrice === undefined || rawPrice === '') return rawPrice;
+            if (!coeff || coeff <= 0) return rawPrice;
+            const pEff = getNovigEffectiveImplied(rawPrice, coeff);
+            if (!pEff || pEff <= 0 || pEff >= 1) return rawPrice;
+            return impliedToAmerican(pEff);
+        }
+
+        function computeNovigFee(rawPrice, stake, coeff) {
+            if (!coeff || coeff <= 0 || !stake || stake <= 0) return 0;
+            const p = americanToImplied(rawPrice);
+            if (!p) return 0;
+            return Math.round(coeff * (1 - p) * stake * 100) / 100;
+        }
+
+        function adjustNovigLine(item, coeff) {
+            if (!item || item.book !== 'Novig' || !coeff || coeff <= 0) return item;
+            return {
+                ...item,
+                rawPrice: item.price,
+                price: getNovigEffectivePrice(item.price, coeff),
+                feeCoeff: coeff
+            };
+        }
+
+        function pickBestLine(retailLine, novigLine, coeff) {
+            const adjNovig = adjustNovigLine(novigLine, coeff);
+            if (adjNovig && (!retailLine || americanToDec(adjNovig.price) > americanToDec(retailLine.price))) {
+                return adjNovig;
+            }
+            return retailLine || adjNovig;
         }
 
         // Bookmaker styling & compact 2-3 letter badges
@@ -872,6 +978,7 @@
             // Toggle sub filter visibility & source toggle
             const subFilter = document.getElementById('subFilterBar');
             const sourceToggle = document.getElementById('sourceToggleContainer');
+            const feeToggle = document.getElementById('novigFeeToggleContainer');
             if (tab === 'calc') {
                 subFilter.classList.add('hidden');
             } else {
@@ -879,6 +986,9 @@
                 document.getElementById('marketPillsContainer').style.display = (tab === 'odds') ? 'grid' : 'none';
                 if (sourceToggle) {
                     sourceToggle.style.display = (tab === 'odds') ? 'flex' : 'none';
+                }
+                if (feeToggle) {
+                    feeToggle.style.display = (tab === 'odds' || tab === 'arbs') ? 'flex' : 'none';
                 }
             }
 
@@ -1032,15 +1142,23 @@
             const isNovig = data.book === 'Novig';
             const bookBadge = getBookBadge(data.book);
             const formattedPrice = formatAmericanOdds(data.price);
+            const feeTooltip = (isNovig && data.rawPrice !== undefined && data.rawPrice !== data.price)
+                ? ` title="Novig Raw: ${formatAmericanOdds(data.rawPrice)} → Net: ${formattedPrice} (${data.feeCoeff === 0.06 ? 'Live' : 'Pre-game'} take fee)"`
+                : '';
 
             // Check if Novig offers an edge when in Retail Best mode
             const hasNovigEdge = (showNovigMode === 'retail' && !isNovig && novigAlt && novigAlt.price !== null && (americanToDec(novigAlt.price) > americanToDec(data.price) + 0.001));
-            const novigEdgeBadge = hasNovigEdge ? `<span class="inline-flex items-center text-[7px] font-black px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 leading-none shrink-0" title="Novig Exchange: ${formatAmericanOdds(novigAlt.price)}">⚡${formatAmericanOdds(novigAlt.price)}</span>` : '';
+            const edgeTitle = hasNovigEdge
+                ? ((novigAlt.rawPrice !== undefined && novigAlt.rawPrice !== novigAlt.price)
+                    ? `Novig Raw: ${formatAmericanOdds(novigAlt.rawPrice)} → Net: ${formatAmericanOdds(novigAlt.price)}`
+                    : `Novig Exchange: ${formatAmericanOdds(novigAlt.price)}`)
+                : '';
+            const novigEdgeBadge = hasNovigEdge ? `<span class="inline-flex items-center text-[7px] font-black px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 leading-none shrink-0" title="${edgeTitle}">⚡${formatAmericanOdds(novigAlt.price)}</span>` : '';
             const liqBadge = (isNovig && data.liquidity !== null && data.liquidity !== undefined) ? `<span class="text-[7px] font-bold text-emerald-400 ml-1 tracking-tight shrink-0">Liq $${Math.round(data.liquidity)}</span>` : '';
 
             if (type === 'ml') {
                 return `
-                    <div class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
+                    <div${feeTooltip} class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
                         <div class="flex items-center justify-center space-x-0.5">
                             <span class="text-xs font-black ${isNovig ? 'text-emerald-400' : 'text-white'} leading-none tracking-tight">${formattedPrice}</span>
                         </div>
@@ -1056,7 +1174,7 @@
             if (type === 'spread') {
                 const pointStr = data.point > 0 ? `+${data.point}` : `${data.point}`;
                 return `
-                    <div class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
+                    <div${feeTooltip} class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
                         <div class="flex items-center justify-center space-x-1 leading-none">
                             <span class="text-xs font-bold text-white tracking-tight">${pointStr}</span>
                             ${bookBadge}
@@ -1074,7 +1192,7 @@
                 const prefix = isAway ? 'o' : 'u';
                 const pointStr = `${prefix}${data.point}`;
                 return `
-                    <div class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
+                    <div${feeTooltip} class="h-11 bg-slate-900/90 border ${isNovig ? 'border-emerald-500/50 bg-emerald-950/20' : 'border-slate-700/60'} rounded-xl px-1 flex flex-col items-center justify-center select-none active:scale-95 transition">
                         <div class="flex items-center justify-center space-x-1 leading-none">
                             <span class="text-xs font-bold text-white tracking-tight">${pointStr}</span>
                             ${bookBadge}
@@ -1094,19 +1212,10 @@
             const container = document.getElementById('matchupsContainer');
             let list = appData.matchups || [];
 
-            const now = new Date();
             if (currentSport === 'LIVE') {
-                list = list.filter(m => {
-                    if (!m.commence_time) return false;
-                    const d = new Date(m.commence_time.replace(/-/g, '/') + ' GMT-0400');
-                    return now > d;
-                });
+                list = list.filter(m => isGameLive(m.commence_time));
             } else {
-                list = list.filter(m => {
-                    if (!m.commence_time) return true;
-                    const d = new Date(m.commence_time.replace(/-/g, '/') + ' GMT-0400');
-                    return now <= d;
-                });
+                list = list.filter(m => !m.commence_time || !isGameLive(m.commence_time));
                 if (currentSport !== 'ALL') {
                     list = list.filter(m => m.sport_label === currentSport);
                 }
@@ -1180,18 +1289,27 @@
                 const visibleGolfers = (searchQuery || isExpanded) ? filteredGolfers : filteredGolfers.slice(0, 12);
                 const allBooks = ['DraftKings', 'FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'BetRivers', 'Novig'];
 
+                const outrightCoeff = getNovigFeeCoeff(false);
                 let rowsHtml = '';
                 visibleGolfers.forEach((g, idx) => {
                     const useNovig = (showNovigMode !== 'retail');
-                    const bestPrice = useNovig ? g.best_price : (g.retail_best_price ?? g.best_price);
-                    const bestBook = useNovig ? g.best_book : (g.retail_best_book || g.best_book);
+                    const effNovig = (g.novig_price !== null && g.novig_price !== undefined)
+                        ? getNovigEffectivePrice(g.novig_price, outrightCoeff)
+                        : null;
+                    const retailPrice = g.retail_best_price ?? g.best_price;
+                    const retailBook = g.retail_best_book || g.best_book;
+                    const novigBeatsRetail = (effNovig !== null && americanToDec(effNovig) > americanToDec(retailPrice));
+                    const bestPrice = (useNovig && novigBeatsRetail) ? effNovig : retailPrice;
+                    const bestBook = (useNovig && novigBeatsRetail) ? 'Novig' : retailBook;
                     const isNovigBest = bestBook === 'Novig';
                     const bookComparisons = allBooks
                         .filter(b => g.books && g.books[b] !== undefined)
                         .map(b => {
-                            const p = g.books[b];
+                            const rawP = g.books[b];
+                            const p = (b === 'Novig' && outrightCoeff > 0) ? getNovigEffectivePrice(rawP, outrightCoeff) : rawP;
                             const isBest = p === bestPrice;
-                            return `<div class="flex items-center justify-between bg-slate-950/70 px-2 py-1 rounded border ${isBest ? 'border-emerald-500/40' : 'border-slate-800'}">
+                            const titleAttr = (b === 'Novig' && rawP !== p) ? ` title="Raw: ${formatAmericanOdds(rawP)} → Net: ${formatAmericanOdds(p)}"` : '';
+                            return `<div${titleAttr} class="flex items-center justify-between bg-slate-950/70 px-2 py-1 rounded border ${isBest ? 'border-emerald-500/40' : 'border-slate-800'}">
                                 ${getBookBadge(b)}
                                 <span class="text-[10px] font-bold ${isBest ? 'text-emerald-400' : 'text-slate-300'} ml-1">${formatAmericanOdds(p)}</span>
                             </div>`;
@@ -1247,8 +1365,19 @@
             });
             list.forEach((m) => {
                 const lines = m.best_lines || {};
-                
-                // Select lines based on active mode
+                const gameLive = (currentSport === 'LIVE') || isGameLive(m.commence_time);
+                const feeCoeff = getNovigFeeCoeff(gameLive);
+
+                const novigLines = {
+                    h2h_away: adjustNovigLine(lines.novig_h2h_away, feeCoeff),
+                    h2h_home: adjustNovigLine(lines.novig_h2h_home, feeCoeff),
+                    spread_away: adjustNovigLine(lines.novig_spread_away, feeCoeff),
+                    spread_home: adjustNovigLine(lines.novig_spread_home, feeCoeff),
+                    total_over: adjustNovigLine(lines.novig_total_over, feeCoeff),
+                    total_under: adjustNovigLine(lines.novig_total_under, feeCoeff),
+                };
+
+                // Select lines based on active mode & Novig fee mode
                 const useLines = (showNovigMode === 'retail') ? {
                     h2h_away: lines.retail_h2h_away || lines.h2h_away,
                     h2h_home: lines.retail_h2h_home || lines.h2h_home,
@@ -1256,15 +1385,13 @@
                     spread_home: lines.retail_spread_home || lines.spread_home,
                     total_over: lines.retail_total_over || lines.total_over,
                     total_under: lines.retail_total_under || lines.total_under,
-                } : lines;
-
-                const novigLines = {
-                    h2h_away: lines.novig_h2h_away,
-                    h2h_home: lines.novig_h2h_home,
-                    spread_away: lines.novig_spread_away,
-                    spread_home: lines.novig_spread_home,
-                    total_over: lines.novig_total_over,
-                    total_under: lines.novig_total_under,
+                } : {
+                    h2h_away: pickBestLine(lines.retail_h2h_away, lines.novig_h2h_away, feeCoeff),
+                    h2h_home: pickBestLine(lines.retail_h2h_home, lines.novig_h2h_home, feeCoeff),
+                    spread_away: pickBestLine(lines.retail_spread_away, lines.novig_spread_away, feeCoeff),
+                    spread_home: pickBestLine(lines.retail_spread_home, lines.novig_spread_home, feeCoeff),
+                    total_over: pickBestLine(lines.retail_total_over, lines.novig_total_over, feeCoeff),
+                    total_under: pickBestLine(lines.retail_total_under, lines.novig_total_under, feeCoeff),
                 };
 
                 const hasNovigEdgeAny = (
@@ -1277,12 +1404,12 @@
                 );
 
                 const hasNovigBest = (
-                    lines.h2h_away?.book === 'Novig' || 
-                    lines.h2h_home?.book === 'Novig' || 
-                    lines.spread_away?.book === 'Novig' || 
-                    lines.spread_home?.book === 'Novig' || 
-                    lines.total_over?.book === 'Novig' || 
-                    lines.total_under?.book === 'Novig'
+                    useLines.h2h_away?.book === 'Novig' || 
+                    useLines.h2h_home?.book === 'Novig' || 
+                    useLines.spread_away?.book === 'Novig' || 
+                    useLines.spread_home?.book === 'Novig' || 
+                    useLines.total_over?.book === 'Novig' || 
+                    useLines.total_under?.book === 'Novig'
                 );
 
                 let headerBadge = '';
@@ -1324,11 +1451,11 @@
                         <div class="truncate">DraftKings</div>
                         <div class="truncate">FanDuel</div>
                     `;
-                    const spdNovigAway = getBookMarketData(m, 'spreads', 'Novig', true) || novigLines.spread_away;
+                    const spdNovigAway = adjustNovigLine(getBookMarketData(m, 'spreads', 'Novig', true), feeCoeff) || novigLines.spread_away;
                     const spdDkAway = getBookMarketData(m, 'spreads', 'DraftKings', true);
                     const spdFdAway = getBookMarketData(m, 'spreads', 'FanDuel', true);
 
-                    const spdNovigHome = getBookMarketData(m, 'spreads', 'Novig', false) || novigLines.spread_home;
+                    const spdNovigHome = adjustNovigLine(getBookMarketData(m, 'spreads', 'Novig', false), feeCoeff) || novigLines.spread_home;
                     const spdDkHome = getBookMarketData(m, 'spreads', 'DraftKings', false);
                     const spdFdHome = getBookMarketData(m, 'spreads', 'FanDuel', false);
 
@@ -1346,11 +1473,11 @@
                         <div class="truncate">DraftKings</div>
                         <div class="truncate">FanDuel</div>
                     `;
-                    const totNovigAway = getBookMarketData(m, 'totals', 'Novig', true) || novigLines.total_over;
+                    const totNovigAway = adjustNovigLine(getBookMarketData(m, 'totals', 'Novig', true), feeCoeff) || novigLines.total_over;
                     const totDkAway = getBookMarketData(m, 'totals', 'DraftKings', true);
                     const totFdAway = getBookMarketData(m, 'totals', 'FanDuel', true);
 
-                    const totNovigHome = getBookMarketData(m, 'totals', 'Novig', false) || novigLines.total_under;
+                    const totNovigHome = adjustNovigLine(getBookMarketData(m, 'totals', 'Novig', false), feeCoeff) || novigLines.total_under;
                     const totDkHome = getBookMarketData(m, 'totals', 'DraftKings', false);
                     const totFdHome = getBookMarketData(m, 'totals', 'FanDuel', false);
 
@@ -1368,11 +1495,11 @@
                         <div class="truncate">DraftKings</div>
                         <div class="truncate">FanDuel</div>
                     `;
-                    const mlNovigAway = getBookMarketData(m, 'h2h', 'Novig', true) || novigLines.h2h_away;
+                    const mlNovigAway = adjustNovigLine(getBookMarketData(m, 'h2h', 'Novig', true), feeCoeff) || novigLines.h2h_away;
                     const mlDkAway = getBookMarketData(m, 'h2h', 'DraftKings', true);
                     const mlFdAway = getBookMarketData(m, 'h2h', 'FanDuel', true);
 
-                    const mlNovigHome = getBookMarketData(m, 'h2h', 'Novig', false) || novigLines.h2h_home;
+                    const mlNovigHome = adjustNovigLine(getBookMarketData(m, 'h2h', 'Novig', false), feeCoeff) || novigLines.h2h_home;
                     const mlDkHome = getBookMarketData(m, 'h2h', 'DraftKings', false);
                     const mlFdHome = getBookMarketData(m, 'h2h', 'FanDuel', false);
 
@@ -1456,7 +1583,7 @@
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-800">
-                                        ${renderBookRows(m)}
+                                        ${renderBookRows(m, feeCoeff)}
                                     </tbody>
                                 </table>
                             </div>
@@ -1468,15 +1595,18 @@
             container.innerHTML = html;
         }
 
-        function renderBookRows(m) {
+        function renderBookRows(m, feeCoeff = 0) {
             const markets = m.all_markets || {};
             const allBooks = ['Novig', 'DraftKings', 'FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'BetRivers'];
+            const bestAwayBook = pickBestLine(m.best_lines?.retail_h2h_away, m.best_lines?.novig_h2h_away, feeCoeff)?.book;
+            const bestHomeBook = pickBestLine(m.best_lines?.retail_h2h_home, m.best_lines?.novig_h2h_home, feeCoeff)?.book;
             let rows = '';
 
             allBooks.forEach(b => {
+                const isNovig = b === 'Novig';
                 const h2hList = markets.h2h?.[b] || [];
-                const awayMl = h2hList.find(x => x.outcome === m.away_team)?.price;
-                const homeMl = h2hList.find(x => x.outcome === m.home_team)?.price;
+                const rawAwayMl = h2hList.find(x => x.outcome === m.away_team)?.price;
+                const rawHomeMl = h2hList.find(x => x.outcome === m.home_team)?.price;
 
                 const spreadList = markets.spreads?.[b] || [];
                 const awaySpd = spreadList.find(x => x.outcome === m.away_team);
@@ -1484,7 +1614,11 @@
                 const totalList = markets.totals?.[b] || [];
                 const overTot = totalList.find(x => x.outcome.toLowerCase() === 'over');
 
-                const isNovig = b === 'Novig';
+                const awayMl = isNovig ? getNovigEffectivePrice(rawAwayMl, feeCoeff) : rawAwayMl;
+                const homeMl = isNovig ? getNovigEffectivePrice(rawHomeMl, feeCoeff) : rawHomeMl;
+                const spdPrice = (isNovig && awaySpd) ? getNovigEffectivePrice(awaySpd.price, feeCoeff) : awaySpd?.price;
+                const totPrice = (isNovig && overTot) ? getNovigEffectivePrice(overTot.price, feeCoeff) : overTot?.price;
+                const novigTag = isNovig ? `<span class="text-[8px] font-bold px-1 rounded ${feeCoeff > 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${feeCoeff > 0 ? 'Net' : '0%'}</span>` : '';
 
                 if (awayMl || homeMl || awaySpd || overTot) {
                     rows += `
@@ -1492,11 +1626,12 @@
                             <td class="py-1.5 px-1 font-bold ${isNovig ? 'text-emerald-400' : 'text-slate-300'} flex items-center space-x-1">
                                 ${getBookBadge(b)}
                                 <span>${b}</span>
+                                ${novigTag}
                             </td>
-                            <td class="py-1.5 px-1 ${b === m.best_lines?.h2h_away?.book ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(awayMl)}</td>
-                            <td class="py-1.5 px-1 ${b === m.best_lines?.h2h_home?.book ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(homeMl)}</td>
-                            <td class="py-1.5 px-1 text-slate-300">${awaySpd ? `${awaySpd.point > 0 ? '+' : ''}${awaySpd.point} (${formatAmericanOdds(awaySpd.price)})` : '-'}</td>
-                            <td class="py-1.5 px-1 text-slate-300">${overTot ? `${overTot.point} (${formatAmericanOdds(overTot.price)})` : '-'}</td>
+                            <td class="py-1.5 px-1 ${b === bestAwayBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(awayMl)}</td>
+                            <td class="py-1.5 px-1 ${b === bestHomeBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(homeMl)}</td>
+                            <td class="py-1.5 px-1 text-slate-300">${awaySpd ? `${awaySpd.point > 0 ? '+' : ''}${awaySpd.point} (${formatAmericanOdds(spdPrice)})` : '-'}</td>
+                            <td class="py-1.5 px-1 text-slate-300">${overTot ? `${overTot.point} (${formatAmericanOdds(totPrice)})` : '-'}</td>
                         </tr>
                     `;
                 }
@@ -1557,19 +1692,10 @@
             // Rule: Novig can only be AT MOST ONE side of the bet!
             allList = allList.filter(a => !(a.side_a.book === 'Novig' && a.side_b.book === 'Novig'));
 
-            const now = new Date();
             if (currentSport === 'LIVE') {
-                allList = allList.filter(a => {
-                    if (!a.commence_time) return false;
-                    const d = new Date(a.commence_time.replace(/-/g, '/') + ' GMT-0400');
-                    return now > d;
-                });
+                allList = allList.filter(a => isGameLive(a.commence_time));
             } else {
-                allList = allList.filter(a => {
-                    if (!a.commence_time) return true;
-                    const d = new Date(a.commence_time.replace(/-/g, '/') + ' GMT-0400');
-                    return now <= d;
-                });
+                allList = allList.filter(a => !a.commence_time || !isGameLive(a.commence_time));
                 if (currentSport !== 'ALL') {
                     allList = allList.filter(a => a.sport === currentSport);
                 }
@@ -1599,7 +1725,20 @@
                 });
             }
 
-            allList.sort((a, b) => (parseFloat(b.roi) || 0) - (parseFloat(a.roi) || 0));
+            // Recompute net ROI and hold after Novig taker fee (or 0 in Maker mode)
+            allList = allList.map(a => {
+                const isLive = (currentSport === 'LIVE') || isGameLive(a.commence_time);
+                const cA = a.side_a.book === 'Novig' ? getNovigFeeCoeff(isLive) : 0;
+                const cB = a.side_b.book === 'Novig' ? getNovigFeeCoeff(isLive) : 0;
+                const impA = getNovigEffectiveImplied(a.side_a.price, cA);
+                const impB = getNovigEffectiveImplied(a.side_b.price, cB);
+                const netTotImp = impA + impB;
+                const netRoi = Math.round((1 - netTotImp) * 10000) / 100;
+                const netHold = Math.round(netTotImp * 10000) / 100;
+                return { ...a, _cA: cA, _cB: cB, _isLive: isLive, _netTotImp: netTotImp, _netRoi: netRoi, _netHold: netHold };
+            }).filter(a => a._netTotImp < 1.015);
+
+            allList.sort((a, b) => (parseFloat(b._netRoi) || 0) - (parseFloat(a._netRoi) || 0));
 
             // Count metrics across all filtered arbs
             const totalCount = allList.length;
@@ -1639,15 +1778,24 @@
             list.forEach((arb, idx) => {
                 const p1 = arb.side_a.price;
                 const p2 = arb.side_b.price;
-                const stakes = computeHedge(p1, p2, globalStake);
+                const cA = arb._cA || 0;
+                const cB = arb._cB || 0;
+                const stakes = computeHedge(p1, p2, globalStake, cA, cB);
 
-                const roiClass = arb.roi > 0.5 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
-                const roiLabel = arb.is_middle ? `🎯 MIDDLE SPOT` : (arb.roi > 0 ? `+${arb.roi}% ROI` : `⚡ ${arb.hold}% Low Hold`);
+                const dispRoi = arb._netRoi;
+                const dispHold = arb._netHold;
+                const roiClass = dispRoi > 0.5 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
+                const roiLabel = arb.is_middle ? `🎯 MIDDLE SPOT` : (dispRoi > 0 ? `+${dispRoi}% ROI` : `⚡ ${dispHold}% Low Hold`);
 
                 const isNovigArb = arb.is_novig;
                 const edgeBadge = isNovigArb ? 
                     `<span class="text-[8.5px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 rounded shrink-0">⚡ Novig Hedge</span>` :
                     `<span class="text-[8.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded shrink-0">🏢 Retail Only</span>`;
+
+                const netPillA = cA > 0 ? `<span class="text-[9px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded">Net ${formatAmericanOdds(getNovigEffectivePrice(p1, cA))}</span>` : '';
+                const netPillB = cB > 0 ? `<span class="text-[9px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded">Net ${formatAmericanOdds(getNovigEffectivePrice(p2, cB))}</span>` : '';
+                const feeRowA = cA > 0 ? `<div class="flex justify-between text-[10px] text-amber-300/90 mt-0.5"><span>Est. Fee:</span><strong id="feeA_${idx}" class="text-amber-400 font-bold">-$${stakes.feeA}</strong></div>` : '';
+                const feeRowB = cB > 0 ? `<div class="flex justify-between text-[10px] text-amber-300/90 mt-0.5"><span>Est. Fee:</span><strong id="feeB_${idx}" class="text-amber-400 font-bold">-$${stakes.feeB}</strong></div>` : '';
 
                 html += `
                     <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-3 shadow-sm hover:border-slate-600 transition">
@@ -1680,16 +1828,20 @@
                                     ${(arb.side_a.liquidity !== null && arb.side_a.liquidity !== undefined) ? `<span class="text-[9px] text-emerald-400 font-semibold shrink-0">Liq $${arb.side_a.liquidity}</span>` : ''}
                                 </div>
                                 <div class="text-[11px] font-bold text-slate-200 truncate">${formatOutcomeSchool(arb.side_a)}</div>
-                                <div class="text-sm font-black text-cyan-400 my-0.5">${formatAmericanOdds(arb.side_a.price)}</div>
+                                <div class="flex items-center space-x-1.5 my-0.5">
+                                    <span class="text-sm font-black text-cyan-400">${formatAmericanOdds(arb.side_a.price)}</span>
+                                    ${netPillA}
+                                </div>
                                 
                                 <div class="mt-1.5 pt-1.5 border-t border-slate-800 text-[10px]">
                                     <div class="text-slate-400">Bet Size:</div>
-                                    <input type="number" id="stakeA_${idx}" value="${stakes.stakeA}" oninput="recalcArbCard('${idx}', '${p1}', '${p2}', 'A')"
+                                    <input type="number" id="stakeA_${idx}" value="${stakes.stakeA}" oninput="recalcArbCard('${idx}', ${p1}, ${p2}, 'A', ${cA}, ${cB})"
                                         class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-xs font-bold text-white my-0.5 text-center focus:border-emerald-500 focus:outline-none">
                                     <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                                         <span>Payout:</span>
                                         <strong id="payoutA_${idx}" class="text-emerald-400 font-extrabold">$${stakes.payoutA}</strong>
                                     </div>
+                                    ${feeRowA}
                                 </div>
                             </div>
 
@@ -1703,16 +1855,20 @@
                                     ${(arb.side_b.liquidity !== null && arb.side_b.liquidity !== undefined) ? `<span class="text-[9px] text-emerald-400 font-semibold shrink-0">Liq $${arb.side_b.liquidity}</span>` : ''}
                                 </div>
                                 <div class="text-[11px] font-bold text-slate-200 truncate">${formatOutcomeSchool(arb.side_b)}</div>
-                                <div class="text-sm font-black text-cyan-400 my-0.5">${formatAmericanOdds(arb.side_b.price)}</div>
+                                <div class="flex items-center space-x-1.5 my-0.5">
+                                    <span class="text-sm font-black text-cyan-400">${formatAmericanOdds(arb.side_b.price)}</span>
+                                    ${netPillB}
+                                </div>
                                 
                                 <div class="mt-1.5 pt-1.5 border-t border-slate-800 text-[10px]">
                                     <div class="text-slate-400">Hedge Size:</div>
-                                    <input type="number" id="stakeB_${idx}" value="${stakes.stakeB}" oninput="recalcArbCard('${idx}', '${p1}', '${p2}', 'B')"
+                                    <input type="number" id="stakeB_${idx}" value="${stakes.stakeB}" oninput="recalcArbCard('${idx}', ${p1}, ${p2}, 'B', ${cA}, ${cB})"
                                         class="w-full bg-slate-950 border border-slate-700 rounded px-1.5 py-1 text-xs font-bold text-white my-0.5 text-center focus:border-emerald-500 focus:outline-none">
                                     <div class="flex justify-between text-[10px] text-slate-400 mt-1">
                                         <span>Payout:</span>
                                         <strong id="payoutB_${idx}" class="text-emerald-400 font-extrabold">$${stakes.payoutB}</strong>
                                     </div>
+                                    ${feeRowB}
                                 </div>
                             </div>
                         </div>
@@ -1723,8 +1879,8 @@
                                 ${parseFloat(stakes.profit) >= 0 ? 'Guaranteed Profit:' : 'Hedge Hold Cost:'} <strong class="${parseFloat(stakes.profit) >= 0 ? 'text-emerald-400' : 'text-slate-400'} font-extrabold">${formatProfit(stakes.profit)}</strong>
                             </span>
                             ${isNovigArb ? `
-                                <span class="text-[9.5px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">
-                                    ⚡ Fill Novig First
+                                <span class="text-[9.5px] ${novigFeeMode === 'maker' ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30' : 'text-amber-300 bg-amber-500/10 border-amber-500/30'} font-bold px-2 py-0.5 rounded border">
+                                    ${novigFeeMode === 'maker' ? '🏷️ Make Novig ($0 Fee)' : '⚡ Take Novig (Net of Fee)'}
                                 </span>
                             ` : `
                                 <span class="text-[9.5px] text-emerald-300 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -1746,13 +1902,15 @@
             return `-$${Math.abs(num).toFixed(2)}`;
         }
 
-        function computeHedge(p1, p2, stakeA) {
+        function computeHedge(p1, p2, stakeA, cA = 0, cB = 0) {
             const dec1 = p1 > 0 ? (1 + p1 / 100) : (1 + 100 / Math.abs(p1));
             const dec2 = p2 > 0 ? (1 + p2 / 100) : (1 + 100 / Math.abs(p2));
             const payoutA = stakeA * dec1;
             const stakeB = Math.round((payoutA / dec2) * 100) / 100;
             const payoutB = stakeB * dec2;
-            const totalOutlay = stakeA + stakeB;
+            const feeA = computeNovigFee(p1, stakeA, cA);
+            const feeB = computeNovigFee(p2, stakeB, cB);
+            const totalOutlay = stakeA + stakeB + feeA + feeB;
             const netProfit = Math.round((Math.min(payoutA, payoutB) - totalOutlay) * 100) / 100;
 
             return {
@@ -1760,35 +1918,44 @@
                 stakeB: stakeB.toFixed(2),
                 payoutA: payoutA.toFixed(2),
                 payoutB: payoutB.toFixed(2),
+                feeA: feeA.toFixed(2),
+                feeB: feeB.toFixed(2),
                 profit: netProfit.toFixed(2)
             };
         }
 
-        function recalcArbCard(idx, p1, p2, changedSide) {
+        function recalcArbCard(idx, p1, p2, changedSide, cA = 0, cB = 0) {
             let sA = parseFloat(document.getElementById(`stakeA_${idx}`).value) || 0;
             const dec1 = p1 > 0 ? (1 + p1 / 100) : (1 + 100 / Math.abs(p1));
             const dec2 = p2 > 0 ? (1 + p2 / 100) : (1 + 100 / Math.abs(p2));
 
+            let sB;
+            let payoutA;
+            let payoutB;
             if (changedSide === 'A') {
-                const payoutA = sA * dec1;
-                const sB = Math.round((payoutA / dec2) * 100) / 100;
-                const payoutB = sB * dec2;
+                payoutA = sA * dec1;
+                sB = Math.round((payoutA / dec2) * 100) / 100;
+                payoutB = sB * dec2;
                 document.getElementById(`stakeB_${idx}`).value = sB.toFixed(2);
-                document.getElementById(`payoutA_${idx}`).textContent = `$${payoutA.toFixed(2)}`;
-                document.getElementById(`payoutB_${idx}`).textContent = `$${payoutB.toFixed(2)}`;
-                const profit = Math.round((payoutA - (sA + sB)) * 100) / 100;
-                document.getElementById(`profitBadge_${idx}`).innerHTML = `${profit >= 0 ? 'Guaranteed Profit:' : 'Hedge Hold Cost:'} <strong class="${profit >= 0 ? 'text-emerald-400' : 'text-slate-400'} font-extrabold">${formatProfit(profit)}</strong>`;
             } else {
-                let sB = parseFloat(document.getElementById(`stakeB_${idx}`).value) || 0;
-                const payoutB = sB * dec2;
+                sB = parseFloat(document.getElementById(`stakeB_${idx}`).value) || 0;
+                payoutB = sB * dec2;
                 sA = Math.round((payoutB / dec1) * 100) / 100;
-                const payoutA = sA * dec1;
+                payoutA = sA * dec1;
                 document.getElementById(`stakeA_${idx}`).value = sA.toFixed(2);
-                document.getElementById(`payoutA_${idx}`).textContent = `$${payoutA.toFixed(2)}`;
-                document.getElementById(`payoutB_${idx}`).textContent = `$${payoutB.toFixed(2)}`;
-                const profit = Math.round((payoutB - (sA + sB)) * 100) / 100;
-                document.getElementById(`profitBadge_${idx}`).innerHTML = `${profit >= 0 ? 'Guaranteed Profit:' : 'Hedge Hold Cost:'} <strong class="${profit >= 0 ? 'text-emerald-400' : 'text-slate-400'} font-extrabold">${formatProfit(profit)}</strong>`;
             }
+
+            const feeA = computeNovigFee(p1, sA, cA);
+            const feeB = computeNovigFee(p2, sB, cB);
+            document.getElementById(`payoutA_${idx}`).textContent = `$${payoutA.toFixed(2)}`;
+            document.getElementById(`payoutB_${idx}`).textContent = `$${payoutB.toFixed(2)}`;
+            const feeAEl = document.getElementById(`feeA_${idx}`);
+            if (feeAEl) feeAEl.textContent = `-$${feeA.toFixed(2)}`;
+            const feeBEl = document.getElementById(`feeB_${idx}`);
+            if (feeBEl) feeBEl.textContent = `-$${feeB.toFixed(2)}`;
+
+            const profit = Math.round((Math.min(payoutA, payoutB) - (sA + sB + feeA + feeB)) * 100) / 100;
+            document.getElementById(`profitBadge_${idx}`).innerHTML = `${profit >= 0 ? 'Guaranteed Profit:' : 'Hedge Hold Cost:'} <strong class="${profit >= 0 ? 'text-emerald-400' : 'text-slate-400'} font-extrabold">${formatProfit(profit)}</strong>`;
         }
 
         function updateAllArbStakes(val) {
@@ -1928,6 +2095,35 @@
             }
         }
 
+        function setNovigFeeMode(mode) {
+            novigFeeMode = mode;
+            localStorage.setItem('oddshub_novig_fee_mode', mode);
+            updateNovigFeeButtons();
+            renderAll();
+        }
+
+        function updateNovigFeeButtons() {
+            const btnTaker = document.getElementById('feeBtnTaker');
+            const btnMaker = document.getElementById('feeBtnMaker');
+            const label = document.getElementById('activeFeeLabel');
+            if (!btnTaker || !btnMaker) return;
+            if (novigFeeMode === 'taker') {
+                btnTaker.className = 'px-2 py-0.5 rounded-md font-bold text-[10px] bg-amber-500 text-slate-950 shadow-xs transition';
+                btnMaker.className = 'px-2 py-0.5 rounded-md font-bold text-[10px] text-slate-400 hover:text-slate-200 transition';
+                if (label) {
+                    label.textContent = 'Take (0.03 Pre / 0.06 Live)';
+                    label.className = 'text-amber-300 font-bold';
+                }
+            } else {
+                btnTaker.className = 'px-2 py-0.5 rounded-md font-bold text-[10px] text-slate-400 hover:text-slate-200 transition';
+                btnMaker.className = 'px-2 py-0.5 rounded-md font-bold text-[10px] bg-emerald-500 text-slate-950 shadow-xs transition';
+                if (label) {
+                    label.textContent = 'Make ($0 Fee)';
+                    label.className = 'text-emerald-400 font-bold';
+                }
+            }
+        }
+
         // Calculator Tab Switching
         function switchCalcSubTab(subTab) {
             currentCalcTab = subTab;
@@ -1950,10 +2146,13 @@
             const odds1 = parseFloat(document.getElementById('calcOdds1').value) || 0;
             const odds2 = parseFloat(document.getElementById('calcOdds2').value) || 0;
             const stake1 = parseFloat(document.getElementById('calcStake1').value) || 0;
+            const feeEl = document.getElementById('calcNovigFee');
+            const feeCoeff = feeEl ? (parseFloat(feeEl.value) || 0) : 0;
 
-            const res = computeHedge(odds1, odds2, stake1);
+            const res = computeHedge(odds1, odds2, stake1, 0, feeCoeff);
             const stakeB = parseFloat(res.stakeB) || 0;
-            const totalOutlay = stake1 + stakeB;
+            const feeB = parseFloat(res.feeB) || 0;
+            const totalOutlay = stake1 + stakeB + feeB;
             const payoutA = parseFloat(res.payoutA) || 0;
             const payoutB = parseFloat(res.payoutB) || 0;
             const minPayout = Math.min(payoutA, payoutB);
@@ -1969,6 +2168,17 @@
             if (sumP1) sumP1.textContent = `$${res.payoutA}`;
             const sumP2 = document.getElementById('calcSummaryPayout2');
             if (sumP2) sumP2.textContent = `$${res.payoutB}`;
+
+            const calcFeeRow = document.getElementById('calcFeeRow');
+            const calcFeeAmount = document.getElementById('calcFeeAmount');
+            if (calcFeeRow && calcFeeAmount) {
+                if (feeB > 0) {
+                    calcFeeRow.classList.remove('hidden');
+                    calcFeeAmount.textContent = `-$${feeB.toFixed(2)}`;
+                } else {
+                    calcFeeRow.classList.add('hidden');
+                }
+            }
 
             document.getElementById('calcTotalOutlay').textContent = `$${totalOutlay.toFixed(2)}`;
             document.getElementById('calcGuaranteedPayout').textContent = `$${minPayout.toFixed(2)}`;
@@ -2011,6 +2221,8 @@
             const fbVal = parseFloat(document.getElementById('fbAmount').value) || 0;
             const fbOddsRaw = document.getElementById('fbOdds').value;
             const hedgeOddsRaw = document.getElementById('fbHedgeOdds').value;
+            const fbFeeEl = document.getElementById('fbNovigFee');
+            const fbFeeCoeff = fbFeeEl ? (parseFloat(fbFeeEl.value) || 0) : 0;
 
             const dFb = parseAmericanToDecimal(fbOddsRaw);
             const dH = parseAmericanToDecimal(hedgeOddsRaw);
@@ -2027,17 +2239,19 @@
             // SNR Model: Free Bet payout excludes initial stake
             const winFb = fbVal * (dFb - 1);
             const hedgeStake = Math.round((winFb / dH) * 100) / 100;
-            const profitFbWin = winFb - hedgeStake;
-            const profitHedgeWin = Math.round((hedgeStake * (dH - 1)) * 100) / 100;
+            const feeH = fbFeeCoeff > 0 ? computeNovigFee(hedgeOddsRaw, hedgeStake, fbFeeCoeff) : 0;
+            const profitFbWin = Math.round((winFb - hedgeStake - feeH) * 100) / 100;
+            const profitHedgeWin = Math.round((hedgeStake * (dH - 1) - feeH) * 100) / 100;
             const guaranteedCash = Math.min(profitFbWin, profitHedgeWin);
             const conversionPct = fbVal > 0 ? ((guaranteedCash / fbVal) * 100) : 0;
 
             document.getElementById('fbHedgeStake').textContent = `$${hedgeStake.toFixed(2)}`;
-            document.getElementById('fbGuaranteedCash').textContent = `+$${guaranteedCash.toFixed(2)}`;
+            document.getElementById('fbGuaranteedCash').textContent = `${guaranteedCash >= 0 ? '+' : '-'}$${Math.abs(guaranteedCash).toFixed(2)}`;
             document.getElementById('fbConversionRate').textContent = `${conversionPct.toFixed(1)}%`;
 
-            document.getElementById('fbScenario1').innerHTML = `+$${winFb.toFixed(2)} win - $${hedgeStake.toFixed(2)} hedge = <strong class="text-white">+$${profitFbWin.toFixed(2)}</strong>`;
-            document.getElementById('fbScenario2').innerHTML = `+$${(hedgeStake * dH).toFixed(2)} payout - $${hedgeStake.toFixed(2)} hedge = <strong class="text-white">+$${profitHedgeWin.toFixed(2)}</strong>`;
+            const feeText = feeH > 0 ? ` - $${feeH.toFixed(2)} fee` : '';
+            document.getElementById('fbScenario1').innerHTML = `+$${winFb.toFixed(2)} win - $${hedgeStake.toFixed(2)} hedge${feeText} = <strong class="text-white">${profitFbWin >= 0 ? '+' : '-'}$${Math.abs(profitFbWin).toFixed(2)}</strong>`;
+            document.getElementById('fbScenario2').innerHTML = `+$${(hedgeStake * dH).toFixed(2)} payout - $${hedgeStake.toFixed(2)} hedge${feeText} = <strong class="text-white">${profitHedgeWin >= 0 ? '+' : '-'}$${Math.abs(profitHedgeWin).toFixed(2)}</strong>`;
         }
 
         // Calculator 3: Universal Odds Translator & Payout Simulator
@@ -2379,6 +2593,7 @@ function setLiqFilter(val) {
             }
 
             updateNovigModeButtons();
+            updateNovigFeeButtons();
             updateSportPills();
             renderAll();
             calculateArb();

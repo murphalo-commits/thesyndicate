@@ -854,6 +854,10 @@ def export_mobile_data(odds_data_with_liq, props_data):
                 pass
             return 0.5
 
+        def novig_taker_implied(price, coeff=0.03):
+            p = american_to_implied(price)
+            return p + coeff * p * (1.0 - p)
+
         def sport_to_label(s):
             s_lower = str(s).lower()
             if "wnba" in s_lower: return "WNBA"
@@ -1125,6 +1129,9 @@ def export_mobile_data(odds_data_with_liq, props_data):
                     if tot_imp < 1.015:
                         roi = round((1.0 - tot_imp) * 100, 2)
                         has_novig = (s_a["book"].lower() == "novig" or s_b["book"].lower() == "novig")
+                        imp_a_net = novig_taker_implied(s_a["price"]) if s_a["book"].lower() == "novig" else american_to_implied(s_a["price"])
+                        imp_b_net = novig_taker_implied(s_b["price"]) if s_b["book"].lower() == "novig" else american_to_implied(s_b["price"])
+                        tot_imp_net = imp_a_net + imp_b_net
                         arbs_list.append({
                             "id": arb_id,
                             "sport": ev["sport_label"],
@@ -1132,6 +1139,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                             "market": "Moneyline",
                             "roi": roi,
                             "hold": round(tot_imp * 100, 2),
+                            "net_roi_taker": round((1.0 - tot_imp_net) * 100, 2),
+                            "net_hold_taker": round(tot_imp_net * 100, 2),
                             "commence_time": ev["commence_time"],
                             "is_novig": has_novig,
                             "side_a": {"name": away, "outcome": f"{away} ML", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
@@ -1198,6 +1207,9 @@ def export_mobile_data(odds_data_with_liq, props_data):
                         if tot_imp < 1.015:
                             roi = round((1.0 - tot_imp) * 100, 2)
                             has_novig = (s_a["book"].lower() == "novig" or s_b["book"].lower() == "novig")
+                            imp_a_net = novig_taker_implied(s_a["price"]) if s_a["book"].lower() == "novig" else american_to_implied(s_a["price"])
+                            imp_b_net = novig_taker_implied(s_b["price"]) if s_b["book"].lower() == "novig" else american_to_implied(s_b["price"])
+                            tot_imp_net = imp_a_net + imp_b_net
                             pt_a_str = f"{s_a['point']:+g}"
                             pt_b_str = f"{s_b['point']:+g}"
                             display_pt = abs(h_pt)
@@ -1208,6 +1220,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                                 "market": f"Spread ({display_pt:g})",
                                 "roi": roi,
                                 "hold": round(tot_imp * 100, 2),
+                                "net_roi_taker": round((1.0 - tot_imp_net) * 100, 2),
+                                "net_hold_taker": round(tot_imp_net * 100, 2),
                                 "commence_time": ev["commence_time"],
                                 "is_novig": has_novig,
                                 "side_a": {"name": away, "outcome": f"{away} {pt_a_str}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
@@ -1272,6 +1286,9 @@ def export_mobile_data(odds_data_with_liq, props_data):
                         if tot_imp < 1.015:
                             roi = round((1.0 - tot_imp) * 100, 2)
                             has_novig = (s_a["book"].lower() == "novig" or s_b["book"].lower() == "novig")
+                            imp_a_net = novig_taker_implied(s_a["price"]) if s_a["book"].lower() == "novig" else american_to_implied(s_a["price"])
+                            imp_b_net = novig_taker_implied(s_b["price"]) if s_b["book"].lower() == "novig" else american_to_implied(s_b["price"])
+                            tot_imp_net = imp_a_net + imp_b_net
                             arbs_list.append({
                                 "id": arb_id,
                                 "sport": ev["sport_label"],
@@ -1279,6 +1296,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                                 "market": f"Total ({pt:g})",
                                 "roi": roi,
                                 "hold": round(tot_imp * 100, 2),
+                                "net_roi_taker": round((1.0 - tot_imp_net) * 100, 2),
+                                "net_hold_taker": round(tot_imp_net * 100, 2),
                                 "commence_time": ev["commence_time"],
                                 "is_novig": has_novig,
                                 "side_a": {"name": "Over", "outcome": f"Over {pt:g}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
