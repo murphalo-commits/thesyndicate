@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-08 06:09:30 PM ET",
+  "updated_at": "2026-12-08 06:10:41 PM ET",
   "sports_count": 6,
   "matchups_count": 167,
   "outrights_count": 4,
-  "arbs_count": 167,
+  "arbs_count": 166,
   "props_count": 155,
   "matchups": [
     {
@@ -18,104 +18,104 @@
       "best_lines": {
         "h2h_away": {
           "book": "DraftKings",
-          "price": 120.0,
+          "price": 124.0,
           "liquidity": 0
         },
         "h2h_home": {
-          "book": "Caesars",
-          "price": -105.0,
+          "book": "Novig",
+          "price": -113.0,
           "liquidity": 0
         },
         "spread_away": {
-          "book": "DraftKings",
+          "book": "Novig",
           "point": 1.5,
-          "price": -105.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "spread_home": {
           "book": "Novig",
           "point": -1.5,
-          "price": 104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "total_over": {
           "book": "Novig",
-          "point": 138.5,
-          "price": -113.0,
+          "point": 139.5,
+          "price": -102.0,
           "liquidity": 0
         },
         "total_under": {
           "book": "Novig",
-          "point": 138.5,
-          "price": -102.0,
+          "point": 139.5,
+          "price": 100.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
           "book": "DraftKings",
-          "price": 120.0,
+          "price": 124.0,
           "liquidity": 0
         },
         "retail_h2h_home": {
-          "book": "Caesars",
-          "price": -105.0,
-          "liquidity": 0
-        },
-        "retail_spread_away": {
-          "book": "DraftKings",
-          "point": 1.5,
-          "price": -105.0,
-          "liquidity": 0
-        },
-        "retail_spread_home": {
-          "book": "FanDuel",
-          "point": -1.5,
-          "price": -112.0,
-          "liquidity": 0
-        },
-        "retail_total_over": {
-          "book": "BetRivers",
-          "point": 140.5,
+          "book": "Fanatics",
           "price": -120.0,
           "liquidity": 0
         },
+        "retail_spread_away": {
+          "book": "Caesars",
+          "point": 1.5,
+          "price": -110.0,
+          "liquidity": 0
+        },
+        "retail_spread_home": {
+          "book": "Fanatics",
+          "point": -1.5,
+          "price": -105.0,
+          "liquidity": 0
+        },
+        "retail_total_over": {
+          "book": "FanDuel",
+          "point": 139.5,
+          "price": -110.0,
+          "liquidity": 0
+        },
         "retail_total_under": {
-          "book": "BetRivers",
-          "point": 140.5,
-          "price": -124.0,
+          "book": "FanDuel",
+          "point": 139.5,
+          "price": -120.0,
           "liquidity": 0
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": 106.0,
+          "price": 111.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": -108.0,
+          "price": -113.0,
           "liquidity": 0
         },
         "novig_spread_away": {
           "book": "Novig",
           "point": 1.5,
-          "price": -117.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "novig_spread_home": {
           "book": "Novig",
           "point": -1.5,
-          "price": 104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "novig_total_over": {
           "book": "Novig",
-          "point": 138.5,
-          "price": -113.0,
+          "point": 139.5,
+          "price": -102.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
-          "point": 138.5,
-          "price": -102.0,
+          "point": 139.5,
+          "price": 100.0,
           "liquidity": 0
         }
       },
@@ -125,13 +125,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": "",
-              "price": 106.0,
+              "price": 111.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": "",
-              "price": -108.0,
+              "price": -113.0,
               "liquidity": 0
             }
           ],
@@ -153,13 +153,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": "",
-              "price": 100.0,
+              "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": "",
-              "price": -130.0,
+              "price": -120.0,
               "liquidity": 0
             }
           ],
@@ -167,13 +167,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": "",
-              "price": -125.0,
+              "price": 110.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": "",
-              "price": -105.0,
+              "price": -140.0,
               "liquidity": 0
             }
           ],
@@ -181,13 +181,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": "",
-              "price": -110.0,
+              "price": 102.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": "",
-              "price": -134.0,
+              "price": -152.0,
               "liquidity": 0
             }
           ],
@@ -195,13 +195,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": "",
-              "price": 120.0,
+              "price": 124.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": "",
-              "price": -154.0,
+              "price": -160.0,
               "liquidity": 0
             }
           ]
@@ -211,13 +211,13 @@
             {
               "outcome": "Bucknell Bison",
               "point": 1.5,
-              "price": -117.0,
+              "price": -106.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": -1.5,
-              "price": 104.0,
+              "price": -102.0,
               "liquidity": 0
             }
           ],
@@ -239,26 +239,26 @@
             {
               "outcome": "Bucknell Bison",
               "point": 1.5,
-              "price": -115.0,
+              "price": -125.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
               "point": -1.5,
-              "price": -115.0,
+              "price": -105.0,
               "liquidity": 0
             }
           ],
           "Caesars": [
             {
               "outcome": "Bucknell Bison",
-              "point": -1.5,
+              "point": 1.5,
               "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "UMBC Retrievers",
-              "point": 1.5,
+              "point": -1.5,
               "price": -120.0,
               "liquidity": 0
             }
@@ -267,21 +267,7 @@
             {
               "outcome": "Bucknell Bison",
               "point": 1.5,
-              "price": -134.0,
-              "liquidity": 0
-            },
-            {
-              "outcome": "UMBC Retrievers",
-              "point": -1.5,
-              "price": -114.0,
-              "liquidity": 0
-            }
-          ],
-          "DraftKings": [
-            {
-              "outcome": "Bucknell Bison",
-              "point": 1.5,
-              "price": -105.0,
+              "price": -115.0,
               "liquidity": 0
             },
             {
@@ -290,20 +276,34 @@
               "price": -125.0,
               "liquidity": 0
             }
+          ],
+          "DraftKings": [
+            {
+              "outcome": "Bucknell Bison",
+              "point": 2.5,
+              "price": -120.0,
+              "liquidity": 0
+            },
+            {
+              "outcome": "UMBC Retrievers",
+              "point": -2.5,
+              "price": -110.0,
+              "liquidity": 0
+            }
           ]
         },
         "totals": {
           "Novig": [
             {
               "outcome": "Over",
-              "point": 138.5,
-              "price": -113.0,
+              "point": 139.5,
+              "price": -102.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 138.5,
-              "price": -102.0,
+              "point": 139.5,
+              "price": 100.0,
               "liquidity": 0
             }
           ],
@@ -324,27 +324,27 @@
           "Fanatics": [
             {
               "outcome": "Over",
-              "point": 137.5,
-              "price": -115.0,
+              "point": 138.5,
+              "price": -120.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 137.5,
-              "price": -115.0,
+              "point": 138.5,
+              "price": -110.0,
               "liquidity": 0
             }
           ],
           "Caesars": [
             {
               "outcome": "Over",
-              "point": 137.5,
+              "point": 138.5,
               "price": -120.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 137.5,
+              "point": 138.5,
               "price": -110.0,
               "liquidity": 0
             }
@@ -353,26 +353,26 @@
             {
               "outcome": "Over",
               "point": 140.5,
-              "price": -120.0,
+              "price": -125.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 140.5,
-              "price": -124.0,
+              "price": -120.0,
               "liquidity": 0
             }
           ],
           "DraftKings": [
             {
               "outcome": "Over",
-              "point": 139.5,
+              "point": 138.5,
               "price": -115.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 139.5,
+              "point": 138.5,
               "price": -115.0,
               "liquidity": 0
             }
@@ -409,7 +409,7 @@
         "spread_home": {
           "book": "Novig",
           "point": -11.5,
-          "price": 104.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "total_over": {
@@ -421,7 +421,7 @@
         "total_under": {
           "book": "Novig",
           "point": 157.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -477,7 +477,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -11.5,
-          "price": 104.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -489,7 +489,7 @@
         "novig_total_under": {
           "book": "Novig",
           "point": 157.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         }
       },
@@ -605,7 +605,7 @@
             {
               "outcome": "Houston Cougars",
               "point": -11.5,
-              "price": 104.0,
+              "price": 102.0,
               "liquidity": 0
             }
           ],
@@ -705,7 +705,7 @@
             {
               "outcome": "Under",
               "point": 157.5,
-              "price": -104.0,
+              "price": -102.0,
               "liquidity": 0
             }
           ],
@@ -768,14 +768,14 @@
           "DraftKings": [
             {
               "outcome": "Over",
-              "point": 157.5,
-              "price": -105.0,
+              "point": 156.5,
+              "price": -115.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 157.5,
-              "price": -115.0,
+              "point": 156.5,
+              "price": -105.0,
               "liquidity": 0
             }
           ],
@@ -1246,14 +1246,14 @@
         },
         "total_over": {
           "book": "Novig",
-          "point": 142.5,
-          "price": 104.0,
+          "point": 141.5,
+          "price": -108.0,
           "liquidity": 0
         },
         "total_under": {
           "book": "Novig",
-          "point": 142.5,
-          "price": -106.0,
+          "point": 141.5,
+          "price": 102.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -1296,14 +1296,14 @@
         "novig_spread_home": null,
         "novig_total_over": {
           "book": "Novig",
-          "point": 142.5,
-          "price": 104.0,
+          "point": 141.5,
+          "price": -108.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
-          "point": 142.5,
-          "price": -106.0,
+          "point": 141.5,
+          "price": 102.0,
           "liquidity": 0
         }
       },
@@ -1329,7 +1329,7 @@
             {
               "outcome": "St. John's Red Storm",
               "point": -20.5,
-              "price": -4067.0,
+              "price": -3746.0,
               "liquidity": 0
             },
             {
@@ -1414,14 +1414,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 142.5,
-              "price": 104.0,
+              "point": 141.5,
+              "price": -108.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 142.5,
-              "price": -106.0,
+              "point": 141.5,
+              "price": 102.0,
               "liquidity": 0
             }
           ],
@@ -1546,14 +1546,14 @@
         },
         "total_over": {
           "book": "Novig",
-          "point": 161.5,
-          "price": -104.0,
+          "point": 162.5,
+          "price": 102.0,
           "liquidity": 0
         },
         "total_under": {
           "book": "Novig",
-          "point": 161.5,
-          "price": 102.0,
+          "point": 162.5,
+          "price": -104.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -1579,14 +1579,14 @@
           "liquidity": 0
         },
         "retail_total_over": {
-          "book": "BetMGM",
-          "point": 161.5,
-          "price": -110.0,
+          "book": "Fanatics",
+          "point": 162.5,
+          "price": -105.0,
           "liquidity": 0
         },
         "retail_total_under": {
-          "book": "BetMGM",
-          "point": 161.5,
+          "book": "Caesars",
+          "point": 162.5,
           "price": -110.0,
           "liquidity": 0
         },
@@ -1604,14 +1604,14 @@
         "novig_spread_home": null,
         "novig_total_over": {
           "book": "Novig",
-          "point": 161.5,
-          "price": -104.0,
+          "point": 162.5,
+          "price": 102.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
-          "point": 161.5,
-          "price": 102.0,
+          "point": 162.5,
+          "price": -104.0,
           "liquidity": 0
         }
       },
@@ -1721,13 +1721,13 @@
             {
               "outcome": "Albany Great Danes",
               "point": -6.5,
-              "price": -7592.0,
+              "price": -6567.0,
               "liquidity": 0
             },
             {
               "outcome": "Cornell Big Red",
               "point": 6.5,
-              "price": -12400.0,
+              "price": -99900.0,
               "liquidity": 0
             }
           ],
@@ -1820,14 +1820,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 161.5,
-              "price": -104.0,
+              "point": 162.5,
+              "price": 102.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 161.5,
-              "price": 102.0,
+              "point": 162.5,
+              "price": -104.0,
               "liquidity": 0
             }
           ],
@@ -3139,7 +3139,7 @@
         "spread_home": {
           "book": "Novig",
           "point": -9.5,
-          "price": 102.0,
+          "price": 100.0,
           "liquidity": 0
         },
         "total_over": {
@@ -3201,13 +3201,13 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": 9.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "novig_spread_home": {
           "book": "Novig",
           "point": -9.5,
-          "price": 102.0,
+          "price": 100.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -3329,13 +3329,13 @@
             {
               "outcome": "Boston Univ. Terriers",
               "point": 9.5,
-              "price": -106.0,
+              "price": -104.0,
               "liquidity": 0
             },
             {
               "outcome": "Saint Joseph's Hawks",
               "point": -9.5,
-              "price": 102.0,
+              "price": 100.0,
               "liquidity": 0
             }
           ],
@@ -3535,7 +3535,7 @@
         "spread_away": {
           "book": "Novig",
           "point": 13.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "spread_home": {
@@ -3603,7 +3603,7 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": 13.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "novig_spread_home": {
@@ -3731,7 +3731,7 @@
             {
               "outcome": "Colgate Raiders",
               "point": 13.5,
-              "price": -106.0,
+              "price": -104.0,
               "liquidity": 0
             },
             {
@@ -3801,13 +3801,13 @@
             {
               "outcome": "Colgate Raiders",
               "point": 13.5,
-              "price": -115.0,
+              "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "Syracuse Orange",
               "point": -13.5,
-              "price": -105.0,
+              "price": -110.0,
               "liquidity": 0
             }
           ],
@@ -3845,13 +3845,13 @@
             {
               "outcome": "Over",
               "point": 141.5,
-              "price": -110.0,
+              "price": -105.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 141.5,
-              "price": -110.0,
+              "price": -115.0,
               "liquidity": 0
             }
           ],
@@ -3957,7 +3957,7 @@
         "spread_home": {
           "book": "Novig",
           "point": -4.5,
-          "price": -113.0,
+          "price": -115.0,
           "liquidity": 0
         },
         "total_over": {
@@ -4025,7 +4025,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -4.5,
-          "price": -113.0,
+          "price": -115.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -4147,7 +4147,7 @@
             {
               "outcome": "Columbia Lions",
               "point": -4.5,
-              "price": -113.0,
+              "price": -115.0,
               "liquidity": 0
             },
             {
@@ -4379,7 +4379,7 @@
         "total_over": {
           "book": "Novig",
           "point": 133.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "total_under": {
@@ -4447,7 +4447,7 @@
         "novig_total_over": {
           "book": "Novig",
           "point": 133.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "novig_total_under": {
@@ -4649,7 +4649,7 @@
             {
               "outcome": "Over",
               "point": 133.5,
-              "price": -104.0,
+              "price": -102.0,
               "liquidity": 0
             },
             {
@@ -5027,13 +5027,13 @@
             {
               "outcome": "Over",
               "point": 118.5,
-              "price": -4067.0,
+              "price": -3025.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 118.5,
-              "price": -5456.0,
+              "price": -4900.0,
               "liquidity": 0
             }
           ],
@@ -5153,7 +5153,7 @@
         "spread_home": {
           "book": "Novig",
           "point": -28.5,
-          "price": 102.0,
+          "price": 104.0,
           "liquidity": 0
         },
         "total_over": {
@@ -5221,7 +5221,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -28.5,
-          "price": 102.0,
+          "price": 104.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -5287,7 +5287,7 @@
             {
               "outcome": "George Mason Patriots",
               "point": -28.5,
-              "price": 102.0,
+              "price": 104.0,
               "liquidity": 0
             },
             {
@@ -5496,18 +5496,18 @@
       "best_lines": {
         "h2h_away": {
           "book": "Novig",
-          "price": 3604.0,
+          "price": 3233.0,
           "liquidity": 0
         },
         "h2h_home": {
           "book": "Novig",
-          "price": -4248.0,
+          "price": -3900.0,
           "liquidity": 0
         },
         "spread_away": {
-          "book": "DraftKings",
+          "book": "Novig",
           "point": 22.5,
-          "price": -108.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "spread_home": {
@@ -5525,7 +5525,7 @@
         "total_under": {
           "book": "Novig",
           "point": 142.5,
-          "price": 100.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -5564,18 +5564,18 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": 3604.0,
+          "price": 3233.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": -4248.0,
+          "price": -3900.0,
           "liquidity": 0
         },
         "novig_spread_away": {
           "book": "Novig",
           "point": 22.5,
-          "price": -108.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "novig_spread_home": {
@@ -5593,7 +5593,7 @@
         "novig_total_under": {
           "book": "Novig",
           "point": 142.5,
-          "price": 100.0,
+          "price": 102.0,
           "liquidity": 0
         }
       },
@@ -5603,13 +5603,13 @@
             {
               "outcome": "Hampton Pirates",
               "point": "",
-              "price": 3604.0,
+              "price": 3233.0,
               "liquidity": 0
             },
             {
               "outcome": "Wake Forest Demon Deacons",
               "point": "",
-              "price": -4248.0,
+              "price": -3900.0,
               "liquidity": 0
             }
           ],
@@ -5661,7 +5661,7 @@
             {
               "outcome": "Hampton Pirates",
               "point": 22.5,
-              "price": -108.0,
+              "price": -106.0,
               "liquidity": 0
             },
             {
@@ -5767,7 +5767,7 @@
             {
               "outcome": "Under",
               "point": 142.5,
-              "price": 100.0,
+              "price": 102.0,
               "liquidity": 0
             }
           ],
@@ -5788,13 +5788,13 @@
           "Caesars": [
             {
               "outcome": "Over",
-              "point": 141.5,
+              "point": 142.0,
               "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 141.5,
+              "point": 142.0,
               "price": -110.0,
               "liquidity": 0
             }
@@ -5887,7 +5887,7 @@
         "spread_home": {
           "book": "Novig",
           "point": 11.5,
-          "price": 100.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "total_over": {
@@ -5955,7 +5955,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": 11.5,
-          "price": 100.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -6069,7 +6069,7 @@
             {
               "outcome": "Minnesota Golden Gophers",
               "point": 11.5,
-              "price": 100.0,
+              "price": 102.0,
               "liquidity": 0
             }
           ],
@@ -6249,7 +6249,7 @@
         },
         "h2h_home": {
           "book": "Novig",
-          "price": -5782.0,
+          "price": -5456.0,
           "liquidity": 0
         },
         "spread_away": {
@@ -6317,7 +6317,7 @@
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": -5782.0,
+          "price": -5456.0,
           "liquidity": 0
         },
         "novig_spread_away": {
@@ -6357,7 +6357,7 @@
             {
               "outcome": "Notre Dame Fighting Irish",
               "point": "",
-              "price": -5782.0,
+              "price": -5456.0,
               "liquidity": 0
             }
           ],
@@ -6645,9 +6645,9 @@
           "liquidity": 0
         },
         "total_under": {
-          "book": "BetMGM",
+          "book": "Novig",
           "point": 148.5,
-          "price": -105.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -6715,7 +6715,7 @@
         "novig_total_under": {
           "book": "Novig",
           "point": 148.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         }
       },
@@ -6931,7 +6931,7 @@
             {
               "outcome": "Under",
               "point": 148.5,
-              "price": -106.0,
+              "price": -104.0,
               "liquidity": 0
             }
           ],
@@ -7043,15 +7043,15 @@
           "liquidity": 0
         },
         "spread_away": {
-          "book": "DraftKings",
+          "book": "Novig",
           "point": 4.5,
-          "price": -105.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "spread_home": {
           "book": "Novig",
           "point": -4.5,
-          "price": -104.0,
+          "price": -111.0,
           "liquidity": 0
         },
         "total_over": {
@@ -7113,13 +7113,13 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": 4.5,
-          "price": -113.0,
+          "price": 102.0,
           "liquidity": 0
         },
         "novig_spread_home": {
           "book": "Novig",
           "point": -4.5,
-          "price": -104.0,
+          "price": -111.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -7241,13 +7241,13 @@
             {
               "outcome": "Loyola (MD) Greyhounds",
               "point": 4.5,
-              "price": -113.0,
+              "price": 102.0,
               "liquidity": 0
             },
             {
               "outcome": "Manhattan Jaspers",
               "point": -4.5,
-              "price": -104.0,
+              "price": -111.0,
               "liquidity": 0
             }
           ],
@@ -7520,7 +7520,7 @@
             {
               "outcome": "UConn Huskies",
               "point": -23.5,
-              "price": -5163.0,
+              "price": -4900.0,
               "liquidity": 0
             }
           ],
@@ -7772,9 +7772,9 @@
           "liquidity": 0
         },
         "retail_spread_home": {
-          "book": "Caesars",
+          "book": "BetMGM",
           "point": -2.5,
-          "price": 120.0,
+          "price": 118.0,
           "liquidity": 0
         },
         "retail_total_over": {
@@ -7985,14 +7985,14 @@
           "Caesars": [
             {
               "outcome": "Carolina Hurricanes",
-              "point": -2.5,
-              "price": 120.0,
+              "point": -1.5,
+              "price": -150.0,
               "liquidity": 0
             },
             {
               "outcome": "New York Rangers",
-              "point": 2.5,
-              "price": -140.0,
+              "point": 1.5,
+              "price": 127.0,
               "liquidity": 0
             }
           ],
@@ -8316,13 +8316,13 @@
             {
               "outcome": "Boston Bruins",
               "point": "",
-              "price": 118.0,
+              "price": 120.0,
               "liquidity": 0
             },
             {
               "outcome": "Florida Panthers",
               "point": "",
-              "price": -140.0,
+              "price": -145.0,
               "liquidity": 0
             }
           ],
@@ -9000,12 +9000,12 @@
         "total_under": {
           "book": "Novig",
           "point": 217.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
           "book": "FanDuel",
-          "price": -194.0,
+          "price": -190.0,
           "liquidity": 0
         },
         "retail_h2h_home": {
@@ -9068,7 +9068,7 @@
         "novig_total_under": {
           "book": "Novig",
           "point": 217.5,
-          "price": -104.0,
+          "price": -102.0,
           "liquidity": 0
         }
       },
@@ -9106,13 +9106,13 @@
             {
               "outcome": "Atlanta Hawks",
               "point": "",
-              "price": 162.0,
+              "price": 160.0,
               "liquidity": 0
             },
             {
               "outcome": "Boston Celtics",
               "point": "",
-              "price": -194.0,
+              "price": -190.0,
               "liquidity": 0
             }
           ],
@@ -9292,13 +9292,13 @@
             {
               "outcome": "Over",
               "point": 217.5,
-              "price": -106.0,
+              "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 217.5,
-              "price": -114.0,
+              "price": -110.0,
               "liquidity": 0
             }
           ],
@@ -9312,7 +9312,7 @@
             {
               "outcome": "Under",
               "point": 217.5,
-              "price": -104.0,
+              "price": -102.0,
               "liquidity": 0
             }
           ],
@@ -9382,15 +9382,15 @@
           "liquidity": 0
         },
         "spread_away": {
-          "book": "Novig",
+          "book": "DraftKings",
           "point": 1.5,
-          "price": -144.0,
+          "price": -155.0,
           "liquidity": 0
         },
         "spread_home": {
-          "book": "Novig",
+          "book": "Caesars",
           "point": -1.5,
-          "price": 141.0,
+          "price": 132.0,
           "liquidity": 0
         },
         "total_over": {
@@ -9449,18 +9449,8 @@
           "price": -170.0,
           "liquidity": 0
         },
-        "novig_spread_away": {
-          "book": "Novig",
-          "point": 1.5,
-          "price": -144.0,
-          "liquidity": 0
-        },
-        "novig_spread_home": {
-          "book": "Novig",
-          "point": -1.5,
-          "price": 141.0,
-          "liquidity": 0
-        },
+        "novig_spread_away": null,
+        "novig_spread_home": null,
         "novig_total_over": {
           "book": "Novig",
           "point": 6.5,
@@ -9593,14 +9583,14 @@
           "Novig": [
             {
               "outcome": "Anaheim Ducks",
-              "point": 1.5,
-              "price": -144.0,
+              "point": 4.5,
+              "price": -99900.0,
               "liquidity": 0
             },
             {
               "outcome": "Ottawa Senators",
-              "point": -1.5,
-              "price": 141.0,
+              "point": -4.5,
+              "price": -8991.0,
               "liquidity": 0
             }
           ],
@@ -10626,9 +10616,9 @@
           "liquidity": 0
         },
         "spread_home": {
-          "book": "FanDuel",
+          "book": "Novig",
           "point": -23.5,
-          "price": -110.0,
+          "price": -108.0,
           "liquidity": 0
         },
         "total_over": {
@@ -10696,7 +10686,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -23.5,
-          "price": -111.0,
+          "price": -108.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -10782,7 +10772,7 @@
             {
               "outcome": "Kentucky Wildcats",
               "point": -23.5,
-              "price": -111.0,
+              "price": -108.0,
               "liquidity": 0
             }
           ],
@@ -12524,7 +12514,7 @@
         "retail_spread_home": {
           "book": "BetMGM",
           "point": -38.5,
-          "price": -105.0,
+          "price": -102.0,
           "liquidity": 0
         },
         "retail_total_over": {
@@ -12602,13 +12592,13 @@
             {
               "outcome": "Jackson St Tigers",
               "point": 38.5,
-              "price": -115.0,
+              "price": -118.0,
               "liquidity": 0
             },
             {
               "outcome": "Texas Longhorns",
               "point": -38.5,
-              "price": -105.0,
+              "price": -102.0,
               "liquidity": 0
             }
           ],
@@ -14053,14 +14043,14 @@
         },
         "total_over": {
           "book": "Novig",
-          "point": 139.5,
-          "price": 100.0,
+          "point": 138.5,
+          "price": -108.0,
           "liquidity": 0
         },
         "total_under": {
           "book": "Novig",
-          "point": 139.5,
-          "price": -108.0,
+          "point": 138.5,
+          "price": 102.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -14086,15 +14076,15 @@
           "liquidity": 0
         },
         "retail_total_over": {
-          "book": "BetRivers",
-          "point": 139.5,
-          "price": -113.0,
+          "book": "FanDuel",
+          "point": 138.5,
+          "price": -110.0,
           "liquidity": 0
         },
         "retail_total_under": {
-          "book": "BetRivers",
-          "point": 139.5,
-          "price": -110.0,
+          "book": "BetMGM",
+          "point": 138.5,
+          "price": -105.0,
           "liquidity": 0
         },
         "novig_h2h_away": {
@@ -14121,14 +14111,14 @@
         },
         "novig_total_over": {
           "book": "Novig",
-          "point": 139.5,
-          "price": 100.0,
+          "point": 138.5,
+          "price": -108.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
-          "point": 139.5,
-          "price": -108.0,
+          "point": 138.5,
+          "price": 102.0,
           "liquidity": 0
         }
       },
@@ -14337,14 +14327,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 139.5,
-              "price": 100.0,
+              "point": 138.5,
+              "price": -108.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 139.5,
-              "price": -108.0,
+              "point": 138.5,
+              "price": 102.0,
               "liquidity": 0
             }
           ],
@@ -14393,13 +14383,13 @@
           "Caesars": [
             {
               "outcome": "Over",
-              "point": 139.0,
+              "point": 138.0,
               "price": -110.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 139.0,
+              "point": 138.0,
               "price": -110.0,
               "liquidity": 0
             }
@@ -14408,13 +14398,13 @@
             {
               "outcome": "Over",
               "point": 138.5,
-              "price": -116.0,
+              "price": -111.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 138.5,
-              "price": -105.0,
+              "price": -109.0,
               "liquidity": 0
             }
           ],
@@ -14863,7 +14853,7 @@
       "best_lines": {
         "h2h_away": {
           "book": "Novig",
-          "price": -104.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "h2h_home": {
@@ -14931,7 +14921,7 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": -104.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
@@ -14984,7 +14974,7 @@
             {
               "outcome": "Colorado Avalanche",
               "point": "",
-              "price": -104.0,
+              "price": -106.0,
               "liquidity": 0
             },
             {
@@ -15302,7 +15292,7 @@
         "total_over": {
           "book": "Novig",
           "point": 6.5,
-          "price": 117.0,
+          "price": 120.0,
           "liquidity": 0
         },
         "total_under": {
@@ -15370,7 +15360,7 @@
         "novig_total_over": {
           "book": "Novig",
           "point": 6.5,
-          "price": 117.0,
+          "price": 120.0,
           "liquidity": 0
         },
         "novig_total_under": {
@@ -15600,7 +15590,7 @@
             {
               "outcome": "Over",
               "point": 6.5,
-              "price": 117.0,
+              "price": 120.0,
               "liquidity": 0
             },
             {
@@ -18024,7 +18014,7 @@
         "spread_away": {
           "book": "Novig",
           "point": 1.5,
-          "price": -108.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "spread_home": {
@@ -18092,7 +18082,7 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": 1.5,
-          "price": -108.0,
+          "price": -106.0,
           "liquidity": 0
         },
         "novig_spread_home": {
@@ -18226,7 +18216,7 @@
             {
               "outcome": "North Dakota St Bison",
               "point": 1.5,
-              "price": -108.0,
+              "price": -106.0,
               "liquidity": 0
             }
           ],
@@ -22460,7 +22450,7 @@
             {
               "outcome": "Under",
               "point": 186.5,
-              "price": -99900.0,
+              "price": -49900.0,
               "liquidity": 0
             }
           ],
@@ -22693,14 +22683,14 @@
           "Novig": [
             {
               "outcome": "Pittsburgh Panthers",
-              "point": -13.5,
-              "price": -4067.0,
+              "point": 14.5,
+              "price": -16567.0,
               "liquidity": 0
             },
             {
               "outcome": "West Virginia Mountaineers",
-              "point": 13.5,
-              "price": -1718.0,
+              "point": -14.5,
+              "price": -8991.0,
               "liquidity": 0
             }
           ],
@@ -22779,14 +22769,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 123.5,
-              "price": -2281.0,
+              "point": 157.5,
+              "price": -1718.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 123.5,
-              "price": -5163.0,
+              "point": 157.5,
+              "price": -49900.0,
               "liquidity": 0
             }
           ],
@@ -23005,14 +22995,14 @@
           "Novig": [
             {
               "outcome": "Eastern Illinois Panthers",
-              "point": 14.5,
-              "price": -8991.0,
+              "point": 17.5,
+              "price": -2226.0,
               "liquidity": 0
             },
             {
               "outcome": "UMKC Kangaroos",
-              "point": -14.5,
-              "price": -9900.0,
+              "point": -17.5,
+              "price": -6567.0,
               "liquidity": 0
             }
           ],
@@ -23063,14 +23053,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 147.5,
+              "point": 159.5,
               "price": -8991.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 147.5,
-              "price": -8991.0,
+              "point": 159.5,
+              "price": -99900.0,
               "liquidity": 0
             }
           ],
@@ -23268,7 +23258,7 @@
             {
               "outcome": "Rider Broncs",
               "point": 49.5,
-              "price": -100000.0,
+              "price": -99900.0,
               "liquidity": 0
             }
           ],
@@ -23604,7 +23594,7 @@
             {
               "outcome": "Over",
               "point": 151.5,
-              "price": -3900.0,
+              "price": -8233.0,
               "liquidity": 0
             },
             {
@@ -23808,7 +23798,7 @@
             {
               "outcome": "Kent State Golden Flashes",
               "point": -1.5,
-              "price": -186.0,
+              "price": -190.0,
               "liquidity": 0
             }
           ],
@@ -24415,14 +24405,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 138.5,
-              "price": -471.0,
+              "point": 139.5,
+              "price": -400.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 138.5,
-              "price": -8991.0,
+              "point": 139.5,
+              "price": -6567.0,
               "liquidity": 0
             }
           ],
@@ -24582,19 +24572,19 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -26.5,
-          "price": -115.0,
+          "price": -113.0,
           "liquidity": 0
         },
         "novig_total_over": {
           "book": "Novig",
           "point": 155.5,
-          "price": -144.0,
+          "price": -239.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
           "point": 155.5,
-          "price": -167.0,
+          "price": -170.0,
           "liquidity": 0
         }
       },
@@ -24654,7 +24644,7 @@
             {
               "outcome": "Xavier Musketeers",
               "point": -26.5,
-              "price": -115.0,
+              "price": -113.0,
               "liquidity": 0
             }
           ],
@@ -24720,13 +24710,13 @@
             {
               "outcome": "Over",
               "point": 155.5,
-              "price": -144.0,
+              "price": -239.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 155.5,
-              "price": -167.0,
+              "price": -170.0,
               "liquidity": 0
             }
           ],
@@ -25344,7 +25334,7 @@
         "spread_away": {
           "book": "Novig",
           "point": -4.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "spread_home": {
@@ -25412,7 +25402,7 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": -4.5,
-          "price": -106.0,
+          "price": -104.0,
           "liquidity": 0
         },
         "novig_spread_home": {
@@ -25424,13 +25414,13 @@
         "novig_total_over": {
           "book": "Novig",
           "point": 144.5,
-          "price": -125.0,
+          "price": -120.0,
           "liquidity": 0
         },
         "novig_total_under": {
           "book": "Novig",
           "point": 144.5,
-          "price": -120.0,
+          "price": -115.0,
           "liquidity": 0
         }
       },
@@ -25484,7 +25474,7 @@
             {
               "outcome": "James Madison Dukes",
               "point": -4.5,
-              "price": -106.0,
+              "price": -104.0,
               "liquidity": 0
             },
             {
@@ -25556,13 +25546,13 @@
             {
               "outcome": "Over",
               "point": 144.5,
-              "price": -125.0,
+              "price": -120.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 144.5,
-              "price": -120.0,
+              "price": -115.0,
               "liquidity": 0
             }
           ],
@@ -25713,10 +25703,30 @@
           "price": -125.0,
           "liquidity": 0
         },
-        "novig_spread_away": null,
-        "novig_spread_home": null,
-        "novig_total_over": null,
-        "novig_total_under": null
+        "novig_spread_away": {
+          "book": "Novig",
+          "point": 1.5,
+          "price": -102.0,
+          "liquidity": 0
+        },
+        "novig_spread_home": {
+          "book": "Novig",
+          "point": -1.5,
+          "price": -125.0,
+          "liquidity": 0
+        },
+        "novig_total_over": {
+          "book": "Novig",
+          "point": 143.5,
+          "price": -245.0,
+          "liquidity": 0
+        },
+        "novig_total_under": {
+          "book": "Novig",
+          "point": 143.5,
+          "price": -199.0,
+          "liquidity": 0
+        }
       },
       "all_markets": {
         "h2h": {
@@ -25767,14 +25777,14 @@
           "Novig": [
             {
               "outcome": "Massachusetts Minutemen",
-              "point": -2.5,
-              "price": 100.0,
+              "point": -1.5,
+              "price": -125.0,
               "liquidity": 0
             },
             {
               "outcome": "Western Michigan Broncos",
-              "point": 2.5,
-              "price": -117.0,
+              "point": 1.5,
+              "price": -102.0,
               "liquidity": 0
             }
           ],
@@ -25839,14 +25849,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 139.5,
-              "price": -471.0,
+              "point": 143.5,
+              "price": -245.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 139.5,
-              "price": -7592.0,
+              "point": 143.5,
+              "price": -199.0,
               "liquidity": 0
             }
           ],
@@ -25936,9 +25946,9 @@
           "liquidity": 0
         },
         "spread_home": {
-          "book": "FanDuel",
+          "book": "Novig",
           "point": -3.5,
-          "price": -106.0,
+          "price": 111.0,
           "liquidity": 0
         },
         "total_over": {
@@ -25997,8 +26007,18 @@
           "price": -156.0,
           "liquidity": 0
         },
-        "novig_spread_away": null,
-        "novig_spread_home": null,
+        "novig_spread_away": {
+          "book": "Novig",
+          "point": 3.5,
+          "price": -122.0,
+          "liquidity": 0
+        },
+        "novig_spread_home": {
+          "book": "Novig",
+          "point": -3.5,
+          "price": 111.0,
+          "liquidity": 0
+        },
         "novig_total_over": null,
         "novig_total_under": null
       },
@@ -26051,14 +26071,14 @@
           "Novig": [
             {
               "outcome": "North Dakota Fighting Hawks",
-              "point": 1.5,
-              "price": -106.0,
+              "point": 3.5,
+              "price": -122.0,
               "liquidity": 0
             },
             {
               "outcome": "SIU-Edwardsville Cougars",
-              "point": -1.5,
-              "price": -156.0,
+              "point": -3.5,
+              "price": 111.0,
               "liquidity": 0
             }
           ],
@@ -26110,13 +26130,13 @@
             {
               "outcome": "Over",
               "point": 140.5,
-              "price": -212.0,
+              "price": -217.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
               "point": 140.5,
-              "price": -217.0,
+              "price": -186.0,
               "liquidity": 0
             }
           ],
@@ -26256,19 +26276,19 @@
         "novig_spread_away": {
           "book": "Novig",
           "point": -1.5,
-          "price": -144.0,
+          "price": -135.0,
           "liquidity": 0
         },
         "novig_spread_home": {
           "book": "Novig",
           "point": 1.5,
-          "price": -133.0,
+          "price": -125.0,
           "liquidity": 0
         },
         "novig_total_over": {
           "book": "Novig",
           "point": 161.5,
-          "price": -122.0,
+          "price": -127.0,
           "liquidity": 0
         },
         "novig_total_under": {
@@ -26328,13 +26348,13 @@
             {
               "outcome": "Siena Saints",
               "point": 1.5,
-              "price": -133.0,
+              "price": -125.0,
               "liquidity": 0
             },
             {
               "outcome": "St. Bonaventure Bonnies",
               "point": -1.5,
-              "price": -144.0,
+              "price": -135.0,
               "liquidity": 0
             }
           ],
@@ -26386,7 +26406,7 @@
             {
               "outcome": "Over",
               "point": 161.5,
-              "price": -122.0,
+              "price": -127.0,
               "liquidity": 0
             },
             {
@@ -26538,7 +26558,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -3.5,
-          "price": -135.0,
+          "price": -130.0,
           "liquidity": 0
         },
         "novig_total_over": null,
@@ -26608,7 +26628,7 @@
             {
               "outcome": "New Haven Chargers",
               "point": -3.5,
-              "price": -135.0,
+              "price": -130.0,
               "liquidity": 0
             },
             {
@@ -27237,14 +27257,14 @@
           "Novig": [
             {
               "outcome": "Campbell Fighting Camels",
-              "point": 29.5,
-              "price": -99900.0,
+              "point": 1.5,
+              "price": -1150.0,
               "liquidity": 0
             },
             {
               "outcome": "Davidson Wildcats",
-              "point": -29.5,
-              "price": -8991.0,
+              "point": -1.5,
+              "price": -953.0,
               "liquidity": 0
             }
           ],
@@ -27309,14 +27329,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 157.5,
-              "price": -2028.0,
+              "point": 133.5,
+              "price": -953.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 157.5,
-              "price": -99900.0,
+              "point": 133.5,
+              "price": -1718.0,
               "liquidity": 0
             }
           ],
@@ -27522,13 +27542,13 @@
             {
               "outcome": "North Alabama Lions",
               "point": -7.5,
-              "price": -6567.0,
+              "price": -5782.0,
               "liquidity": 0
             },
             {
               "outcome": "Tenn-Martin Skyhawks",
               "point": 7.5,
-              "price": -99900.0,
+              "price": -1329.0,
               "liquidity": 0
             }
           ],
@@ -27565,14 +27585,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 163.5,
+              "point": 168.5,
               "price": -99900.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 163.5,
-              "price": -16567.0,
+              "point": 168.5,
+              "price": -33233.0,
               "liquidity": 0
             }
           ],
@@ -28393,14 +28413,14 @@
           "Novig": [
             {
               "outcome": "Duquesne Dukes",
-              "point": -27.5,
-              "price": -4900.0,
+              "point": -3.5,
+              "price": -2400.0,
               "liquidity": 0
             },
             {
               "outcome": "Robert Morris Colonials",
-              "point": 27.5,
-              "price": -99900.0,
+              "point": 3.5,
+              "price": -4445.0,
               "liquidity": 0
             }
           ],
@@ -28451,14 +28471,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 149.5,
+              "point": 154.5,
               "price": -99900.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 149.5,
-              "price": -16567.0,
+              "point": 154.5,
+              "price": -33233.0,
               "liquidity": 0
             }
           ],
@@ -28504,8 +28524,8 @@
       "commence_time": "2026-12-09 08:30:00 PM",
       "best_lines": {
         "h2h_away": {
-          "book": "FanDuel",
-          "price": -172.0,
+          "book": "Novig",
+          "price": -170.0,
           "liquidity": 0
         },
         "h2h_home": {
@@ -28573,7 +28593,7 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": -174.0,
+          "price": -170.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
@@ -28598,7 +28618,7 @@
             {
               "outcome": "Michigan St Spartans",
               "point": "",
-              "price": -174.0,
+              "price": -170.0,
               "liquidity": 0
             }
           ],
@@ -28663,14 +28683,14 @@
           "Novig": [
             {
               "outcome": "Maryland Terrapins",
-              "point": -15.5,
-              "price": -1567.0,
+              "point": -7.5,
+              "price": -1718.0,
               "liquidity": 0
             },
             {
               "outcome": "Michigan St Spartans",
-              "point": 15.5,
-              "price": -11011.0,
+              "point": 7.5,
+              "price": -99900.0,
               "liquidity": 0
             }
           ],
@@ -28722,7 +28742,7 @@
             {
               "outcome": "Over",
               "point": 133.5,
-              "price": -7043.0,
+              "price": -6150.0,
               "liquidity": 0
             },
             {
@@ -28977,13 +28997,13 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 154.5,
-              "price": -5782.0,
+              "point": 163.5,
+              "price": -1718.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 154.5,
+              "point": 163.5,
               "price": -99900.0,
               "liquidity": 0
             }
@@ -29219,14 +29239,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 184.5,
-              "price": -49900.0,
+              "point": 179.5,
+              "price": -99900.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 184.5,
-              "price": -33233.0,
+              "point": 179.5,
+              "price": -16567.0,
               "liquidity": 0
             }
           ],
@@ -29461,14 +29481,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 146.5,
-              "price": -3900.0,
+              "point": 134.5,
+              "price": -113.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 146.5,
-              "price": -49900.0,
+              "point": 134.5,
+              "price": -115.0,
               "liquidity": 0
             }
           ],
@@ -29591,8 +29611,18 @@
           "price": -186.0,
           "liquidity": 0
         },
-        "novig_spread_away": null,
-        "novig_spread_home": null,
+        "novig_spread_away": {
+          "book": "Novig",
+          "point": 1.5,
+          "price": -144.0,
+          "liquidity": 0
+        },
+        "novig_spread_home": {
+          "book": "Novig",
+          "point": -1.5,
+          "price": 120.0,
+          "liquidity": 0
+        },
         "novig_total_over": {
           "book": "Novig",
           "point": 6.5,
@@ -29725,14 +29755,14 @@
           "Novig": [
             {
               "outcome": "Los Angeles Kings",
-              "point": -3.5,
-              "price": -186.0,
+              "point": -1.5,
+              "price": 120.0,
               "liquidity": 0
             },
             {
               "outcome": "San Jose Sharks",
-              "point": 3.5,
-              "price": -852.0,
+              "point": 1.5,
+              "price": -144.0,
               "liquidity": 0
             }
           ],
@@ -30162,7 +30192,7 @@
             {
               "outcome": "Over",
               "point": 150.5,
-              "price": -4067.0,
+              "price": -4248.0,
               "liquidity": 0
             },
             {
@@ -30252,9 +30282,9 @@
           "liquidity": 0
         },
         "spread_away": {
-          "book": "Fanatics",
+          "book": "BetRivers",
           "point": 13.5,
-          "price": -115.0,
+          "price": -103.0,
           "liquidity": 0
         },
         "spread_home": {
@@ -30286,9 +30316,9 @@
           "liquidity": 0
         },
         "retail_spread_away": {
-          "book": "Fanatics",
+          "book": "BetRivers",
           "point": 13.5,
-          "price": -115.0,
+          "price": -103.0,
           "liquidity": 0
         },
         "retail_spread_home": {
@@ -30381,20 +30411,34 @@
               "price": -1100.0,
               "liquidity": 0
             }
+          ],
+          "BetRivers": [
+            {
+              "outcome": "Loyola Marymount Lions",
+              "point": "",
+              "price": 700.0,
+              "liquidity": 0
+            },
+            {
+              "outcome": "Nevada Wolf Pack",
+              "point": "",
+              "price": -1250.0,
+              "liquidity": 0
+            }
           ]
         },
         "spreads": {
           "Novig": [
             {
               "outcome": "Loyola Marymount Lions",
-              "point": 30.5,
-              "price": -99900.0,
+              "point": 35.5,
+              "price": -12400.0,
               "liquidity": 0
             },
             {
               "outcome": "Nevada Wolf Pack",
-              "point": -30.5,
-              "price": -7043.0,
+              "point": -35.5,
+              "price": -4900.0,
               "liquidity": 0
             }
           ],
@@ -30437,6 +30481,20 @@
               "outcome": "Nevada Wolf Pack",
               "point": -14.5,
               "price": -103.0,
+              "liquidity": 0
+            }
+          ],
+          "BetRivers": [
+            {
+              "outcome": "Loyola Marymount Lions",
+              "point": 13.5,
+              "price": -103.0,
+              "liquidity": 0
+            },
+            {
+              "outcome": "Nevada Wolf Pack",
+              "point": -13.5,
+              "price": -121.0,
               "liquidity": 0
             }
           ]
@@ -30509,6 +30567,20 @@
               "outcome": "Under",
               "point": 147.5,
               "price": -110.0,
+              "liquidity": 0
+            }
+          ],
+          "BetRivers": [
+            {
+              "outcome": "Over",
+              "point": 147.5,
+              "price": -109.0,
+              "liquidity": 0
+            },
+            {
+              "outcome": "Under",
+              "point": 147.5,
+              "price": -113.0,
               "liquidity": 0
             }
           ]
@@ -30715,14 +30787,14 @@
           "Novig": [
             {
               "outcome": "Over",
-              "point": 164.5,
-              "price": -8991.0,
+              "point": 159.5,
+              "price": -5163.0,
               "liquidity": 0
             },
             {
               "outcome": "Under",
-              "point": 164.5,
-              "price": -99900.0,
+              "point": 159.5,
+              "price": -3900.0,
               "liquidity": 0
             }
           ],
@@ -31214,7 +31286,7 @@
         "total_under": {
           "book": "Novig",
           "point": 37.5,
-          "price": -108.0,
+          "price": -111.0,
           "liquidity": 0
         },
         "retail_h2h_away": {
@@ -31282,7 +31354,7 @@
         "novig_total_under": {
           "book": "Novig",
           "point": 37.5,
-          "price": -108.0,
+          "price": -111.0,
           "liquidity": 0
         }
       },
@@ -31568,7 +31640,7 @@
             {
               "outcome": "Under",
               "point": 37.5,
-              "price": -108.0,
+              "price": -111.0,
               "liquidity": 0
             }
           ],
@@ -39232,7 +39304,7 @@
             {
               "outcome": "Under",
               "point": 63.5,
-              "price": -33233.0,
+              "price": -99900.0,
               "liquidity": 0
             }
           ],
@@ -40390,8 +40462,8 @@
       "commence_time": "2026-12-19 05:00:00 PM",
       "best_lines": {
         "h2h_away": {
-          "book": "DraftKings",
-          "price": -383.0,
+          "book": "Novig",
+          "price": -376.0,
           "liquidity": 0
         },
         "h2h_home": {
@@ -40459,7 +40531,7 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": -413.0,
+          "price": -376.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
@@ -40526,7 +40598,7 @@
             {
               "outcome": "Seattle Seahawks",
               "point": "",
-              "price": -413.0,
+              "price": -376.0,
               "liquidity": 0
             }
           ],
@@ -40788,7 +40860,7 @@
         "novig_spread_home": {
           "book": "Novig",
           "point": -6.5,
-          "price": -125.0,
+          "price": -122.0,
           "liquidity": 0
         },
         "novig_total_over": {
@@ -40966,7 +41038,7 @@
             {
               "outcome": "Miami Hurricanes",
               "point": -6.5,
-              "price": -125.0,
+              "price": -122.0,
               "liquidity": 0
             },
             {
@@ -41081,8 +41153,8 @@
           "liquidity": 0
         },
         "h2h_home": {
-          "book": "Novig",
-          "price": -122.0,
+          "book": "DraftKings",
+          "price": -123.0,
           "liquidity": 0
         },
         "spread_away": {
@@ -41150,7 +41222,7 @@
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": -122.0,
+          "price": -125.0,
           "liquidity": 0
         },
         "novig_spread_away": null,
@@ -41206,7 +41278,7 @@
             {
               "outcome": "Buffalo Bills",
               "point": "",
-              "price": -122.0,
+              "price": -125.0,
               "liquidity": 0
             },
             {
@@ -42143,7 +42215,7 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": 120.0,
+          "price": 127.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
@@ -42204,7 +42276,7 @@
             {
               "outcome": "Baltimore Ravens",
               "point": "",
-              "price": 120.0,
+              "price": 127.0,
               "liquidity": 0
             },
             {
@@ -42772,7 +42844,7 @@
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": -160.0,
+          "price": -150.0,
           "liquidity": 0
         },
         "novig_spread_away": null,
@@ -42834,7 +42906,7 @@
             {
               "outcome": "New York Giants",
               "point": "",
-              "price": -160.0,
+              "price": -150.0,
               "liquidity": 0
             }
           ],
@@ -44961,7 +45033,7 @@
         },
         "novig_h2h_away": {
           "book": "Novig",
-          "price": -245.0,
+          "price": -239.0,
           "liquidity": 0
         },
         "novig_h2h_home": {
@@ -45022,7 +45094,7 @@
             {
               "outcome": "Denver Broncos",
               "point": "",
-              "price": -245.0,
+              "price": -239.0,
               "liquidity": 0
             },
             {
@@ -46640,7 +46712,7 @@
         },
         "novig_h2h_home": {
           "book": "Novig",
-          "price": 127.0,
+          "price": 122.0,
           "liquidity": 0
         },
         "novig_spread_away": null,
@@ -46698,7 +46770,7 @@
             {
               "outcome": "Miami (OH) RedHawks",
               "point": "",
-              "price": 127.0,
+              "price": 122.0,
               "liquidity": 0
             }
           ],
@@ -64142,54 +64214,28 @@
   ],
   "arbs": [
     {
-      "id": "arb_ml_57abd0a5798d605b1221c7193a5d7953_ret",
-      "sport": "NCAAB",
-      "matchup": "Bucknell Bison @ UMBC Retrievers",
-      "market": "Moneyline",
-      "roi": 3.33,
-      "hold": 96.67,
-      "net_roi_taker": 3.33,
-      "net_hold_taker": 96.67,
-      "commence_time": "2026-12-08 06:00:00 PM",
-      "is_novig": false,
-      "side_a": {
-        "name": "Bucknell Bison",
-        "outcome": "Bucknell Bison ML",
-        "book": "DraftKings",
-        "price": 120.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "UMBC Retrievers",
-        "outcome": "UMBC Retrievers ML",
-        "book": "Caesars",
-        "price": -105.0,
-        "liquidity": 0
-      }
-    },
-    {
       "id": "arb_ml_57abd0a5798d605b1221c7193a5d7953_ret_nov",
       "sport": "NCAAB",
       "matchup": "Bucknell Bison @ UMBC Retrievers",
       "market": "Moneyline",
-      "roi": 2.62,
-      "hold": 97.38,
-      "net_roi_taker": 1.87,
-      "net_hold_taker": 98.13,
+      "roi": 2.31,
+      "hold": 97.69,
+      "net_roi_taker": 1.56,
+      "net_hold_taker": 98.44,
       "commence_time": "2026-12-08 06:00:00 PM",
       "is_novig": true,
       "side_a": {
         "name": "Bucknell Bison",
         "outcome": "Bucknell Bison ML",
         "book": "DraftKings",
-        "price": 120.0,
+        "price": 124.0,
         "liquidity": 0
       },
       "side_b": {
         "name": "UMBC Retrievers",
         "outcome": "UMBC Retrievers ML",
         "book": "Novig",
-        "price": -108.0,
+        "price": -113.0,
         "liquidity": 0
       }
     },
@@ -64216,6 +64262,32 @@
         "outcome": "Columbia Lions ML",
         "book": "Novig",
         "price": -203.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_ml_57abd0a5798d605b1221c7193a5d7953_ret",
+      "sport": "NCAAB",
+      "matchup": "Bucknell Bison @ UMBC Retrievers",
+      "market": "Moneyline",
+      "roi": 0.81,
+      "hold": 99.19,
+      "net_roi_taker": 0.81,
+      "net_hold_taker": 99.19,
+      "commence_time": "2026-12-08 06:00:00 PM",
+      "is_novig": false,
+      "side_a": {
+        "name": "Bucknell Bison",
+        "outcome": "Bucknell Bison ML",
+        "book": "DraftKings",
+        "price": 124.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "UMBC Retrievers",
+        "outcome": "UMBC Retrievers ML",
+        "book": "Fanatics",
+        "price": -120.0,
         "liquidity": 0
       }
     },
@@ -64272,32 +64344,6 @@
       }
     },
     {
-      "id": "arb_ml_57abd0a5798d605b1221c7193a5d7953_nov_ret",
-      "sport": "NCAAB",
-      "matchup": "Bucknell Bison @ UMBC Retrievers",
-      "market": "Moneyline",
-      "roi": 0.24,
-      "hold": 99.76,
-      "net_roi_taker": -0.51,
-      "net_hold_taker": 100.51,
-      "commence_time": "2026-12-08 06:00:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Bucknell Bison",
-        "outcome": "Bucknell Bison ML",
-        "book": "Novig",
-        "price": 106.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "UMBC Retrievers",
-        "outcome": "UMBC Retrievers ML",
-        "book": "Caesars",
-        "price": -105.0,
-        "liquidity": 0
-      }
-    },
-    {
       "id": "arb_spd_07dfec4fcb7b16b2c98c0095a6bca22e_-8.5_ret_nov",
       "sport": "NCAAB",
       "matchup": "Long Beach St 49ers @ San Jos\u00e9 St Spartans",
@@ -64320,6 +64366,32 @@
         "outcome": "San Jos\u00e9 St Spartans -8.5",
         "book": "Novig",
         "price": 106.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_spd_d7e124c5aff63023589d661f766389d3_-3.5_ret_nov",
+      "sport": "NCAAB",
+      "matchup": "North Dakota Fighting Hawks @ SIU-Edwardsville Cougars",
+      "market": "Spread (3.5)",
+      "roi": 0.23,
+      "hold": 99.77,
+      "net_roi_taker": -0.52,
+      "net_hold_taker": 100.52,
+      "commence_time": "2026-12-09 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "North Dakota Fighting Hawks",
+        "outcome": "North Dakota Fighting Hawks +3.5",
+        "book": "Fanatics",
+        "price": -110.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "SIU-Edwardsville Cougars",
+        "outcome": "SIU-Edwardsville Cougars -3.5",
+        "book": "Novig",
+        "price": 111.0,
         "liquidity": 0
       }
     },
@@ -64584,32 +64656,6 @@
       }
     },
     {
-      "id": "arb_spd_57abd0a5798d605b1221c7193a5d7953_-1.5_ret_nov",
-      "sport": "NCAAB",
-      "matchup": "Bucknell Bison @ UMBC Retrievers",
-      "market": "Spread (1.5)",
-      "roi": -0.24,
-      "hold": 100.24,
-      "net_roi_taker": -0.99,
-      "net_hold_taker": 100.99,
-      "commence_time": "2026-12-08 06:00:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Bucknell Bison",
-        "outcome": "Bucknell Bison +1.5",
-        "book": "DraftKings",
-        "price": -105.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "UMBC Retrievers",
-        "outcome": "UMBC Retrievers -1.5",
-        "book": "Novig",
-        "price": 104.0,
-        "liquidity": 0
-      }
-    },
-    {
       "id": "arb_ml_a483a7201810ca0e957934ef0225ac12_nov_ret",
       "sport": "NCAAB",
       "matchup": "Nebraska Cornhuskers @ Penn State Nittany Lions",
@@ -64866,32 +64912,6 @@
         "outcome": "Under 6.5",
         "book": "Novig",
         "price": 106.0,
-        "liquidity": 0
-      }
-    },
-    {
-      "id": "arb_spd_107bec26608fca7567ff634da34eed5d_-9.5_ret_nov",
-      "sport": "NCAAB",
-      "matchup": "Boston Univ. Terriers @ Saint Joseph's Hawks",
-      "market": "Spread (9.5)",
-      "roi": -0.49,
-      "hold": 100.49,
-      "net_roi_taker": -1.24,
-      "net_hold_taker": 101.24,
-      "commence_time": "2026-12-08 07:00:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Boston Univ. Terriers",
-        "outcome": "Boston Univ. Terriers +9.5",
-        "book": "DraftKings",
-        "price": -104.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Saint Joseph's Hawks",
-        "outcome": "Saint Joseph's Hawks -9.5",
-        "book": "Novig",
-        "price": 102.0,
         "liquidity": 0
       }
     },
@@ -65572,32 +65592,6 @@
       }
     },
     {
-      "id": "arb_ml_4e475e12e1a95b7aed5efff65df03cb7_nov_ret",
-      "sport": "NCAAB",
-      "matchup": "Hampton Pirates @ Wake Forest Demon Deacons",
-      "market": "Moneyline",
-      "roi": -0.74,
-      "hold": 100.74,
-      "net_roi_taker": -0.82,
-      "net_hold_taker": 100.82,
-      "commence_time": "2026-12-08 07:00:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Hampton Pirates",
-        "outcome": "Hampton Pirates ML",
-        "book": "Novig",
-        "price": 3604.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Wake Forest Demon Deacons",
-        "outcome": "Wake Forest Demon Deacons ML",
-        "book": "DraftKings",
-        "price": -5000.0,
-        "liquidity": 0
-      }
-    },
-    {
       "id": "arb_ml_9d1fd3f54c81ab258ef6e2ffb752b346_ret_nov",
       "sport": "NHL",
       "matchup": "San Jose Sharks @ Los Angeles Kings",
@@ -66040,6 +66034,32 @@
       }
     },
     {
+      "id": "arb_ml_4e475e12e1a95b7aed5efff65df03cb7_ret_nov",
+      "sport": "NCAAB",
+      "matchup": "Hampton Pirates @ Wake Forest Demon Deacons",
+      "market": "Moneyline",
+      "roi": -0.95,
+      "hold": 100.95,
+      "net_roi_taker": -1.02,
+      "net_hold_taker": 101.02,
+      "commence_time": "2026-12-08 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "Hampton Pirates",
+        "outcome": "Hampton Pirates ML",
+        "book": "Fanatics",
+        "price": 2800.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Wake Forest Demon Deacons",
+        "outcome": "Wake Forest Demon Deacons ML",
+        "book": "Novig",
+        "price": -3900.0,
+        "liquidity": 0
+      }
+    },
+    {
       "id": "arb_tot_8cb12c1507bfe9b7c1fbbddba8294517_143.5_ret_nov",
       "sport": "NCAAB",
       "matchup": "Loyola (MD) Greyhounds @ Manhattan Jaspers",
@@ -66217,6 +66237,32 @@
         "name": "Philadelphia Eagles",
         "outcome": "Philadelphia Eagles +7.5",
         "book": "FanDuel",
+        "price": 100.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_spd_107bec26608fca7567ff634da34eed5d_-9.5_ret_nov",
+      "sport": "NCAAB",
+      "matchup": "Boston Univ. Terriers @ Saint Joseph's Hawks",
+      "market": "Spread (9.5)",
+      "roi": -0.98,
+      "hold": 100.98,
+      "net_roi_taker": -1.73,
+      "net_hold_taker": 101.73,
+      "commence_time": "2026-12-08 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "Boston Univ. Terriers",
+        "outcome": "Boston Univ. Terriers +9.5",
+        "book": "DraftKings",
+        "price": -104.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Saint Joseph's Hawks",
+        "outcome": "Saint Joseph's Hawks -9.5",
+        "book": "Novig",
         "price": 100.0,
         "liquidity": 0
       }
@@ -66400,6 +66446,32 @@
         "outcome": "TCU Horned Frogs ML",
         "book": "Novig",
         "price": -49900.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_ml_4e475e12e1a95b7aed5efff65df03cb7_nov_ret",
+      "sport": "NCAAB",
+      "matchup": "Hampton Pirates @ Wake Forest Demon Deacons",
+      "market": "Moneyline",
+      "roi": -1.04,
+      "hold": 101.04,
+      "net_roi_taker": -1.13,
+      "net_hold_taker": 101.13,
+      "commence_time": "2026-12-08 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "Hampton Pirates",
+        "outcome": "Hampton Pirates ML",
+        "book": "Novig",
+        "price": 3233.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Wake Forest Demon Deacons",
+        "outcome": "Wake Forest Demon Deacons ML",
+        "book": "DraftKings",
+        "price": -5000.0,
         "liquidity": 0
       }
     },
@@ -66712,32 +66784,6 @@
         "outcome": "Colorado St Rams ML",
         "book": "Novig",
         "price": -567.0,
-        "liquidity": 0
-      }
-    },
-    {
-      "id": "arb_ml_4e475e12e1a95b7aed5efff65df03cb7_ret_nov",
-      "sport": "NCAAB",
-      "matchup": "Hampton Pirates @ Wake Forest Demon Deacons",
-      "market": "Moneyline",
-      "roi": -1.15,
-      "hold": 101.15,
-      "net_roi_taker": -1.22,
-      "net_hold_taker": 101.22,
-      "commence_time": "2026-12-08 07:00:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Hampton Pirates",
-        "outcome": "Hampton Pirates ML",
-        "book": "Fanatics",
-        "price": 2800.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Wake Forest Demon Deacons",
-        "outcome": "Wake Forest Demon Deacons ML",
-        "book": "Novig",
-        "price": -4248.0,
         "liquidity": 0
       }
     },
@@ -67652,54 +67698,28 @@
       }
     },
     {
-      "id": "arb_spd_6974607789fcebcbfe22cf64f4a714c4_-11.5_ret_nov",
+      "id": "arb_spd_c8d7aa9b5e1377d860ceb54b77d41291_-28.5_ret_nov",
       "sport": "NCAAB",
-      "matchup": "Alabama Crimson Tide @ Houston Cougars",
-      "market": "Spread (11.5)",
+      "matchup": "Morgan St Bears @ George Mason Patriots",
+      "market": "Spread (28.5)",
       "roi": -1.4,
       "hold": 101.4,
       "net_roi_taker": -2.15,
       "net_hold_taker": 102.15,
-      "commence_time": "2026-12-08 06:30:00 PM",
+      "commence_time": "2026-12-08 07:00:00 PM",
       "is_novig": true,
       "side_a": {
-        "name": "Alabama Crimson Tide",
-        "outcome": "Alabama Crimson Tide +11.5",
-        "book": "Caesars",
-        "price": -110.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Houston Cougars",
-        "outcome": "Houston Cougars -11.5",
-        "book": "Novig",
-        "price": 104.0,
-        "liquidity": 0
-      }
-    },
-    {
-      "id": "arb_tot_38813e5056a9d0970a7efbe9b5cc31c6_142.5_nov_ret",
-      "sport": "NCAAB",
-      "matchup": "Wagner Seahawks @ St. John's Red Storm",
-      "market": "Total (142.5)",
-      "roi": -1.4,
-      "hold": 101.4,
-      "net_roi_taker": -2.15,
-      "net_hold_taker": 102.15,
-      "commence_time": "2026-12-08 06:30:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Over",
-        "outcome": "Over 142.5",
-        "book": "Novig",
-        "price": 104.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Under",
-        "outcome": "Under 142.5",
+        "name": "Morgan St Bears",
+        "outcome": "Morgan St Bears +28.5",
         "book": "BetMGM",
         "price": -110.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "George Mason Patriots",
+        "outcome": "George Mason Patriots -28.5",
+        "book": "Novig",
+        "price": 104.0,
         "liquidity": 0
       }
     },
@@ -67934,6 +67954,58 @@
         "outcome": "Army Black Knights +1.5",
         "book": "Novig",
         "price": 102.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_tot_4e475e12e1a95b7aed5efff65df03cb7_142.5_ret_nov",
+      "sport": "NCAAB",
+      "matchup": "Hampton Pirates @ Wake Forest Demon Deacons",
+      "market": "Total (142.5)",
+      "roi": -1.43,
+      "hold": 101.43,
+      "net_roi_taker": -2.18,
+      "net_hold_taker": 102.18,
+      "commence_time": "2026-12-08 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "Over",
+        "outcome": "Over 142.5",
+        "book": "BetRivers",
+        "price": -108.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Under",
+        "outcome": "Under 142.5",
+        "book": "Novig",
+        "price": 102.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_ml_4765f429cd646b3f55db76009e78fa61_ret_nov",
+      "sport": "NCAAB",
+      "matchup": "LIU Sharks @ Notre Dame Fighting Irish",
+      "market": "Moneyline",
+      "roi": -1.43,
+      "hold": 101.43,
+      "net_roi_taker": -1.48,
+      "net_hold_taker": 101.48,
+      "commence_time": "2026-12-08 07:00:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "LIU Sharks",
+        "outcome": "LIU Sharks ML",
+        "book": "Fanatics",
+        "price": 3000.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Notre Dame Fighting Irish",
+        "outcome": "Notre Dame Fighting Irish ML",
+        "book": "Novig",
+        "price": -5456.0,
         "liquidity": 0
       }
     },
@@ -68328,32 +68400,6 @@
       }
     },
     {
-      "id": "arb_ml_51d55e7630fd75c1ff380a99dd23da3e_nov_ret",
-      "sport": "NHL",
-      "matchup": "Colorado Avalanche @ St Louis Blues",
-      "market": "Moneyline",
-      "roi": -1.48,
-      "hold": 101.48,
-      "net_roi_taker": -2.23,
-      "net_hold_taker": 102.23,
-      "commence_time": "2026-12-08 08:09:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Colorado Avalanche",
-        "outcome": "Colorado Avalanche ML",
-        "book": "Novig",
-        "price": -104.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "St Louis Blues",
-        "outcome": "St Louis Blues ML",
-        "book": "FanDuel",
-        "price": -102.0,
-        "liquidity": 0
-      }
-    },
-    {
       "id": "arb_ml_1d1338a5a4c07d81b0447543512eebc0_ret_nov",
       "sport": "NHL",
       "matchup": "Detroit Red Wings @ New Jersey Devils",
@@ -68376,6 +68422,32 @@
         "outcome": "New Jersey Devils ML",
         "book": "Novig",
         "price": -203.0,
+        "liquidity": 0
+      }
+    },
+    {
+      "id": "arb_ml_d227a4aed470de9d15141e0e5fd3191e_ret_nov",
+      "sport": "NBA",
+      "matchup": "Boston Celtics @ Atlanta Hawks",
+      "market": "Moneyline",
+      "roi": -1.49,
+      "hold": 101.49,
+      "net_roi_taker": -2.18,
+      "net_hold_taker": 102.18,
+      "commence_time": "2026-12-08 07:10:00 PM",
+      "is_novig": true,
+      "side_a": {
+        "name": "Boston Celtics",
+        "outcome": "Boston Celtics ML",
+        "book": "FanDuel",
+        "price": -190.0,
+        "liquidity": 0
+      },
+      "side_b": {
+        "name": "Atlanta Hawks",
+        "outcome": "Atlanta Hawks ML",
+        "book": "Novig",
+        "price": 178.0,
         "liquidity": 0
       }
     },
@@ -68428,32 +68500,6 @@
         "outcome": "Under 6.5",
         "book": "Fanatics",
         "price": -120.0,
-        "liquidity": 0
-      }
-    },
-    {
-      "id": "arb_ml_f009fa70a49dbbb086cac6fd37683994_ret_nov",
-      "sport": "NCAAF",
-      "matchup": "Delaware Blue Hens @ Miami (OH) RedHawks",
-      "market": "Moneyline",
-      "roi": -1.5,
-      "hold": 101.5,
-      "net_roi_taker": -2.24,
-      "net_hold_taker": 102.24,
-      "commence_time": "2026-12-22 01:30:00 PM",
-      "is_novig": true,
-      "side_a": {
-        "name": "Delaware Blue Hens",
-        "outcome": "Delaware Blue Hens ML",
-        "book": "DraftKings",
-        "price": -135.0,
-        "liquidity": 0
-      },
-      "side_b": {
-        "name": "Miami (OH) RedHawks",
-        "outcome": "Miami (OH) RedHawks ML",
-        "book": "Novig",
-        "price": 127.0,
         "liquidity": 0
       }
     },
@@ -68532,7 +68578,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": 160.0
+          "price": 156.0
         },
         {
           "book": "Novig",
@@ -68544,7 +68590,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 376.0
+          "price": 388.0
         },
         {
           "book": "Novig",
@@ -68574,7 +68620,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -8991.0
+          "price": -7043.0
         },
         {
           "book": "BetMGM",
@@ -68622,7 +68668,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 9.5,
-        "price": 308.0
+        "price": 317.0
       },
       "best_yes": null,
       "discrepancy": "20.0 line gap (9.5 to 29.5)",
@@ -68655,13 +68701,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 13.5,
-          "price": -125.0
+          "price": -122.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 13.5,
-          "price": -102.0
+          "price": -104.0
         },
         {
           "book": "Novig",
@@ -68703,7 +68749,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": 308.0
+          "price": 317.0
         },
         {
           "book": "Novig",
@@ -68727,7 +68773,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": 104.0
+          "price": -104.0
         },
         {
           "book": "BetMGM",
@@ -68769,7 +68815,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 19.5,
-        "price": 108.0
+        "price": 111.0
       },
       "best_yes": null,
       "discrepancy": "15.0 line gap (19.5 to 34.5)",
@@ -68802,13 +68848,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 20.5,
-          "price": -102.0
+          "price": 100.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 20.5,
-          "price": -125.0
+          "price": -128.0
         },
         {
           "book": "Novig",
@@ -68826,13 +68872,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 20.5,
-          "price": 108.0
+          "price": 111.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 20.5,
-          "price": -127.0
+          "price": -117.0
         },
         {
           "book": "Novig",
@@ -68856,7 +68902,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": 108.0
+          "price": 111.0
         },
         {
           "book": "BetMGM",
@@ -68880,7 +68926,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 2678.0
+        "price": 2464.0
       },
       "best_under": {
         "book": "Novig",
@@ -68931,7 +68977,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 2678.0
+          "price": 2464.0
         },
         {
           "book": "Novig",
@@ -68949,7 +68995,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 365.0
+          "price": 355.0
         },
         {
           "book": "Novig",
@@ -69054,13 +69100,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 2.5,
-          "price": -128.0
+          "price": -125.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 2.5,
-          "price": 100.0
+          "price": -102.0
         },
         {
           "book": "Novig",
@@ -69120,7 +69166,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -590.0
+          "price": -641.0
         },
         {
           "book": "Novig",
@@ -69276,7 +69322,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -33233.0
+          "price": -49900.0
         },
         {
           "book": "Novig",
@@ -69351,10 +69397,10 @@
         "price": 130.0
       },
       "best_under": {
-        "book": "DraftKings",
+        "book": "Novig",
         "outcome": "Under",
         "line": 7.5,
-        "price": -104.0
+        "price": -102.0
       },
       "best_yes": null,
       "discrepancy": "2.0 line gap (7.5 to 9.5)",
@@ -69405,7 +69451,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -147.0
+          "price": -102.0
         }
       ]
     },
@@ -69474,7 +69520,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "Novig",
@@ -69516,7 +69562,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 3.5,
-        "price": 2226.0
+        "price": 2339.0
       },
       "best_under": {
         "book": "BetMGM",
@@ -69561,13 +69607,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -1150.0
+          "price": -1233.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 2226.0
+          "price": 2339.0
         },
         {
           "book": "Novig",
@@ -69690,25 +69736,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 125.0
+          "price": 127.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -150.0
+          "price": -153.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": -590.0
+          "price": -567.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": 335.0
+          "price": 365.0
         },
         {
           "book": "Novig",
@@ -69755,14 +69801,14 @@
         {
           "book": "Caesars",
           "outcome": "Over",
-          "line": 6.5,
-          "price": -160.0
+          "line": 7.5,
+          "price": 112.0
         },
         {
           "book": "Caesars",
           "outcome": "Under",
-          "line": 6.5,
-          "price": 115.0
+          "line": 7.5,
+          "price": -150.0
         },
         {
           "book": "BetMGM",
@@ -69837,13 +69883,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 12.5,
-          "price": -285.0
+          "price": -277.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 12.5,
-          "price": 150.0
+          "price": 170.0
         },
         {
           "book": "Novig",
@@ -69855,7 +69901,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": -809.0
+          "price": -733.0
         },
         {
           "book": "Novig",
@@ -69903,7 +69949,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 13.5,
-          "price": -208.0
+          "price": -212.0
         },
         {
           "book": "Novig",
@@ -69975,7 +70021,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 19.5,
-        "price": 344.0
+        "price": 388.0
       },
       "best_yes": null,
       "discrepancy": "25.0 line gap (19.5 to 44.5)",
@@ -70038,7 +70084,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -203.0
+          "price": -167.0
         },
         {
           "book": "Novig",
@@ -70050,31 +70096,31 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": 150.0
+          "price": 147.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": -545.0
+          "price": -506.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": 344.0
+          "price": 388.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 21.5,
-          "price": -441.0
+          "price": -471.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 21.5,
-          "price": 170.0
+          "price": 178.0
         },
         {
           "book": "Novig",
@@ -70086,19 +70132,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -9900.0
+          "price": -8233.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 23.5,
-          "price": -277.0
+          "price": -285.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 23.5,
-          "price": -223.0
+          "price": 108.0
         },
         {
           "book": "Novig",
@@ -70110,7 +70156,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 22.5,
-          "price": 160.0
+          "price": 167.0
         },
         {
           "book": "Novig",
@@ -70128,13 +70174,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 26.5,
-          "price": -127.0
+          "price": -130.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": -113.0
+          "price": -122.0
         },
         {
           "book": "Novig",
@@ -70158,7 +70204,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 27.5,
-          "price": -153.0
+          "price": -141.0
         },
         {
           "book": "BetMGM",
@@ -70239,7 +70285,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -456.0
+          "price": -426.0
         },
         {
           "book": "Novig",
@@ -70299,13 +70345,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 567.0
+        "price": 614.0
       },
       "best_yes": null,
       "discrepancy": "5.0 line gap (0.5 to 5.5)",
@@ -70344,19 +70390,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 567.0
+          "price": 614.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 770.0
+          "price": 809.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -1076.0
+          "price": -1011.0
         },
         {
           "book": "Novig",
@@ -70374,7 +70420,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 326.0
+          "price": 335.0
         },
         {
           "book": "Novig",
@@ -70386,13 +70432,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -14186.0
+          "price": -12400.0
         },
         {
           "book": "Novig",
@@ -70581,7 +70627,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 9.5,
-        "price": 413.0
+        "price": 426.0
       },
       "best_yes": null,
       "discrepancy": "20.0 line gap (9.5 to 29.5)",
@@ -70632,7 +70678,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": 153.0
+          "price": 160.0
         },
         {
           "book": "Novig",
@@ -70644,31 +70690,31 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": -239.0
+          "price": -223.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 24.5,
-          "price": 545.0
+          "price": 471.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": -953.0
+          "price": -700.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": -669.0
+          "price": -700.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": 413.0
+          "price": 426.0
         },
         {
           "book": "Novig",
@@ -70680,19 +70726,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -33233.0
+          "price": -49900.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 16.5,
-          "price": -113.0
+          "price": -111.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 16.5,
-          "price": -130.0
+          "price": -111.0
         },
         {
           "book": "Novig",
@@ -70704,7 +70750,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 15.5,
-          "price": -106.0
+          "price": -203.0
         },
         {
           "book": "Caesars",
@@ -70746,7 +70792,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 26.5,
-        "price": 113.0
+        "price": 115.0
       },
       "best_yes": null,
       "discrepancy": "18.0 line gap (26.5 to 44.5)",
@@ -70797,7 +70843,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -170.0
+          "price": -167.0
         },
         {
           "book": "Novig",
@@ -70809,7 +70855,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": -471.0
+          "price": -456.0
         },
         {
           "book": "Novig",
@@ -70821,7 +70867,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 44.5,
-          "price": -11011.0
+          "price": -9900.0
         },
         {
           "book": "Novig",
@@ -70833,31 +70879,31 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -14186.0
+          "price": -12400.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 27.5,
-          "price": -115.0
+          "price": -117.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 27.5,
-          "price": -108.0
+          "price": 100.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 26.5,
-          "price": -163.0
+          "price": -167.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": 113.0
+          "price": 115.0
         },
         {
           "book": "Novig",
@@ -70869,7 +70915,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 28.5,
-          "price": -160.0
+          "price": -153.0
         },
         {
           "book": "BetMGM",
@@ -70962,13 +71008,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": -1011.0
+          "price": -953.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": -300.0
+          "price": -292.0
         },
         {
           "book": "Novig",
@@ -71109,13 +71155,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 1011.0
+          "price": 953.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -24900.0
+          "price": -33233.0
         },
         {
           "book": "Novig",
@@ -71238,7 +71284,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -186.0
+          "price": -178.0
         },
         {
           "book": "BetMGM",
@@ -71307,13 +71353,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 8.5,
-          "price": -104.0
+          "price": -106.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 8.5,
-          "price": -122.0
+          "price": -120.0
         },
         {
           "book": "Novig",
@@ -71337,7 +71383,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": -3126.0
+          "price": -3233.0
         },
         {
           "book": "Novig",
@@ -71442,7 +71488,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -239.0
+          "price": -212.0
         },
         {
           "book": "Novig",
@@ -71454,7 +71500,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": -135.0
+          "price": -156.0
         },
         {
           "book": "Novig",
@@ -71505,13 +71551,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 2.5,
-          "price": 158.0
+          "price": 162.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 2.5,
-          "price": -205.0
+          "price": -210.0
         },
         {
           "book": "Novig",
@@ -71595,7 +71641,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 326.0
+        "price": 344.0
       },
       "best_yes": null,
       "discrepancy": "5.0 line gap (0.5 to 5.5)",
@@ -71646,7 +71692,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 326.0
+          "price": 344.0
         },
         {
           "book": "Novig",
@@ -71658,7 +71704,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": 199.0
+          "price": 203.0
         },
         {
           "book": "Novig",
@@ -71730,7 +71776,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 3.5,
-        "price": 335.0
+        "price": 355.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (3.5 to 9.5)",
@@ -71805,7 +71851,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": 335.0
+          "price": 355.0
         },
         {
           "book": "Novig",
@@ -71853,7 +71899,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 24.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_under": {
         "book": "Novig",
@@ -71928,7 +71974,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 456.0
+          "price": 471.0
         },
         {
           "book": "Novig",
@@ -71946,13 +71992,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -150.0
+          "price": -153.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 24.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
@@ -71970,7 +72016,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": -125.0
+          "price": -108.0
         },
         {
           "book": "Caesars",
@@ -72075,7 +72121,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 22.5,
-          "price": 100.0
+          "price": -108.0
         },
         {
           "book": "Novig",
@@ -72099,7 +72145,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": -2678.0
+          "price": -2603.0
         },
         {
           "book": "Novig",
@@ -72123,7 +72169,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": -150.0
+          "price": -153.0
         },
         {
           "book": "Novig",
@@ -72303,10 +72349,10 @@
         "price": 1567.0
       },
       "best_under": {
-        "book": "DraftKings",
+        "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 178.0
+        "price": 182.0
       },
       "best_yes": null,
       "discrepancy": "3.0 line gap (0.5 to 3.5)",
@@ -72339,19 +72385,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 0.5,
-          "price": -194.0
+          "price": -199.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 178.0
+          "price": 182.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": 733.0
+          "price": 770.0
         },
         {
           "book": "Novig",
@@ -72363,7 +72409,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": 199.0
+          "price": 203.0
         },
         {
           "book": "Novig",
@@ -72411,7 +72457,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_under": {
         "book": "Novig",
@@ -72498,7 +72544,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
@@ -72516,7 +72562,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 163.0
+          "price": 167.0
         },
         {
           "book": "Novig",
@@ -72564,7 +72610,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 9.5,
-        "price": 208.0
+        "price": 203.0
       },
       "best_yes": null,
       "discrepancy": "15.0 line gap (9.5 to 24.5)",
@@ -72597,13 +72643,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 12.5,
-          "price": -108.0
+          "price": -111.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 12.5,
-          "price": -118.0
+          "price": -115.0
         },
         {
           "book": "Novig",
@@ -72627,7 +72673,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": 208.0
+          "price": 203.0
         },
         {
           "book": "Novig",
@@ -72743,14 +72789,14 @@
         {
           "book": "FanDuel",
           "outcome": "Over",
-          "line": 21.5,
-          "price": -102.0
+          "line": 20.5,
+          "price": -128.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
-          "line": 21.5,
-          "price": -125.0
+          "line": 20.5,
+          "price": 100.0
         },
         {
           "book": "Novig",
@@ -72804,25 +72850,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 22.5,
-          "price": 127.0
+          "price": 125.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 22.5,
-          "price": -203.0
+          "price": -182.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 20.5,
-          "price": -130.0
+          "price": -127.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 20.5,
-          "price": -120.0
+          "price": -264.0
         },
         {
           "book": "Novig",
@@ -72834,7 +72880,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 21.5,
-          "price": -108.0
+          "price": -106.0
         },
         {
           "book": "BetMGM",
@@ -72858,13 +72904,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 7.5,
-        "price": 1900.0
+        "price": 1983.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 471.0
+        "price": 488.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -72897,13 +72943,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 3.5,
-          "price": -102.0
+          "price": -104.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 3.5,
-          "price": -125.0
+          "price": -122.0
         },
         {
           "book": "Novig",
@@ -72921,13 +72967,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 1900.0
+          "price": 1983.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -2841.0
+          "price": -3348.0
         },
         {
           "book": "Novig",
@@ -72939,19 +72985,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 471.0
+          "price": 488.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "BetMGM",
@@ -73110,7 +73156,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": -163.0
+          "price": -167.0
         },
         {
           "book": "Novig",
@@ -73158,7 +73204,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 251.0
+        "price": 264.0
       },
       "best_yes": null,
       "discrepancy": "4.0 line gap (1.5 to 5.5)",
@@ -73209,7 +73255,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 251.0
+          "price": 264.0
         },
         {
           "book": "Novig",
@@ -73221,7 +73267,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -2226.0
+          "price": -2122.0
         },
         {
           "book": "Novig",
@@ -73245,7 +73291,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -133.0
+          "price": -160.0
         },
         {
           "book": "Caesars",
@@ -73275,7 +73321,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 24.5,
-        "price": 2464.0
+        "price": 2603.0
       },
       "best_under": {
         "book": "Novig",
@@ -73326,13 +73372,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 10.5,
-          "price": -127.0
+          "price": -144.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 10.5,
-          "price": 100.0
+          "price": -115.0
         },
         {
           "book": "Novig",
@@ -73362,7 +73408,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 24.5,
-          "price": 2464.0
+          "price": 2603.0
         },
         {
           "book": "Novig",
@@ -73485,13 +73531,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -24900.0
+          "price": -33233.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 141.0
+          "price": 144.0
         },
         {
           "book": "Novig",
@@ -73509,7 +73555,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 18.5,
-          "price": -233.0
+          "price": -199.0
         },
         {
           "book": "Novig",
@@ -73551,7 +73597,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 614.0
+        "price": 700.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -73602,7 +73648,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -2400.0
+          "price": -3233.0
         },
         {
           "book": "Novig",
@@ -73620,13 +73666,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": -700.0
+          "price": -770.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 614.0
+          "price": 700.0
         },
         {
           "book": "Novig",
@@ -73674,7 +73720,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 4.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_under": {
         "book": "Novig",
@@ -73737,7 +73783,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
@@ -73761,7 +73807,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 590.0
+          "price": 614.0
         },
         {
           "book": "Novig",
@@ -73815,13 +73861,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 2757.0
+        "price": 3126.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 669.0
+        "price": 700.0
       },
       "best_yes": null,
       "discrepancy": "8.0 line gap (1.5 to 9.5)",
@@ -73866,7 +73912,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 953.0
+          "price": 1011.0
         },
         {
           "book": "Novig",
@@ -73902,7 +73948,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 2757.0
+          "price": 3126.0
         },
         {
           "book": "Novig",
@@ -73932,7 +73978,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 669.0
+          "price": 700.0
         },
         {
           "book": "Caesars",
@@ -73968,7 +74014,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 34.5,
-        "price": 1718.0
+        "price": 2074.0
       },
       "best_under": {
         "book": "Novig",
@@ -74019,7 +74065,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 34.5,
-          "price": 1718.0
+          "price": 2074.0
         },
         {
           "book": "Novig",
@@ -74043,13 +74089,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": 239.0
+          "price": 245.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 24.5,
-          "price": 335.0
+          "price": 344.0
         },
         {
           "book": "Novig",
@@ -74061,7 +74107,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 18.5,
-          "price": -127.0
+          "price": -125.0
         },
         {
           "book": "Novig",
@@ -74073,7 +74119,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 17.5,
-          "price": -141.0
+          "price": -144.0
         },
         {
           "book": "Novig",
@@ -74097,7 +74143,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 106.0
+          "price": 111.0
         },
         {
           "book": "Novig",
@@ -74196,7 +74242,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": 100.0
+          "price": 106.0
         },
         {
           "book": "Novig",
@@ -74208,7 +74254,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 28.5,
-          "price": -170.0
+          "price": -122.0
         },
         {
           "book": "Novig",
@@ -74220,7 +74266,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -3025.0
+          "price": -2930.0
         },
         {
           "book": "Novig",
@@ -74232,7 +74278,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 27.5,
-          "price": 104.0
+          "price": 106.0
         },
         {
           "book": "Novig",
@@ -74262,7 +74308,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 125.0
+          "price": 127.0
         },
         {
           "book": "Novig",
@@ -74310,7 +74356,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 953.0
+        "price": 900.0
       },
       "best_yes": null,
       "discrepancy": "8.0 line gap (1.5 to 9.5)",
@@ -74379,7 +74425,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": -233.0
+          "price": -228.0
         },
         {
           "book": "Novig",
@@ -74397,7 +74443,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 953.0
+          "price": 900.0
         },
         {
           "book": "Novig",
@@ -74457,7 +74503,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 4.5,
-        "price": 3126.0
+        "price": 3348.0
       },
       "best_under": {
         "book": "Novig",
@@ -74514,7 +74560,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -700.0
+          "price": -669.0
         },
         {
           "book": "Novig",
@@ -74532,7 +74578,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 0.5,
-          "price": -245.0
+          "price": -239.0
         },
         {
           "book": "Novig",
@@ -74544,19 +74590,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 1329.0
+          "price": 1438.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -2841.0
+          "price": -2400.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 3126.0
+          "price": 3348.0
         },
         {
           "book": "Novig",
@@ -74697,25 +74743,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 6.5,
-          "price": 190.0
+          "price": 182.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 6.5,
-          "price": -264.0
+          "price": -285.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 8.5,
-          "price": 456.0
+          "price": 441.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 8.5,
-          "price": -1233.0
+          "price": -2339.0
         },
         {
           "book": "Novig",
@@ -74727,7 +74773,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": 100.0
+          "price": 102.0
         },
         {
           "book": "BetMGM",
@@ -74763,7 +74809,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 19.5,
-        "price": 2028.0
+        "price": 1900.0
       },
       "best_under": {
         "book": "Novig",
@@ -74802,19 +74848,19 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 9.5,
-          "price": 100.0
+          "price": -104.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 9.5,
-          "price": -128.0
+          "price": -122.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 2028.0
+          "price": 1900.0
         },
         {
           "book": "Novig",
@@ -74892,7 +74938,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 39.5,
-        "price": 2841.0
+        "price": 2532.0
       },
       "best_under": {
         "book": "BetRivers",
@@ -74931,13 +74977,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 23.5,
-          "price": -106.0
+          "price": -108.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 23.5,
-          "price": -120.0
+          "price": -118.0
         },
         {
           "book": "Novig",
@@ -74967,19 +75013,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 39.5,
-          "price": 2841.0
+          "price": 2532.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 23.5,
-          "price": -104.0
+          "price": 100.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 23.5,
-          "price": -125.0
+          "price": -156.0
         },
         {
           "book": "Novig",
@@ -75054,13 +75100,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 7.5,
-          "price": -146.0
+          "price": -142.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 7.5,
-          "price": 114.0
+          "price": 112.0
         },
         {
           "book": "Novig",
@@ -75219,13 +75265,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": 2122.0
+          "price": 2028.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -4248.0
+          "price": -4067.0
         },
         {
           "book": "Novig",
@@ -75307,7 +75353,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 120.0
+        "price": 117.0
       },
       "best_yes": null,
       "discrepancy": "5.0 line gap (0.5 to 5.5)",
@@ -75322,7 +75368,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 120.0
+          "price": 117.0
         },
         {
           "book": "Novig",
@@ -75340,7 +75386,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 2400.0
+          "price": 2281.0
         },
         {
           "book": "Novig",
@@ -75480,14 +75526,14 @@
       "best_over": {
         "book": "Novig",
         "outcome": "Over",
-        "line": 14.5,
-        "price": -120.0
+        "line": 15.5,
+        "price": -111.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 14.5,
-        "price": 104.0
+        "price": 102.0
       },
       "best_yes": null,
       "discrepancy": "2.0 line gap (13.5 to 15.5)",
@@ -75526,19 +75572,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": 104.0
+          "price": 102.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 15.5,
-          "price": -133.0
+          "price": -111.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 15.5,
-          "price": -3233.0
+          "price": -186.0
         }
       ]
     },
@@ -75679,7 +75725,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 3.5,
-        "price": 2400.0
+        "price": 2464.0
       },
       "best_under": {
         "book": "Novig",
@@ -75718,7 +75764,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 2400.0
+          "price": 2464.0
         },
         {
           "book": "Novig",
@@ -75859,13 +75905,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 6.5,
-          "price": 141.0
+          "price": 150.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 6.5,
-          "price": -199.0
+          "price": -194.0
         },
         {
           "book": "Novig",
@@ -75925,7 +75971,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 34.5,
-        "price": 1567.0
+        "price": 1438.0
       },
       "best_under": {
         "book": "Novig",
@@ -75988,7 +76034,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 34.5,
-          "price": 1567.0
+          "price": 1438.0
         },
         {
           "book": "Novig",
@@ -76012,25 +76058,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 614.0
+          "price": 590.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -733.0
+          "price": -770.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": -153.0
+          "price": -150.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": 133.0
+          "price": 135.0
         },
         {
           "book": "Novig",
@@ -76060,13 +76106,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 20.5,
-          "price": -125.0
+          "price": -122.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 20.5,
-          "price": 113.0
+          "price": 115.0
         },
         {
           "book": "BetMGM",
@@ -76108,7 +76154,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 29.5,
-        "price": 365.0
+        "price": 344.0
       },
       "best_yes": null,
       "discrepancy": "25.0 line gap (29.5 to 54.5)",
@@ -76141,13 +76187,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 36.5,
-          "price": -113.0
+          "price": -115.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 36.5,
-          "price": -113.0
+          "price": -111.0
         },
         {
           "book": "Novig",
@@ -76183,7 +76229,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": 365.0
+          "price": 344.0
         },
         {
           "book": "Novig",
@@ -76201,7 +76247,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 49.5,
-          "price": 733.0
+          "price": 669.0
         },
         {
           "book": "Novig",
@@ -76225,7 +76271,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 35.5,
-          "price": -138.0
+          "price": -135.0
         },
         {
           "book": "Novig",
@@ -76255,7 +76301,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": 120.0
+          "price": 122.0
         },
         {
           "book": "BetMGM",
@@ -76318,13 +76364,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 9.5,
-          "price": -115.0
+          "price": -118.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 9.5,
-          "price": -111.0
+          "price": -108.0
         },
         {
           "book": "Novig",
@@ -76366,7 +76412,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 13.5,
-          "price": 669.0
+          "price": 641.0
         },
         {
           "book": "Novig",
@@ -76384,7 +76430,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": 203.0
+          "price": 208.0
         },
         {
           "book": "Novig",
@@ -76402,13 +76448,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 102.0
+          "price": 100.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -104.0
+          "price": -102.0
         },
         {
           "book": "BetMGM",
@@ -76444,7 +76490,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 4.5,
-        "price": 2678.0
+        "price": 2400.0
       },
       "best_under": {
         "book": "Novig",
@@ -76531,7 +76577,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 2678.0
+          "price": 2400.0
         },
         {
           "book": "Novig",
@@ -76579,13 +76625,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 1718.0
+        "price": 1900.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": -141.0
+        "price": -144.0
       },
       "best_yes": null,
       "discrepancy": "4.0 line gap (1.5 to 5.5)",
@@ -76606,13 +76652,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1718.0
+          "price": 1900.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -99900.0
+          "price": -49900.0
         },
         {
           "book": "Novig",
@@ -76624,7 +76670,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -141.0
+          "price": -144.0
         },
         {
           "book": "Novig",
@@ -76654,7 +76700,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 24.5,
-        "price": 3233.0
+        "price": 3025.0
       },
       "best_under": {
         "book": "Novig",
@@ -76753,7 +76799,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 24.5,
-          "price": 3233.0
+          "price": 3025.0
         },
         {
           "book": "Novig",
@@ -76795,7 +76841,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 15.5,
-        "price": -102.0
+        "price": 100.0
       },
       "best_under": {
         "book": "Novig",
@@ -76822,13 +76868,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 15.5,
-          "price": -102.0
+          "price": 100.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 15.5,
-          "price": -167.0
+          "price": -156.0
         },
         {
           "book": "Novig",
@@ -76870,7 +76916,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 376.0
+        "price": 388.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -76951,13 +76997,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": -203.0
+          "price": -208.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -106.0
+          "price": -104.0
         },
         {
           "book": "Novig",
@@ -76969,7 +77015,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 376.0
+          "price": 388.0
         },
         {
           "book": "Caesars",
@@ -77062,7 +77108,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -852.0
+          "price": -809.0
         },
         {
           "book": "Novig",
@@ -77074,7 +77120,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -4662.0
+          "price": -3471.0
         },
         {
           "book": "Novig",
@@ -77110,7 +77156,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "Caesars",
@@ -77185,13 +77231,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 6.5,
-          "price": -128.0
+          "price": -125.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 6.5,
-          "price": 100.0
+          "price": -102.0
         },
         {
           "book": "Novig",
@@ -77203,7 +77249,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": -2226.0
+          "price": -2122.0
         },
         {
           "book": "Novig",
@@ -77257,7 +77303,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 167.0
+          "price": 170.0
         },
         {
           "book": "Novig",
@@ -77356,7 +77402,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -2400.0
+          "price": -2074.0
         },
         {
           "book": "Novig",
@@ -77386,13 +77432,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 26.5,
-          "price": 113.0
+          "price": 115.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": -120.0
+          "price": -122.0
         },
         {
           "book": "Novig",
@@ -77410,13 +77456,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 25.5,
-          "price": -108.0
+          "price": -111.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 25.5,
-          "price": 102.0
+          "price": 100.0
         },
         {
           "book": "Novig",
@@ -77470,7 +77516,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 29.5,
-        "price": 456.0
+        "price": 525.0
       },
       "best_yes": null,
       "discrepancy": "30.0 line gap (29.5 to 59.5)",
@@ -77503,13 +77549,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 40.5,
-          "price": -115.0
+          "price": -120.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 40.5,
-          "price": -111.0
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -77521,7 +77567,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 49.5,
-          "price": -471.0
+          "price": -456.0
         },
         {
           "book": "Novig",
@@ -77551,13 +77597,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 43.5,
-          "price": 147.0
+          "price": 130.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 43.5,
-          "price": -212.0
+          "price": -264.0
         },
         {
           "book": "Novig",
@@ -77575,25 +77621,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 41.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 41.5,
-          "price": -144.0
+          "price": -133.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 42.5,
-          "price": 127.0
+          "price": 130.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 42.5,
-          "price": -163.0
+          "price": -156.0
         },
         {
           "book": "Novig",
@@ -77605,7 +77651,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": 456.0
+          "price": 525.0
         },
         {
           "book": "Novig",
@@ -77635,7 +77681,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 40.5,
-          "price": -111.0
+          "price": -108.0
         },
         {
           "book": "Novig",
@@ -77746,7 +77792,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": 326.0
+          "price": 317.0
         },
         {
           "book": "Novig",
@@ -77782,7 +77828,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": -2841.0
+          "price": -2678.0
         },
         {
           "book": "Novig",
@@ -77905,7 +77951,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": -308.0
+          "price": -300.0
         },
         {
           "book": "Novig",
@@ -77941,7 +77987,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1076.0
+          "price": 1011.0
         },
         {
           "book": "Novig",
@@ -78019,7 +78065,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 0.5,
-        "price": -111.0
+        "price": -113.0
       },
       "best_under": {
         "book": "Novig",
@@ -78034,7 +78080,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 0.5,
-          "price": -111.0
+          "price": -113.0
         },
         {
           "book": "Novig",
@@ -78109,7 +78155,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -108.0
+          "price": -102.0
         },
         {
           "book": "Novig",
@@ -78121,7 +78167,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -809.0
+          "price": -700.0
         },
         {
           "book": "Novig",
@@ -78133,7 +78179,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -3900.0
+          "price": -4445.0
         },
         {
           "book": "Caesars",
@@ -78151,7 +78197,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 106.0
+        "price": 108.0
       },
       "best_under": {
         "book": "DraftKings",
@@ -78178,25 +78224,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -245.0
+          "price": -239.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 8.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 8.5,
-          "price": -125.0
+          "price": -122.0
         }
       ]
     },
@@ -78208,13 +78254,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 7.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 239.0
+        "price": 300.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -78247,13 +78293,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 3.5,
-          "price": 120.0
+          "price": 118.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 3.5,
-          "price": -154.0
+          "price": -150.0
         },
         {
           "book": "Novig",
@@ -78271,7 +78317,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
@@ -78283,13 +78329,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": -441.0
+          "price": -388.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 239.0
+          "price": 300.0
         },
         {
           "book": "Novig",
@@ -78301,7 +78347,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -669.0
+          "price": -641.0
         },
         {
           "book": "Caesars",
@@ -78325,7 +78371,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 104.0
+        "price": 106.0
       },
       "best_yes": null,
       "discrepancy": "2.0 line gap (0.5 to 2.5)",
@@ -78364,7 +78410,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 104.0
+          "price": 106.0
         },
         {
           "book": "Novig",
@@ -78394,7 +78440,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 2757.0
+        "price": 3348.0
       },
       "best_under": {
         "book": "Novig",
@@ -78421,7 +78467,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": 127.0
+          "price": 130.0
         },
         {
           "book": "Novig",
@@ -78433,13 +78479,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 2757.0
+          "price": 3348.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -49900.0
+          "price": -99900.0
         },
         {
           "book": "Novig",
@@ -78451,7 +78497,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -1567.0
+          "price": -2400.0
         },
         {
           "book": "Caesars",
@@ -78649,13 +78695,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 15.5,
-          "price": 133.0
+          "price": 130.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 15.5,
-          "price": -326.0
+          "price": -292.0
         },
         {
           "book": "Novig",
@@ -78691,7 +78737,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": -488.0
+          "price": -441.0
         },
         {
           "book": "Novig",
@@ -78820,7 +78866,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": 135.0
+          "price": 138.0
         },
         {
           "book": "Novig",
@@ -78985,7 +79031,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -190.0
+          "price": -186.0
         },
         {
           "book": "Novig",
@@ -78997,7 +79043,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -488.0
+          "price": -506.0
         },
         {
           "book": "Caesars",
@@ -79033,7 +79079,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 953.0
+        "price": 1941.0
       },
       "best_under": {
         "book": "Novig",
@@ -79048,13 +79094,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 953.0
+          "price": 1941.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -6567.0
+          "price": -49900.0
         },
         {
           "book": "Novig",
@@ -79096,7 +79142,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 4.5,
-        "price": 223.0
+        "price": 228.0
       },
       "best_yes": null,
       "discrepancy": "15.0 line gap (4.5 to 19.5)",
@@ -79207,7 +79253,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": 223.0
+          "price": 228.0
         },
         {
           "book": "Caesars",
@@ -79243,13 +79289,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 14.5,
-        "price": 125.0
+        "price": 130.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 12.5,
-        "price": 127.0
+        "price": 117.0
       },
       "best_yes": null,
       "discrepancy": "2.0 line gap (12.5 to 14.5)",
@@ -79270,7 +79316,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": 125.0
+          "price": 130.0
         },
         {
           "book": "Novig",
@@ -79282,7 +79328,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 13.5,
-          "price": -122.0
+          "price": -144.0
         },
         {
           "book": "Novig",
@@ -79294,13 +79340,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 12.5,
-          "price": -130.0
+          "price": -133.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 12.5,
-          "price": 127.0
+          "price": 117.0
         }
       ]
     },
@@ -79312,7 +79358,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 1718.0
+        "price": 1900.0
       },
       "best_under": {
         "book": "Novig",
@@ -79363,7 +79409,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 251.0
+          "price": 257.0
         },
         {
           "book": "Novig",
@@ -79375,13 +79421,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 1718.0
+          "price": 1900.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -19900.0
+          "price": -16567.0
         },
         {
           "book": "Novig",
@@ -79465,13 +79511,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 3.5,
-        "price": 3126.0
+        "price": 3900.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": -133.0
+        "price": -130.0
       },
       "best_yes": null,
       "discrepancy": "3.0 line gap (0.5 to 3.5)",
@@ -79504,7 +79550,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 3126.0
+          "price": 3900.0
         },
         {
           "book": "Novig",
@@ -79522,7 +79568,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": -133.0
+          "price": -130.0
         },
         {
           "book": "Novig",
@@ -79619,6 +79665,12 @@
         },
         {
           "book": "Novig",
+          "outcome": "Under",
+          "line": 9.5,
+          "price": -33233.0
+        },
+        {
+          "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
           "price": 733.0
@@ -79633,7 +79685,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 217.0
+          "price": 208.0
         },
         {
           "book": "Novig",
@@ -79645,13 +79697,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": 111.0
+          "price": 115.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -150.0
+          "price": -194.0
         },
         {
           "book": "Novig",
@@ -79675,7 +79727,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": 163.0
+          "price": 160.0
         },
         {
           "book": "BetMGM",
@@ -79750,13 +79802,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 7.5,
-          "price": -122.0
+          "price": -125.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 7.5,
-          "price": -104.0
+          "price": -102.0
         },
         {
           "book": "Novig",
@@ -79792,13 +79844,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -113.0
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -79810,7 +79862,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 8.5,
-          "price": -182.0
+          "price": -174.0
         },
         {
           "book": "Novig",
@@ -79828,7 +79880,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": 641.0
+          "price": 614.0
         },
         {
           "book": "Novig",
@@ -79909,13 +79961,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 16.5,
-          "price": -104.0
+          "price": -108.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 16.5,
-          "price": -122.0
+          "price": -120.0
         },
         {
           "book": "Novig",
@@ -79933,7 +79985,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 1329.0
+          "price": 1233.0
         },
         {
           "book": "Novig",
@@ -79957,7 +80009,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 16.5,
-          "price": -130.0
+          "price": -135.0
         },
         {
           "book": "Novig",
@@ -79999,7 +80051,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 400.0
+        "price": 388.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -80074,7 +80126,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 400.0
+          "price": 388.0
         },
         {
           "book": "Novig",
@@ -80122,7 +80174,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 3.5,
-        "price": 2930.0
+        "price": 3233.0
       },
       "best_under": {
         "book": "BetRivers",
@@ -80161,7 +80213,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": 471.0
+          "price": 488.0
         },
         {
           "book": "Novig",
@@ -80179,13 +80231,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -3025.0
+          "price": -3126.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 2930.0
+          "price": 3233.0
         },
         {
           "book": "Novig",
@@ -80197,7 +80249,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "BetMGM",
@@ -80272,19 +80324,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -12400.0
+          "price": -11011.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 506.0
+          "price": 545.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -669.0
+          "price": -700.0
         },
         {
           "book": "Novig",
@@ -80443,7 +80495,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -1438.0
+          "price": -1567.0
         },
         {
           "book": "Caesars",
@@ -80584,19 +80636,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 12.5,
-          "price": -150.0
+          "price": -144.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 13.5,
-          "price": 104.0
+          "price": 106.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": -239.0
+          "price": -150.0
         },
         {
           "book": "Novig",
@@ -80608,7 +80660,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -99900.0
+          "price": -49900.0
         },
         {
           "book": "BetMGM",
@@ -80788,10 +80840,10 @@
         "price": 2400.0
       },
       "best_under": {
-        "book": "Novig",
+        "book": "BetMGM",
         "outcome": "Under",
         "line": 0.5,
-        "price": 113.0
+        "price": 110.0
       },
       "best_yes": null,
       "discrepancy": "3.0 line gap (0.5 to 3.5)",
@@ -80854,7 +80906,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 113.0
+          "price": 108.0
         },
         {
           "book": "Novig",
@@ -80917,7 +80969,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 2464.0
+          "price": 2532.0
         },
         {
           "book": "Novig",
@@ -80935,7 +80987,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -700.0
+          "price": -641.0
         },
         {
           "book": "Novig",
@@ -81139,7 +81191,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 12.5,
-          "price": -102.0
+          "price": -104.0
         },
         {
           "book": "Novig",
@@ -81220,13 +81272,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 11.5,
-          "price": 1011.0
+          "price": 953.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": -2122.0
+          "price": -1900.0
         },
         {
           "book": "Novig",
@@ -81379,7 +81431,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -669.0
+          "price": -641.0
         },
         {
           "book": "Novig",
@@ -81415,7 +81467,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 8.5,
-        "price": 133.0
+        "price": 130.0
       },
       "best_yes": null,
       "discrepancy": "12.0 line gap (7.5 to 19.5)",
@@ -81460,7 +81512,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": 344.0
+          "price": 365.0
         },
         {
           "book": "Novig",
@@ -81514,7 +81566,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 8.5,
-          "price": 133.0
+          "price": 130.0
         },
         {
           "book": "Novig",
@@ -81526,7 +81578,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 10.5,
-          "price": -160.0
+          "price": -156.0
         },
         {
           "book": "BetMGM",
@@ -81661,19 +81713,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 16.5,
-          "price": -212.0
+          "price": -208.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 16.5,
-          "price": 167.0
+          "price": 138.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 17.5,
-          "price": -170.0
+          "price": -167.0
         },
         {
           "book": "Novig",
@@ -81721,7 +81773,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 3.5,
-        "price": 641.0
+        "price": 669.0
       },
       "best_yes": null,
       "discrepancy": "10.0 line gap (3.5 to 13.5)",
@@ -81772,7 +81824,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": 641.0
+          "price": 669.0
         },
         {
           "book": "Novig",
@@ -81808,7 +81860,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": -3233.0
+          "price": -2757.0
         },
         {
           "book": "Novig",
@@ -81820,13 +81872,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": -852.0
+          "price": -900.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 6.5,
-          "price": -144.0
+          "price": -147.0
         },
         {
           "book": "Novig",
@@ -81844,7 +81896,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -127.0
+          "price": -125.0
         },
         {
           "book": "BetMGM",
@@ -81943,7 +81995,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 1233.0
+        "price": 1150.0
       },
       "best_under": {
         "book": "Novig",
@@ -81994,7 +82046,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1233.0
+          "price": 1150.0
         },
         {
           "book": "Novig",
@@ -82105,13 +82157,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 19.5,
-          "price": -104.0
+          "price": 100.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 19.5,
-          "price": -122.0
+          "price": -128.0
         },
         {
           "book": "Novig",
@@ -82129,13 +82181,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 852.0
+          "price": 900.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": -1150.0
+          "price": -1076.0
         },
         {
           "book": "Novig",
@@ -82165,7 +82217,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 20.5,
-          "price": 141.0
+          "price": 138.0
         },
         {
           "book": "Novig",
@@ -82183,7 +82235,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": -120.0
+          "price": -125.0
         },
         {
           "book": "Novig",
@@ -82195,7 +82247,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": 245.0
+          "price": 251.0
         },
         {
           "book": "BetMGM",
@@ -82234,10 +82286,10 @@
         "price": 3471.0
       },
       "best_under": {
-        "book": "Novig",
+        "book": "FanDuel",
         "outcome": "Under",
         "line": 24.5,
-        "price": 106.0
+        "price": -106.0
       },
       "best_yes": null,
       "discrepancy": "20.0 line gap (24.5 to 44.5)",
@@ -82269,14 +82321,14 @@
         {
           "book": "FanDuel",
           "outcome": "Over",
-          "line": 25.5,
-          "price": -104.0
+          "line": 24.5,
+          "price": -120.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
-          "line": 25.5,
-          "price": -122.0
+          "line": 24.5,
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -82288,7 +82340,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": -194.0
+          "price": -292.0
         },
         {
           "book": "Novig",
@@ -82306,7 +82358,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": 106.0
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -82330,7 +82382,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -2603.0
+          "price": -3604.0
         },
         {
           "book": "Novig",
@@ -82342,7 +82394,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": -953.0
+          "price": -900.0
         },
         {
           "book": "Novig",
@@ -82354,7 +82406,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 25.5,
-          "price": -135.0
+          "price": -167.0
         },
         {
           "book": "BetMGM",
@@ -82477,7 +82529,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 147.0
+          "price": 150.0
         },
         {
           "book": "Novig",
@@ -82489,13 +82541,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": -163.0
+          "price": -178.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -102.0
+          "price": 100.0
         },
         {
           "book": "BetMGM",
@@ -82531,7 +82583,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 400.0
+        "price": 426.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -82564,25 +82616,25 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 3.5,
-          "price": 114.0
+          "price": 116.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 3.5,
-          "price": -146.0
+          "price": -148.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": -506.0
+          "price": -488.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 400.0
+          "price": 426.0
         },
         {
           "book": "Novig",
@@ -82684,7 +82736,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 1941.0
+        "price": 1983.0
       },
       "best_under": {
         "book": "Novig",
@@ -82735,7 +82787,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1941.0
+          "price": 1983.0
         },
         {
           "book": "Novig",
@@ -82753,7 +82805,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -441.0
+          "price": -426.0
         },
         {
           "book": "Novig",
@@ -82813,7 +82865,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 9.5,
-        "price": 228.0
+        "price": 233.0
       },
       "best_yes": null,
       "discrepancy": "15.0 line gap (9.5 to 24.5)",
@@ -82846,13 +82898,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 12.5,
-          "price": -113.0
+          "price": -118.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 12.5,
-          "price": -113.0
+          "price": -108.0
         },
         {
           "book": "Novig",
@@ -82876,7 +82928,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 24.5,
-          "price": -4662.0
+          "price": -4445.0
         },
         {
           "book": "Novig",
@@ -82894,7 +82946,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": 160.0
+          "price": 153.0
         },
         {
           "book": "Novig",
@@ -82906,7 +82958,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 12.5,
-          "price": -108.0
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -82924,7 +82976,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": 228.0
+          "price": 233.0
         },
         {
           "book": "BetMGM",
@@ -82960,7 +83012,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 39.5,
-        "price": 2074.0
+        "price": 2122.0
       },
       "best_under": {
         "book": "Novig",
@@ -82999,13 +83051,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 22.5,
-          "price": -108.0
+          "price": -111.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 22.5,
-          "price": -118.0
+          "price": -115.0
         },
         {
           "book": "Novig",
@@ -83083,7 +83135,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 39.5,
-          "price": 2074.0
+          "price": 2122.0
         },
         {
           "book": "BetMGM",
@@ -83176,7 +83228,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 13.5,
-          "price": -4900.0
+          "price": -4662.0
         },
         {
           "book": "Novig",
@@ -83242,13 +83294,13 @@
           "book": "Caesars",
           "outcome": "Over",
           "line": 7.5,
-          "price": 110.0
+          "price": 111.0
         },
         {
           "book": "Caesars",
           "outcome": "Under",
           "line": 7.5,
-          "price": -150.0
+          "price": -165.0
         }
       ]
     },
@@ -83536,7 +83588,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 34.5,
-        "price": 2532.0
+        "price": 2841.0
       },
       "best_under": {
         "book": "Novig",
@@ -83611,7 +83663,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": -953.0
+          "price": -900.0
         },
         {
           "book": "Novig",
@@ -83635,13 +83687,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 17.5,
-          "price": -127.0
+          "price": -138.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 17.5,
-          "price": -115.0
+          "price": -106.0
         },
         {
           "book": "Novig",
@@ -83659,7 +83711,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 34.5,
-          "price": 2532.0
+          "price": 2841.0
         },
         {
           "book": "Novig",
@@ -83713,7 +83765,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 44.5,
-        "price": 3348.0
+        "price": 3471.0
       },
       "best_under": {
         "book": "Novig",
@@ -83794,13 +83846,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": -441.0
+          "price": -426.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 44.5,
-          "price": 3348.0
+          "price": 3471.0
         },
         {
           "book": "Novig",
@@ -83812,13 +83864,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 26.5,
-          "price": -130.0
+          "price": -125.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 26.5,
-          "price": -122.0
+          "price": -277.0
         },
         {
           "book": "Novig",
@@ -83872,7 +83924,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 1438.0
+        "price": 1567.0
       },
       "best_yes": null,
       "discrepancy": "10.0 line gap (1.5 to 11.5)",
@@ -83941,19 +83993,25 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 4.5,
-          "price": -174.0
+          "price": -167.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": 117.0
+          "price": 122.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 11.5,
           "price": 3233.0
+        },
+        {
+          "book": "Novig",
+          "outcome": "Under",
+          "line": 11.5,
+          "price": -99900.0
         },
         {
           "book": "Novig",
@@ -83965,7 +84023,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 1438.0
+          "price": 1567.0
         },
         {
           "book": "Novig",
@@ -84031,7 +84089,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 953.0
+        "price": 1011.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (0.5 to 6.5)",
@@ -84106,7 +84164,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -1567.0
+          "price": -1438.0
         },
         {
           "book": "Novig",
@@ -84118,19 +84176,19 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 953.0
+          "price": 1011.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 186.0
+          "price": 190.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -199.0
+          "price": -203.0
         },
         {
           "book": "Novig",
@@ -84142,7 +84200,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 285.0
+          "price": 292.0
         },
         {
           "book": "Novig",
@@ -84229,25 +84287,25 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 4.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 4.5,
-          "price": -136.0
+          "price": -138.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 213.0
+          "price": 223.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -257.0
+          "price": -264.0
         },
         {
           "book": "Novig",
@@ -84259,13 +84317,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -33233.0
+          "price": -49900.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": 733.0
+          "price": 809.0
         },
         {
           "book": "Novig",
@@ -84307,7 +84365,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -135.0
+          "price": -182.0
         },
         {
           "book": "BetMGM",
@@ -84523,13 +84581,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 21.5,
-          "price": -111.0
+          "price": -108.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 21.5,
-          "price": -115.0
+          "price": -118.0
         },
         {
           "book": "Novig",
@@ -84547,7 +84605,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 456.0
+          "price": 471.0
         },
         {
           "book": "Novig",
@@ -84565,13 +84623,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": -2678.0
+          "price": -2841.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 22.5,
-          "price": 111.0
+          "price": 104.0
         },
         {
           "book": "Novig",
@@ -84583,7 +84641,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 20.5,
-          "price": -138.0
+          "price": -141.0
         },
         {
           "book": "Novig",
@@ -84607,13 +84665,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 21.5,
-          "price": -108.0
+          "price": -106.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 21.5,
-          "price": -127.0
+          "price": -113.0
         },
         {
           "book": "BetMGM",
@@ -84643,7 +84701,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 1.5,
-        "price": 317.0
+        "price": 308.0
       },
       "best_yes": null,
       "discrepancy": "6.0 line gap (1.5 to 7.5)",
@@ -84676,19 +84734,19 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 3.5,
-          "price": 144.0
+          "price": 142.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 3.5,
-          "price": -186.0
+          "price": -184.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 641.0
+          "price": 614.0
         },
         {
           "book": "Novig",
@@ -84718,7 +84776,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 317.0
+          "price": 308.0
         },
         {
           "book": "Novig",
@@ -84799,13 +84857,13 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 2.5,
-          "price": 114.0
+          "price": 112.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 2.5,
-          "price": -146.0
+          "price": -142.0
         },
         {
           "book": "Novig",
@@ -84829,7 +84887,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -1011.0
+          "price": -1076.0
         },
         {
           "book": "Novig",
@@ -84841,7 +84899,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -4900.0
+          "price": -4662.0
         },
         {
           "book": "Novig",
@@ -84859,13 +84917,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": 115.0
+          "price": 111.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -117.0
+          "price": -113.0
         },
         {
           "book": "Novig",
@@ -84913,7 +84971,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 2400.0
+        "price": 2339.0
       },
       "best_under": {
         "book": "Novig",
@@ -84928,7 +84986,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 2400.0
+          "price": 2339.0
         },
         {
           "book": "Novig",
@@ -84958,7 +85016,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 0.5,
-          "price": -182.0
+          "price": -194.0
         },
         {
           "book": "Novig",
@@ -84988,7 +85046,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 4.5,
-        "price": 167.0
+        "price": 163.0
       },
       "best_yes": null,
       "discrepancy": "10.0 line gap (4.5 to 14.5)",
@@ -85063,7 +85121,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": 167.0
+          "price": 163.0
         },
         {
           "book": "Novig",
@@ -85123,7 +85181,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 10.5,
-        "price": 106.0
+        "price": 108.0
       },
       "best_under": {
         "book": "Novig",
@@ -85174,7 +85232,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 10.5,
-          "price": 106.0
+          "price": 108.0
         },
         {
           "book": "Novig",
@@ -85231,19 +85289,19 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 2.5,
-          "price": -104.0
+          "price": -108.0
         },
         {
           "book": "FanDuel",
           "outcome": "Under",
           "line": 2.5,
-          "price": -122.0
+          "price": -118.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": -102.0
+          "price": 100.0
         },
         {
           "book": "Novig",
@@ -85285,7 +85343,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -264.0
+          "price": -257.0
         },
         {
           "book": "BetMGM",
@@ -85360,7 +85418,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -900.0
+          "price": -953.0
         },
         {
           "book": "Novig",
@@ -85384,7 +85442,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -308.0
+          "price": -300.0
         },
         {
           "book": "Novig",
@@ -85531,7 +85589,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 567.0
+          "price": 590.0
         },
         {
           "book": "Novig",
@@ -85690,7 +85748,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": -251.0
+          "price": -245.0
         },
         {
           "book": "Novig",
@@ -85780,7 +85838,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 44.5,
-        "price": 1718.0
+        "price": 2074.0
       },
       "best_under": {
         "book": "FanDuel",
@@ -85843,7 +85901,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 44.5,
-          "price": 1718.0
+          "price": 2074.0
         },
         {
           "book": "Novig",
@@ -85861,13 +85919,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 28.5,
-          "price": -125.0
+          "price": -122.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 29.5,
-          "price": 130.0
+          "price": 127.0
         },
         {
           "book": "Novig",
@@ -85885,7 +85943,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -1941.0
+          "price": -1718.0
         },
         {
           "book": "Novig",
@@ -85972,7 +86030,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 115.0
+          "price": 117.0
         },
         {
           "book": "Novig",
@@ -86014,7 +86072,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -1718.0
+          "price": -1567.0
         },
         {
           "book": "Novig",
@@ -86026,7 +86084,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": 144.0
+          "price": 150.0
         },
         {
           "book": "Caesars",
@@ -86062,7 +86120,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 5.5,
-        "price": 2122.0
+        "price": 1983.0
       },
       "best_under": {
         "book": "Novig",
@@ -86119,13 +86177,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -186.0
+          "price": -190.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 2122.0
+          "price": 1983.0
         },
         {
           "book": "Novig",
@@ -86173,7 +86231,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": 156.0
+          "price": 153.0
         },
         {
           "book": "Caesars",
@@ -86224,7 +86282,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 953.0
+          "price": 1011.0
         },
         {
           "book": "Novig",
@@ -86254,13 +86312,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": 257.0
+          "price": 264.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -355.0
+          "price": -335.0
         }
       ]
     },
@@ -86413,7 +86471,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 14.5,
-        "price": 135.0
+        "price": 138.0
       },
       "best_under": {
         "book": "Novig",
@@ -86440,13 +86498,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": 135.0
+          "price": 138.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": -167.0
+          "price": -170.0
         },
         {
           "book": "Novig",
@@ -86464,7 +86522,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 12.5,
-          "price": -106.0
+          "price": -108.0
         },
         {
           "book": "Novig",
@@ -86593,7 +86651,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -1150.0
+          "price": -1233.0
         },
         {
           "book": "Caesars",
@@ -86623,7 +86681,7 @@
         "book": "Novig",
         "outcome": "Under",
         "line": 0.5,
-        "price": 150.0
+        "price": 156.0
       },
       "best_yes": null,
       "discrepancy": "4.0 line gap (0.5 to 4.5)",
@@ -86662,13 +86720,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": 150.0
+          "price": 156.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 1900.0
+          "price": 1718.0
         },
         {
           "book": "Novig",
@@ -86785,7 +86843,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -770.0
+          "price": -852.0
         },
         {
           "book": "Novig",
@@ -86815,7 +86873,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": -203.0
+          "price": -170.0
         },
         {
           "book": "Novig",
@@ -86833,7 +86891,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -153.0
+          "price": -150.0
         },
         {
           "book": "Caesars",
@@ -86869,13 +86927,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 49.5,
-        "price": 1718.0
+        "price": 2122.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 19.5,
-        "price": 590.0
+        "price": 641.0
       },
       "best_yes": null,
       "discrepancy": "30.0 line gap (19.5 to 49.5)",
@@ -86920,19 +86978,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 39.5,
-          "price": 525.0
+          "price": 506.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 39.5,
-          "price": -669.0
+          "price": -641.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 49.5,
-          "price": 1718.0
+          "price": 2122.0
         },
         {
           "book": "Novig",
@@ -86944,7 +87002,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 44.5,
-          "price": -1983.0
+          "price": -2028.0
         },
         {
           "book": "Novig",
@@ -86956,7 +87014,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 19.5,
-          "price": 590.0
+          "price": 641.0
         },
         {
           "book": "Novig",
@@ -86980,7 +87038,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 31.5,
-          "price": -163.0
+          "price": -153.0
         },
         {
           "book": "Novig",
@@ -86992,7 +87050,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 29.5,
-          "price": 111.0
+          "price": 108.0
         },
         {
           "book": "Novig",
@@ -87064,13 +87122,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 64.5,
-        "price": 1329.0
+        "price": 1718.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 34.5,
-        "price": 471.0
+        "price": 335.0
       },
       "best_yes": null,
       "discrepancy": "30.0 line gap (34.5 to 64.5)",
@@ -87133,13 +87191,13 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 59.5,
-          "price": -1150.0
+          "price": -1011.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 64.5,
-          "price": 1329.0
+          "price": 1718.0
         },
         {
           "book": "Novig",
@@ -87151,13 +87209,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 34.5,
-          "price": -809.0
+          "price": -641.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 34.5,
-          "price": 471.0
+          "price": 335.0
         },
         {
           "book": "Novig",
@@ -87169,7 +87227,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 54.5,
-          "price": -456.0
+          "price": -426.0
         },
         {
           "book": "Novig",
@@ -87181,7 +87239,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 46.5,
-          "price": -133.0
+          "price": -125.0
         },
         {
           "book": "Novig",
@@ -87316,7 +87374,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 15.5,
-          "price": 388.0
+          "price": 400.0
         },
         {
           "book": "Novig",
@@ -87334,7 +87392,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 11.5,
-          "price": 113.0
+          "price": 117.0
         },
         {
           "book": "Novig",
@@ -87487,7 +87545,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 4.5,
-          "price": -1329.0
+          "price": -1233.0
         },
         {
           "book": "Novig",
@@ -87559,7 +87617,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 3.5,
-        "price": 1718.0
+        "price": 1900.0
       },
       "best_under": {
         "book": "Novig",
@@ -87586,31 +87644,31 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": 1718.0
+          "price": 1900.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 3.5,
-          "price": -4248.0
+          "price": -7592.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 1.5,
-          "price": 208.0
+          "price": 203.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -264.0
+          "price": -270.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 1076.0
+          "price": 1233.0
         }
       ]
     },
@@ -87622,13 +87680,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 19.5,
-        "price": 1900.0
+        "price": 1941.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 7.5,
-        "price": 133.0
+        "price": 135.0
       },
       "best_yes": null,
       "discrepancy": "12.0 line gap (7.5 to 19.5)",
@@ -87697,7 +87755,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 1900.0
+          "price": 1941.0
         },
         {
           "book": "Novig",
@@ -87709,13 +87767,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 7.5,
-          "price": -178.0
+          "price": -170.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": 133.0
+          "price": 135.0
         },
         {
           "book": "Novig",
@@ -87727,7 +87785,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 9.5,
-          "price": -141.0
+          "price": -138.0
         },
         {
           "book": "Caesars",
@@ -87763,13 +87821,13 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 19.5,
-        "price": 138.0
+        "price": 144.0
       },
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
         "line": 14.5,
-        "price": 167.0
+        "price": 163.0
       },
       "best_yes": null,
       "discrepancy": "5.0 line gap (14.5 to 19.5)",
@@ -87790,19 +87848,19 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 14.5,
-          "price": -212.0
+          "price": -208.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 14.5,
-          "price": 167.0
+          "price": 163.0
         },
         {
           "book": "Novig",
           "outcome": "Over",
           "line": 19.5,
-          "price": 138.0
+          "price": 144.0
         },
         {
           "book": "Novig",
@@ -87814,13 +87872,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 15.5,
-          "price": -251.0
+          "price": -190.0
         },
         {
           "book": "Novig",
           "outcome": "Under",
           "line": 15.5,
-          "price": -117.0
+          "price": -115.0
         },
         {
           "book": "Novig",
@@ -87844,7 +87902,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 17.5,
-          "price": -167.0
+          "price": -156.0
         }
       ]
     },
@@ -87919,7 +87977,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 3.5,
-          "price": -1011.0
+          "price": -953.0
         },
         {
           "book": "Novig",
@@ -87979,7 +88037,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 7.5,
-          "price": -117.0
+          "price": -113.0
         },
         {
           "book": "Novig",
@@ -88031,7 +88089,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 0.5,
-          "price": 590.0
+          "price": 567.0
         },
         {
           "book": "Novig",
@@ -88193,7 +88251,7 @@
           "book": "FanDuel",
           "outcome": "Over",
           "line": 4.5,
-          "price": -120.0
+          "price": -122.0
         },
         {
           "book": "FanDuel",
@@ -88253,7 +88311,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 5.5,
-          "price": -245.0
+          "price": -233.0
         },
         {
           "book": "BetMGM",
@@ -88288,8 +88346,8 @@
       "best_under": {
         "book": "Novig",
         "outcome": "Under",
-        "line": 8.5,
-        "price": 108.0
+        "line": 9.5,
+        "price": 104.0
       },
       "best_yes": null,
       "discrepancy": "2.0 line gap (8.5 to 10.5)",
@@ -88316,7 +88374,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 8.5,
-          "price": 108.0
+          "price": -3126.0
         },
         {
           "book": "Novig",
@@ -88364,7 +88422,7 @@
         "book": "Novig",
         "outcome": "Over",
         "line": 9.5,
-        "price": 2173.0
+        "price": 2678.0
       },
       "best_under": {
         "book": "Novig",
@@ -88427,7 +88485,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 2.5,
-          "price": -233.0
+          "price": -239.0
         },
         {
           "book": "Novig",
@@ -88439,7 +88497,7 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 5.5,
-          "price": 355.0
+          "price": 365.0
         },
         {
           "book": "Novig",
@@ -88463,7 +88521,13 @@
           "book": "Novig",
           "outcome": "Over",
           "line": 9.5,
-          "price": 2173.0
+          "price": 2678.0
+        },
+        {
+          "book": "Novig",
+          "outcome": "Under",
+          "line": 9.5,
+          "price": -99900.0
         },
         {
           "book": "Novig",
@@ -88538,7 +88602,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 2.5,
-          "price": -2464.0
+          "price": -2603.0
         },
         {
           "book": "Novig",
@@ -88556,7 +88620,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 1.5,
-          "price": -953.0
+          "price": -770.0
         },
         {
           "book": "Novig",
@@ -88568,7 +88632,7 @@
           "book": "Novig",
           "outcome": "Under",
           "line": 0.5,
-          "price": -170.0
+          "price": -178.0
         },
         {
           "book": "BetMGM",
