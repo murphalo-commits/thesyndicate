@@ -305,10 +305,11 @@ def get_active_golf_sports(api_key):
 
 def fetch_odds_api(api_key, sports, bookmakers, odds_format):
     """Fetches lines from The Odds API for all active books and sports.
-    Returns (odds_rows, events_by_sport).
+    Returns (odds_rows, events_by_sport, links_map).
     """
     odds_rows = []
     events_by_sport = {}
+    links_map = {}
     
     regions = "us"
     if "novig" in bookmakers:
@@ -321,7 +322,7 @@ def fetch_odds_api(api_key, sports, bookmakers, odds_format):
         url = (
             f"{ODDS_API_BASE}/sports/{sport}/odds/"
             f"?apiKey={api_key}&regions={regions}&markets={markets_param}"
-            f"&oddsFormat={odds_format}&bookmakers={','.join(bookmakers)}"
+            f"&oddsFormat={odds_format}&bookmakers={','.join(bookmakers)}&includeLinks=true"
         )
         try:
             req = urllib.request.Request(url, method="GET")
@@ -338,13 +339,20 @@ def fetch_odds_api(api_key, sports, bookmakers, odds_format):
                     for book in event.get("bookmakers", []):
                         book_title = book["title"]
                         last_update = book["last_update"]
+                        book_link = book.get("link") or ""
+                        if book_link and (event_id, book_title) not in links_map:
+                            links_map[(event_id, book_title)] = book_link
                         
                         for market in book.get("markets", []):
                             market_key = market["key"]
+                            market_link = market.get("link") or ""
                             for outcome in market.get("outcomes", []):
                                 name = outcome["name"]
                                 price = outcome["price"]
                                 point = outcome.get("point", "")
+                                best_link = outcome.get("link") or market_link or book_link
+                                if best_link:
+                                    links_map[(event_id, book_title, market_key, name, str(point))] = best_link
                                 formatted_commence = format_to_eastern(commence_time)
                                 formatted_update = format_to_eastern(last_update)
                                 odds_rows.append([
@@ -355,11 +363,12 @@ def fetch_odds_api(api_key, sports, bookmakers, odds_format):
         except Exception as e:
             print(f"Error fetching {sport} from The Odds API: {e}")
             
-    return odds_rows, events_by_sport
+    return odds_rows, events_by_sport, links_map
 
 def fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, horizon_hours=36, allowed_sports=None):
     """Fetches player props from The Odds API for games scheduled within horizon_hours for allowed sports."""
     props_rows = []
+    prop_links_map = {}
     now_utc = datetime.now(timezone.utc)
     cutoff_utc = now_utc + timedelta(hours=horizon_hours)
     
@@ -399,7 +408,7 @@ def fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, horizo
             url = (
                 f"{ODDS_API_BASE}/sports/{sport}/events/{eid}/odds"
                 f"?apiKey={api_key}&regions={regions}&markets={markets_str}"
-                f"&oddsFormat={odds_format}&bookmakers={','.join(bookmakers)}"
+                f"&oddsFormat={odds_format}&bookmakers={','.join(bookmakers)}&includeLinks=true"
             )
             try:
                 req = urllib.request.Request(url, method="GET")
@@ -407,9 +416,13 @@ def fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, horizo
                     data = json.loads(res.read().decode("utf-8"))
                     for book in data.get("bookmakers", []):
                         b_title = book.get("title", "")
+                        b_link = book.get("link") or ""
+                        if b_link and (eid, b_title) not in prop_links_map:
+                            prop_links_map[(eid, b_title)] = b_link
                         for market in book.get("markets", []):
                             m_key = market.get("key", "")
                             m_label = MARKET_LABELS.get(m_key, m_key)
+                            m_link = market.get("link") or ""
                             last_update = market.get("last_update", "")
                             for outcome in market.get("outcomes", []):
                                 p_name = outcome.get("description", "")
@@ -419,6 +432,9 @@ def fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, horizo
                                 if not p_name and o_name:
                                     p_name = o_name
                                     o_name = "Yes"
+                                best_link = outcome.get("link") or m_link or b_link
+                                if best_link:
+                                    prop_links_map[(eid, b_title, m_label, p_name, o_name, str(line))] = best_link
                                     
                                 formatted_commence = format_to_eastern(commence_time)
                                 formatted_update = format_to_eastern(last_update)
@@ -431,7 +447,7 @@ def fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, horizo
                 
             time.sleep(0.1)
             
-    return props_rows
+    return props_rows, prop_links_map
 
 def prob_to_american(prob, format_type="american"):
     """Converts a decimal probability to American or standard decimal odds."""
@@ -840,8 +856,10 @@ def find_novig_quote(home_team, away_team, market_key, outcome_name, point, dept
                 
     return None, ""
 
-def export_mobile_data(odds_data_with_liq, props_data):
+def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_links_map=None):
     """Exports lightweight JSON bundle for mobile web app."""
+    links_map = links_map or {}
+    prop_links_map = prop_links_map or {}
     try:
         def american_to_implied(price):
             try:
@@ -985,6 +1003,13 @@ def export_mobile_data(odds_data_with_liq, props_data):
             except Exception:
                 return 0
 
+        def _find_link(eid, book, m_key_raw, outcome, point):
+            return (
+                links_map.get((eid, book, m_key_raw, outcome, str(point)))
+                or links_map.get((eid, book))
+                or ""
+            )
+
         events = {}
         outrights_events = {}
         for row in odds_data_with_liq:
@@ -993,6 +1018,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                 price_val = float(price)
             except Exception:
                 continue
+
+            row_link = _find_link(eid, book, market, outcome, point)
 
             if market in ["outrights", "outright"]:
                 if eid not in outrights_events:
@@ -1010,7 +1037,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                 t_ev["golfers"][outcome].append({
                     "book": book,
                     "price": price_val,
-                    "liquidity": _parse_liq(liq)
+                    "liquidity": _parse_liq(liq),
+                    "link": row_link
                 })
                 continue
 
@@ -1034,12 +1062,15 @@ def export_mobile_data(odds_data_with_liq, props_data):
             if book not in ev["markets"][m_key]:
                 ev["markets"][m_key][book] = []
 
-            ev["markets"][m_key][book].append({
+            mkt_entry = {
                 "outcome": outcome,
                 "point": point,
                 "price": price_val,
                 "liquidity": _parse_liq(liq)
-            })
+            }
+            if row_link:
+                mkt_entry["link"] = row_link
+            ev["markets"][m_key][book].append(mkt_entry)
 
         outrights_list = []
         for eid, t_ev in outrights_events.items():
@@ -1051,19 +1082,26 @@ def export_mobile_data(odds_data_with_liq, props_data):
                 best_retail = max(retail_entries, key=lambda x: x["price"]) if retail_entries else best_overall
                 best_novig = max(novig_entries, key=lambda x: x["price"]) if novig_entries else None
                 books_dict = {}
+                books_links = {}
                 for x in entries:
                     if x["book"] not in books_dict or x["price"] > books_dict[x["book"]]:
                         books_dict[x["book"]] = x["price"]
+                        if x.get("link"):
+                            books_links[x["book"]] = x["link"]
                 golfers_out.append({
                     "name": g_name,
                     "best_book": best_overall["book"],
                     "best_price": best_overall["price"],
                     "best_liquidity": best_overall["liquidity"],
+                    "best_link": best_overall.get("link", ""),
                     "retail_best_book": best_retail["book"],
                     "retail_best_price": best_retail["price"],
+                    "retail_best_link": best_retail.get("link", ""),
                     "novig_price": best_novig["price"] if best_novig else None,
                     "novig_liquidity": best_novig["liquidity"] if best_novig else 0,
-                    "books": books_dict
+                    "novig_link": best_novig.get("link", "") if best_novig else "",
+                    "books": books_dict,
+                    "books_links": books_links
                 })
             # Sort from favorite (highest implied prob / lowest American odds) to longshot
             golfers_out.sort(key=lambda g: -american_to_implied(g["retail_best_price"]))
@@ -1093,7 +1131,7 @@ def export_mobile_data(odds_data_with_liq, props_data):
             for book, rows in ev["markets"]["h2h"].items():
                 is_novig = (book.lower() == "novig")
                 for r in rows:
-                    entry = {"book": book, "price": r["price"], "liquidity": r["liquidity"]}
+                    entry = {"book": book, "price": r["price"], "liquidity": r["liquidity"], "link": r.get("link", "")}
                     if r["outcome"] == home:
                         if best_ml_home is None or r["price"] > best_ml_home["price"]:
                             best_ml_home = entry
@@ -1143,8 +1181,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                             "net_hold_taker": round(tot_imp_net * 100, 2),
                             "commence_time": ev["commence_time"],
                             "is_novig": has_novig,
-                            "side_a": {"name": away, "outcome": f"{away} ML", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
-                            "side_b": {"name": home, "outcome": f"{home} ML", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"]}
+                            "side_a": {"name": away, "outcome": f"{away} ML", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"], "link": s_a.get("link", "")},
+                            "side_b": {"name": home, "outcome": f"{home} ML", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"], "link": s_b.get("link", "")}
                         })
 
             # Spreads: Bucket by target home point so away point is strictly opposite (-point)
@@ -1162,7 +1200,7 @@ def export_mobile_data(odds_data_with_liq, props_data):
                     target_home_pt = pt_val if is_home else -pt_val
                     if target_home_pt not in spread_buckets:
                         spread_buckets[target_home_pt] = {"retail_home": [], "retail_away": [], "novig_home": [], "novig_away": []}
-                    entry = {"book": book, "point": pt_val, "price": r["price"], "liquidity": r["liquidity"]}
+                    entry = {"book": book, "point": pt_val, "price": r["price"], "liquidity": r["liquidity"], "link": r.get("link", "")}
                     if is_home:
                         if is_novig: spread_buckets[target_home_pt]["novig_home"].append(entry)
                         else: spread_buckets[target_home_pt]["retail_home"].append(entry)
@@ -1224,8 +1262,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                                 "net_hold_taker": round(tot_imp_net * 100, 2),
                                 "commence_time": ev["commence_time"],
                                 "is_novig": has_novig,
-                                "side_a": {"name": away, "outcome": f"{away} {pt_a_str}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
-                                "side_b": {"name": home, "outcome": f"{home} {pt_b_str}", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"]}
+                                "side_a": {"name": away, "outcome": f"{away} {pt_a_str}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"], "link": s_a.get("link", "")},
+                                "side_b": {"name": home, "outcome": f"{home} {pt_b_str}", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"], "link": s_b.get("link", "")}
                             })
 
             # Totals: Bucket by total point
@@ -1241,7 +1279,7 @@ def export_mobile_data(odds_data_with_liq, props_data):
                         continue
                     if pt_val not in total_buckets:
                         total_buckets[pt_val] = {"retail_over": [], "retail_under": [], "novig_over": [], "novig_under": []}
-                    entry = {"book": book, "point": pt_val, "price": r["price"], "liquidity": r["liquidity"]}
+                    entry = {"book": book, "point": pt_val, "price": r["price"], "liquidity": r["liquidity"], "link": r.get("link", "")}
                     if r["outcome"].lower() == "over":
                         if is_novig: total_buckets[pt_val]["novig_over"].append(entry)
                         else: total_buckets[pt_val]["retail_over"].append(entry)
@@ -1300,8 +1338,8 @@ def export_mobile_data(odds_data_with_liq, props_data):
                                 "net_hold_taker": round(tot_imp_net * 100, 2),
                                 "commence_time": ev["commence_time"],
                                 "is_novig": has_novig,
-                                "side_a": {"name": "Over", "outcome": f"Over {pt:g}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"]},
-                                "side_b": {"name": "Under", "outcome": f"Under {pt:g}", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"]}
+                                "side_a": {"name": "Over", "outcome": f"Over {pt:g}", "book": s_a["book"], "price": s_a["price"], "liquidity": s_a["liquidity"], "link": s_a.get("link", "")},
+                                "side_b": {"name": "Under", "outcome": f"Under {pt:g}", "book": s_b["book"], "price": s_b["price"], "liquidity": s_b["liquidity"], "link": s_b.get("link", "")}
                             })
 
             # Fallback if no spread/total found for matchup
@@ -1360,7 +1398,12 @@ def export_mobile_data(odds_data_with_liq, props_data):
                     pt = r["line"]
                     if pt != '' and pt is not None:
                         distinct_lines.add(float(pt))
-                    lines_by_book.append({"book": r["book"], "outcome": r["outcome"], "line": float(pt) if pt != '' and pt is not None else None, "price": pval})
+                    p_link = (
+                        prop_links_map.get((r["eid"], r["book"], r["market"], r["player"], r["outcome"], str(pt)))
+                        or prop_links_map.get((r["eid"], r["book"]))
+                        or ""
+                    )
+                    lines_by_book.append({"book": r["book"], "outcome": r["outcome"], "line": float(pt) if pt != '' and pt is not None else None, "price": pval, "link": p_link})
 
                 disc_note = f"{round(max(distinct_lines) - min(distinct_lines), 1)} line gap ({min(distinct_lines)} to {max(distinct_lines)})" if len(distinct_lines) > 1 and max(distinct_lines) > min(distinct_lines) else ""
                 overs = [l for l in lines_by_book if str(l["outcome"]).lower() == "over"]
@@ -1473,7 +1516,7 @@ def main():
         
     # 1. Fetch standard odds
     update_status(settings_sheet, "Refreshing standard odds...")
-    odds_data, events_by_sport = fetch_odds_api(api_key, sports, bookmakers, odds_format)
+    odds_data, events_by_sport, links_map = fetch_odds_api(api_key, sports, bookmakers, odds_format)
     
     # 2. Fetch Novig GQL Depth if enabled
     depth_data = []
@@ -1584,6 +1627,7 @@ def main():
         
     # 3. Fetch Player Props if enabled
     props_data = []
+    prop_links_map = {}
     if fetch_props:
         # Determine allowed sports for player props
         allowed_prop_sports = []
@@ -1597,7 +1641,7 @@ def main():
             
         print(f"Player props active sports: {allowed_prop_sports}")
         update_status(settings_sheet, "Refreshing player props...")
-        props_data = fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, props_horizon, allowed_prop_sports)
+        props_data, prop_links_map = fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, props_horizon, allowed_prop_sports)
         
         # Connect to or create 'Player Props Data' tab
         try:
@@ -1636,7 +1680,7 @@ def main():
     update_status(settings_sheet, status_summary)
     
     # Export mobile-ready JSON bundle for mobile web app
-    export_mobile_data(odds_data_with_liquidity, props_data)
+    export_mobile_data(odds_data_with_liquidity, props_data, links_map, prop_links_map)
     
     print(f"[{get_eastern_now().strftime('%I:%M:%S %p ET')}] Done!")
 
