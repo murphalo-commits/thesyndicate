@@ -708,6 +708,11 @@
             return num > 0 ? (100 / (num + 100)) : (Math.abs(num) / (Math.abs(num) + 100));
         }
 
+        function formatNovigPct(rawPrice) {
+            const p = americanToImplied(rawPrice);
+            return p ? `${(p * 100).toFixed(1)}%` : '';
+        }
+
         function impliedToAmerican(p) {
             if (!p || p <= 0 || p >= 1) return null;
             return p >= 0.5 ? -Math.round((100 * p) / (1 - p)) : Math.round((100 * (1 - p)) / p);
@@ -1213,18 +1218,22 @@
             const isNovig = data.book === 'Novig';
             const bookBadge = getBookBadge(data.book);
             const formattedPrice = formatAmericanOdds(data.price);
+            const novigRawPrice = isNovig ? (data.rawPrice !== undefined ? data.rawPrice : data.price) : null;
+            const novigPct = novigRawPrice !== null ? formatNovigPct(novigRawPrice) : '';
+            const novigPctPill = novigPct ? `<span class="text-[8.5px] font-mono font-bold px-1 rounded bg-slate-800/90 text-slate-200 border border-slate-700/80 leading-tight shrink-0">${novigPct}</span>` : '';
             const feeTooltip = (isNovig && data.rawPrice !== undefined && data.rawPrice !== data.price)
-                ? ` title="Novig Raw: ${formatAmericanOdds(data.rawPrice)} → Net: ${formattedPrice} (${data.feeCoeff === 0.06 ? 'Live' : 'Pre-game'} take fee)"`
+                ? ` title="Novig Raw: ${formatAmericanOdds(data.rawPrice)} (${novigPct}) → Net: ${formattedPrice} (${data.feeCoeff === 0.06 ? 'Live' : 'Pre-game'} take fee)"`
                 : '';
 
             // Check if Novig offers an edge when in Retail Best mode
             const hasNovigEdge = (showNovigMode === 'retail' && !isNovig && novigAlt && novigAlt.price !== null && (americanToDec(novigAlt.price) > americanToDec(data.price) + 0.001));
+            const edgePct = hasNovigEdge ? formatNovigPct(novigAlt.rawPrice !== undefined ? novigAlt.rawPrice : novigAlt.price) : '';
             const edgeTitle = hasNovigEdge
                 ? ((novigAlt.rawPrice !== undefined && novigAlt.rawPrice !== novigAlt.price)
-                    ? `Novig Raw: ${formatAmericanOdds(novigAlt.rawPrice)} → Net: ${formatAmericanOdds(novigAlt.price)}`
-                    : `Novig Exchange: ${formatAmericanOdds(novigAlt.price)}`)
+                    ? `Novig Raw: ${formatAmericanOdds(novigAlt.rawPrice)} (${edgePct}) → Net: ${formatAmericanOdds(novigAlt.price)}`
+                    : `Novig Exchange: ${formatAmericanOdds(novigAlt.price)}${edgePct ? ` (${edgePct})` : ''}`)
                 : '';
-            const novigEdgeBadge = hasNovigEdge ? `<span class="inline-flex items-center text-[7px] font-black px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 leading-none shrink-0" title="${edgeTitle}">⚡${formatAmericanOdds(novigAlt.price)}</span>` : '';
+            const novigEdgeBadge = hasNovigEdge ? `<span class="inline-flex items-center text-[7px] font-black px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 leading-none shrink-0" title="${edgeTitle}">⚡${formatAmericanOdds(novigAlt.price)}${edgePct ? ` · ${edgePct}` : ''}</span>` : '';
             const liqBadge = (isNovig && data.liquidity !== null && data.liquidity !== undefined) ? `<span class="text-[7px] font-bold text-emerald-400 ml-1 tracking-tight shrink-0">Liq $${Math.round(data.liquidity)}</span>` : '';
 
             const cellUrl = resolveBookLink(data.link, data.book);
@@ -1236,8 +1245,9 @@
             if (type === 'ml') {
                 return `
                     ${openTag}
-                        <div class="flex items-center justify-center space-x-0.5">
+                        <div class="flex items-center justify-center space-x-1">
                             <span class="text-xs font-black ${isNovig ? 'text-emerald-400' : 'text-white'} leading-none tracking-tight">${formattedPrice}</span>
+                            ${novigPctPill}
                         </div>
                         <div class="flex items-center justify-center space-x-1 mt-1 leading-none">
                             ${novigEdgeBadge ? novigEdgeBadge : '<span class="text-[8.5px] font-medium text-slate-400">ML</span>'}
@@ -1256,8 +1266,9 @@
                             <span class="text-xs font-bold text-white tracking-tight">${pointStr}</span>
                             ${bookBadge}
                         </div>
-                        <div class="flex items-center justify-center space-x-0.5 mt-1 leading-none">
+                        <div class="flex items-center justify-center space-x-1 mt-1 leading-none">
                             <span class="text-[9.5px] font-extrabold ${isNovig ? 'text-emerald-400' : 'text-slate-300'}">${formattedPrice}</span>
+                            ${novigPctPill}
                             ${novigEdgeBadge}
                             ${liqBadge}
                         </div>
@@ -1274,8 +1285,9 @@
                             <span class="text-xs font-bold text-white tracking-tight">${pointStr}</span>
                             ${bookBadge}
                         </div>
-                        <div class="flex items-center justify-center space-x-0.5 mt-1 leading-none">
+                        <div class="flex items-center justify-center space-x-1 mt-1 leading-none">
                             <span class="text-[9.5px] font-extrabold ${isNovig ? 'text-emerald-400' : 'text-slate-300'}">${formattedPrice}</span>
+                            ${novigPctPill}
                             ${novigEdgeBadge}
                             ${liqBadge}
                         </div>
@@ -1379,17 +1391,21 @@
                     const bestPrice = (useNovig && novigBeatsRetail) ? effNovig : retailPrice;
                     const bestBook = (useNovig && novigBeatsRetail) ? 'Novig' : retailBook;
                     const isNovigBest = bestBook === 'Novig';
+                    const bestNovigPctPill = (isNovigBest && g.novig_price !== undefined && g.novig_price !== null)
+                        ? `<span class="text-[9px] font-mono font-bold px-1 rounded bg-slate-800/90 text-slate-200 border border-slate-700/80">${formatNovigPct(g.novig_price)}</span>`
+                        : '';
                     const bookComparisons = allBooks
                         .filter(b => g.books && g.books[b] !== undefined)
                         .map(b => {
                             const rawP = g.books[b];
                             const p = (b === 'Novig' && outrightCoeff > 0) ? getNovigEffectivePrice(rawP, outrightCoeff) : rawP;
                             const isBest = p === bestPrice;
-                            const titleAttr = (b === 'Novig' && rawP !== p) ? ` title="Raw: ${formatAmericanOdds(rawP)} → Net: ${formatAmericanOdds(p)}"` : '';
+                            const bPct = b === 'Novig' ? formatNovigPct(rawP) : '';
+                            const titleAttr = (b === 'Novig' && rawP !== p) ? ` title="Raw: ${formatAmericanOdds(rawP)} (${bPct}) → Net: ${formatAmericanOdds(p)}"` : '';
                             const bUrl = resolveBookLink(g.books_links?.[b], b);
                             return `<a href="${escapeAttr(bUrl)}" target="_blank" rel="noopener noreferrer"${titleAttr} class="flex items-center justify-between bg-slate-950/70 hover:bg-slate-900 px-2 py-1 rounded border ${isBest ? 'border-emerald-500/40' : 'border-slate-800'} hover:border-emerald-400/60 transition no-underline">
                                 ${getBookBadge(b)}
-                                <span class="text-[10px] font-bold ${isBest ? 'text-emerald-400' : 'text-slate-300'} ml-1">${formatAmericanOdds(p)} <span class="text-[8px] opacity-60">↗</span></span>
+                                <span class="text-[10px] font-bold ${isBest ? 'text-emerald-400' : 'text-slate-300'} ml-1">${formatAmericanOdds(p)}${bPct ? ` <span class="text-[8.5px] font-mono text-slate-400">(${bPct})</span>` : ''} <span class="text-[8px] opacity-60">↗</span></span>
                             </a>`;
                         }).join('');
 
@@ -1403,6 +1419,7 @@
                                 <div class="flex items-center space-x-1.5 shrink-0">
                                     <div class="px-2 py-1 rounded-lg bg-slate-900 border ${isNovigBest ? 'border-emerald-500/50 text-emerald-400' : 'border-slate-700 text-emerald-400'} font-black text-xs flex items-center space-x-1.5">
                                         <span>${formatAmericanOdds(bestPrice)}</span>
+                                        ${bestNovigPctPill}
                                         ${getBookBadge(bestBook)}
                                     </div>
                                     <span class="text-slate-500 text-[10px]" id="golferArrow_${tourn.id}_${idx}">▾</span>
@@ -1711,10 +1728,10 @@
                                     <span class="text-[8px] opacity-60">↗</span>
                                 </a>
                             </td>
-                            <td class="py-1.5 px-1 ${b === bestAwayBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(awayMl)}</td>
-                            <td class="py-1.5 px-1 ${b === bestHomeBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(homeMl)}</td>
-                            <td class="py-1.5 px-1 text-slate-300">${awaySpd ? `${awaySpd.point > 0 ? '+' : ''}${awaySpd.point} (${formatAmericanOdds(spdPrice)})` : '-'}</td>
-                            <td class="py-1.5 px-1 text-slate-300">${overTot ? `${overTot.point} (${formatAmericanOdds(totPrice)})` : '-'}</td>
+                            <td class="py-1.5 px-1 ${b === bestAwayBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(awayMl)}${(isNovig && rawAwayMl !== undefined && rawAwayMl !== null) ? `<span class="text-[8.5px] font-mono text-slate-400"> (${formatNovigPct(rawAwayMl)})</span>` : ''}</td>
+                            <td class="py-1.5 px-1 ${b === bestHomeBook ? 'text-emerald-400 font-black' : 'text-slate-300'}">${formatAmericanOdds(homeMl)}${(isNovig && rawHomeMl !== undefined && rawHomeMl !== null) ? `<span class="text-[8.5px] font-mono text-slate-400"> (${formatNovigPct(rawHomeMl)})</span>` : ''}</td>
+                            <td class="py-1.5 px-1 text-slate-300">${awaySpd ? `${awaySpd.point > 0 ? '+' : ''}${awaySpd.point} (${formatAmericanOdds(spdPrice)})${isNovig ? `<span class="text-[8.5px] font-mono text-slate-400"> ${formatNovigPct(awaySpd.price)}</span>` : ''}` : '-'}</td>
+                            <td class="py-1.5 px-1 text-slate-300">${overTot ? `${overTot.point} (${formatAmericanOdds(totPrice)})${isNovig ? `<span class="text-[8.5px] font-mono text-slate-400"> ${formatNovigPct(overTot.price)}</span>` : ''}` : '-'}</td>
                         </tr>
                     `;
                 }
@@ -1875,6 +1892,8 @@
                     `<span class="text-[8.5px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 rounded shrink-0">⚡ Novig Hedge</span>` :
                     `<span class="text-[8.5px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 rounded shrink-0">🏢 Retail Only</span>`;
 
+                const pctPillA = arb.side_a.book === 'Novig' ? `<span class="text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-100 border border-slate-700">${formatNovigPct(p1)}</span>` : '';
+                const pctPillB = arb.side_b.book === 'Novig' ? `<span class="text-[9.5px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-100 border border-slate-700">${formatNovigPct(p2)}</span>` : '';
                 const netPillA = cA > 0 ? `<span class="text-[9px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded">Net ${formatAmericanOdds(getNovigEffectivePrice(p1, cA))}</span>` : '';
                 const netPillB = cB > 0 ? `<span class="text-[9px] font-bold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.2 rounded">Net ${formatAmericanOdds(getNovigEffectivePrice(p2, cB))}</span>` : '';
                 const feeRowA = cA > 0 ? `<div class="flex justify-between text-[10px] text-amber-300/90 mt-0.5"><span>Est. Fee:</span><strong id="feeA_${idx}" class="text-amber-400 font-bold">-$${stakes.feeA}</strong></div>` : '';
@@ -1912,8 +1931,9 @@
                                         ${(arb.side_a.liquidity !== null && arb.side_a.liquidity !== undefined) ? `<span class="text-[9px] text-emerald-400 font-semibold shrink-0">Liq $${arb.side_a.liquidity}</span>` : ''}
                                     </div>
                                     <div class="text-[11px] font-bold text-slate-200 truncate">${formatOutcomeSchool(arb.side_a)}</div>
-                                    <div class="flex items-center space-x-1.5 my-0.5">
+                                    <div class="flex items-center flex-wrap gap-1 my-0.5">
                                         <span class="text-sm font-black text-cyan-400 group-hover:text-cyan-300">${formatAmericanOdds(arb.side_a.price)}</span>
+                                        ${pctPillA}
                                         ${netPillA}
                                     </div>
                                 </a>
@@ -1941,8 +1961,9 @@
                                         ${(arb.side_b.liquidity !== null && arb.side_b.liquidity !== undefined) ? `<span class="text-[9px] text-emerald-400 font-semibold shrink-0">Liq $${arb.side_b.liquidity}</span>` : ''}
                                     </div>
                                     <div class="text-[11px] font-bold text-slate-200 truncate">${formatOutcomeSchool(arb.side_b)}</div>
-                                    <div class="flex items-center space-x-1.5 my-0.5">
+                                    <div class="flex items-center flex-wrap gap-1 my-0.5">
                                         <span class="text-sm font-black text-cyan-400 group-hover:text-cyan-300">${formatAmericanOdds(arb.side_b.price)}</span>
+                                        ${pctPillB}
                                         ${netPillB}
                                     </div>
                                 </a>
