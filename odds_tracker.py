@@ -2,6 +2,8 @@ import os
 import sys
 import json
 import time
+import threading
+import argparse
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 import urllib.request
@@ -108,8 +110,11 @@ def get_google_sheet():
     scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
     creds = None
 
+    script_creds_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), CREDENTIALS_FILE)
     if os.path.exists(CREDENTIALS_FILE):
         creds = ServiceAccountCredentials.from_json_keyfile_name(CREDENTIALS_FILE, scope)
+    elif os.path.exists(script_creds_path):
+        creds = ServiceAccountCredentials.from_json_keyfile_name(script_creds_path, scope)
     elif os.environ.get("GOOGLE_CREDENTIALS"):
         try:
             creds_dict = json.loads(os.environ["GOOGLE_CREDENTIALS"])
@@ -856,8 +861,8 @@ def find_novig_quote(home_team, away_team, market_key, outcome_name, point, dept
                 
     return None, ""
 
-def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_links_map=None):
-    """Exports lightweight JSON bundle for mobile web app."""
+def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_links_map=None, output_path="mobile_data.json"):
+    """Exports lightweight JSON bundle for mobile web app and returns the dict."""
     links_map = links_map or {}
     prop_links_map = prop_links_map or {}
     try:
@@ -1434,35 +1439,111 @@ def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_link
             "arbs": arbs_list,
             "props": props_list
         }
-        with open("mobile_data.json", "w", encoding="utf-8") as f:
-            json.dump(output, f, indent=2)
-        print(f"Exported mobile_data.json ({len(matchups_list)} matchups, {len(outrights_list)} outrights, {len(arbs_list)} arbs, {len(props_list)} props).")
+        if output_path:
+            out_dir = os.path.dirname(os.path.abspath(output_path))
+            if out_dir and not os.path.exists(out_dir):
+                os.makedirs(out_dir, exist_ok=True)
+            tmp_path = f"{output_path}.tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                json.dump(output, f, indent=2)
+            os.replace(tmp_path, output_path)
+            print(f"Exported {output_path} ({len(matchups_list)} matchups, {len(outrights_list)} outrights, {len(arbs_list)} arbs, {len(props_list)} props).")
+        return output
     except Exception as e:
         print(f"Warning: Could not export mobile_data.json: {e}")
+        return None
 
-def main():
+def _write_sheets_tabs(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, fetch_props, props_data):
+    """Writes refreshed depth, odds, and props tabs back to Google Sheets."""
+    try:
+        if depth_data:
+            print(f"Writing {len(depth_data)} rows of depth levels to 'Novig Market Depth' tab...")
+            depth_sheet.clear()
+            depth_headers = [
+                "Event Name", "Sport", "Market Type", "Outcome Name", "Line",
+                "Side", "Odds", "Max Bet Size (Liquidity)", "Depth Level", "Outcome Class"
+            ]
+            depth_sheet.update(range_name="A1", values=[depth_headers] + depth_data)
+
+        print(f"Writing {len(odds_data_with_liquidity)} rows of odds with matched liquidity to 'Odds Data' tab...")
+        data_sheet.clear_basic_filter()
+        data_sheet.clear()
+
+        headers = [
+            "Event ID", "Sport", "Commence Time (ET)", "Home Team", "Away Team",
+            "Bookmaker", "Market", "Outcome", "Point", "Price", "Last Update (ET)",
+            "Liquidity (USD)"
+        ]
+
+        if odds_data_with_liquidity:
+            total_odds_rows = len(odds_data_with_liquidity) + 1
+            if data_sheet.row_count < total_odds_rows:
+                data_sheet.resize(rows=total_odds_rows + 200, cols=max(15, data_sheet.col_count))
+            data_sheet.update(range_name="A1", values=[headers] + odds_data_with_liquidity)
+        else:
+            data_sheet.update(range_name="A1", values=[headers])
+
+        if fetch_props:
+            try:
+                props_sheet = sheet.worksheet("Player Props Data")
+            except gspread.exceptions.WorksheetNotFound:
+                props_sheet = sheet.add_worksheet(title="Player Props Data", rows=max(5000, len(props_data) + 500), cols=15)
+
+            print(f"Writing {len(props_data)} rows of player props to 'Player Props Data' tab...")
+            props_sheet.clear_basic_filter()
+            props_sheet.clear()
+
+            props_headers = [
+                "Event ID", "Sport", "Commence Time (ET)", "Matchup",
+                "Player Name", "Prop Market", "Outcome", "Line",
+                "Bookmaker", "Price", "Last Update (ET)"
+            ]
+
+            if props_data:
+                all_props = [props_headers] + props_data
+                if props_sheet.row_count < len(all_props):
+                    props_sheet.resize(rows=len(all_props) + 500, cols=max(15, props_sheet.col_count))
+                chunk_size = 2000
+                for i in range(0, len(all_props), chunk_size):
+                    chunk = all_props[i:i + chunk_size]
+                    props_sheet.update(range_name=f"A{i + 1}", values=chunk)
+            else:
+                props_sheet.update(range_name="A1", values=[props_headers])
+
+        status_summary = f"Odds refresh complete. Updated {len(odds_data)} game lines"
+        if fetch_props:
+            status_summary += f" & {len(props_data)} player props."
+        else:
+            status_summary += "."
+        update_status(settings_sheet, status_summary)
+    except Exception as e:
+        print(f"Warning: Background Google Sheets write failed: {e}")
+
+
+def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile_data.json"):
     print(f"[{get_eastern_now().strftime('%I:%M:%S %p ET')}] Connecting to Google Sheets...")
     sheet = get_google_sheet()
-    
+
     settings_sheet = sheet.worksheet("Settings")
     data_sheet = sheet.worksheet("Odds Data")
     depth_sheet = sheet.worksheet("Novig Market Depth")
-    
-    ensure_settings_rows(settings_sheet)
-    
+
+    if not write_sheets_async:
+        ensure_settings_rows(settings_sheet)
+
     print("Reading settings configuration...")
     settings = read_settings(settings_sheet)
-    
+
     api_key = settings.get("The Odds API Key", "").strip()
     odds_format = settings.get("Odds Format (american or decimal)", "american").strip()
     fetch_props = settings.get("Fetch Player Props", True)
     props_horizon = float(settings.get("Props Time Horizon (Hours)", 36))
-    
+
     if not api_key:
         print("Error: The Odds API Key is missing in sheet cell B2.")
         update_status(settings_sheet, "Error: Missing The Odds API Key.")
-        sys.exit(1)
-        
+        raise RuntimeError("Missing The Odds API Key in Google Sheet cell B2.")
+
     # Get active sports from checkbox toggles
     sports = []
     sport_keys = [
@@ -1475,7 +1556,7 @@ def main():
         if settings.get(key) is True:
             sport_code = key.split("(")[1].split(")")[0]
             sports.append(sport_code)
-            
+
     # Include tennis dynamically
     if settings.get("Tennis (all active tournaments)") is True:
         print("Scanning active tennis tournament keys...")
@@ -1488,7 +1569,7 @@ def main():
         print("Scanning active golf tournament & match keys...")
         active_golf = get_active_golf_sports(api_key)
         sports.extend(active_golf)
-        
+
     # Get bookmakers
     bookmakers = []
     books_keys = [
@@ -1503,92 +1584,76 @@ def main():
     for key, code in books_keys:
         if settings.get(key) is True:
             bookmakers.append(code)
-            
+
     if not sports:
         update_status(settings_sheet, "Error: No sports selected.")
-        print("Error: No sports checked.")
-        sys.exit(1)
-        
+        raise RuntimeError("No sports selected in Google Sheet Settings.")
+
     if not bookmakers:
         update_status(settings_sheet, "Error: No bookmakers selected.")
-        print("Error: No bookmakers checked.")
-        sys.exit(1)
-        
+        raise RuntimeError("No bookmakers selected in Google Sheet Settings.")
+
     # 1. Fetch standard odds
-    update_status(settings_sheet, "Refreshing standard odds...")
+    if write_sheets and not write_sheets_async:
+        update_status(settings_sheet, "Refreshing standard odds...")
     odds_data, events_by_sport, links_map = fetch_odds_api(api_key, sports, bookmakers, odds_format)
-    
+
     # 2. Fetch Novig GQL Depth if enabled
     depth_data = []
     if "novig" in bookmakers:
-        update_status(settings_sheet, "Refreshing Novig order book depth...")
-        
-        # Translate checked sports to Novig leagues
+        if write_sheets and not write_sheets_async:
+            update_status(settings_sheet, "Refreshing Novig order book depth...")
+
         novig_leagues = []
         for sport in sports:
             mapped = map_sport_to_novig_league(sport)
             novig_leagues.extend(mapped)
         if golf_enabled:
             novig_leagues.extend(["PGA", "GOLF", "LIV"])
-        novig_leagues = list(set(novig_leagues)) # Deduplicate
-        
+        novig_leagues = list(set(novig_leagues))
+
         if novig_leagues:
             depth_data = fetch_novig_depth(novig_leagues, odds_format, odds_data)
-            
-        if depth_data:
-            print(f"Writing {len(depth_data)} rows of depth levels to 'Novig Market Depth' tab...")
-            print("Clearing 'Novig Market Depth' tab...")
-            depth_sheet.clear()
-            depth_headers = [
-                "Event Name", "Sport", "Market Type", "Outcome Name", "Line",
-                "Side", "Odds", "Max Bet Size (Liquidity)", "Depth Level", "Outcome Class"
-            ]
-            depth_sheet.update(range_name="A1", values=[depth_headers] + depth_data)
-        else:
-            print("Warning: No Novig depth data retrieved. Preserving existing 'Novig Market Depth' tab.")
-            
+
     # Match and embed Novig liquidity directly into the standard Odds Data rows,
     # and synthesize missing Novig rows directly from Novig GQL depth if The Odds API omitted them.
     odds_data_with_liquidity = []
     novig_existing = set()
-    
+
     for row in odds_data:
         bookmaker = row[5]
         liquidity = ""
-        
+
         if bookmaker.lower() == "novig":
             home_team = row[3]
             away_team = row[4]
             market_key = row[6]
             outcome_name = row[7]
             point = row[8]
-            
+
             n_odds, liquidity = find_novig_quote(home_team, away_team, market_key, outcome_name, point, depth_data)
-            # Drop any Novig line we can't verify in our depth data, even if depth failed to fetch
             if n_odds is None and depth_data:
                 continue
-                
-            # If Novig GQL has real-time odds, ensure the price reflects live exchange book
+
             if n_odds:
                 row[9] = n_odds
             novig_existing.add((row[0], row[6], row[7], str(row[8])))
-            
+
         row_copy = list(row)
         row_copy.append(liquidity)
         odds_data_with_liquidity.append(row_copy)
-        
+
     # Synthesize missing Novig rows if Novig was selected
     if "novig" in bookmakers and depth_data:
         update_time = get_eastern_now().strftime("%Y-%m-%d %I:%M:%S %p")
-        
-        # Collect distinct market outcomes across all other bookmakers
+
         outcomes_by_game = {}
         for row in odds_data:
             eid, sport_title, formatted_commence, home_team, away_team, book_title, market_key, name, point, price, formatted_update = row
             key = (eid, market_key, name, str(point))
             if key not in novig_existing and key not in outcomes_by_game:
                 outcomes_by_game[key] = (eid, sport_title, formatted_commence, home_team, away_team, market_key, name, point)
-                
+
         synthesized_count = 0
         for key, meta in outcomes_by_game.items():
             eid, sport_title, formatted_commence, home_team, away_team, market_key, name, point = meta
@@ -1600,89 +1665,62 @@ def main():
                 ]
                 odds_data_with_liquidity.append(synthesized_row)
                 synthesized_count += 1
-                
+
         print(f"Synthesized {synthesized_count} missing Novig rows directly from Novig GraphQL depth.")
-        
-    # Write to Odds Data sheet
-    print(f"Writing {len(odds_data_with_liquidity)} rows of odds with matched liquidity to 'Odds Data' tab...")
-    data_sheet.clear_basic_filter()
-    
-    print("Clearing 'Odds Data' tab...")
-    data_sheet.clear()
-    
-    headers = [
-        "Event ID", "Sport", "Commence Time (ET)", "Home Team", "Away Team",
-        "Bookmaker", "Market", "Outcome", "Point", "Price", "Last Update (ET)",
-        "Liquidity (USD)"
-    ]
-    
-    if odds_data_with_liquidity:
-        total_odds_rows = len(odds_data_with_liquidity) + 1
-        if data_sheet.row_count < total_odds_rows:
-            print(f"Expanding 'Odds Data' sheet from {data_sheet.row_count} to {total_odds_rows + 200} rows...")
-            data_sheet.resize(rows=total_odds_rows + 200, cols=max(15, data_sheet.col_count))
-        data_sheet.update(range_name="A1", values=[headers] + odds_data_with_liquidity)
-    else:
-        data_sheet.update(range_name="A1", values=[headers])
-        
+
     # 3. Fetch Player Props if enabled
     props_data = []
     prop_links_map = {}
     if fetch_props:
-        # Determine allowed sports for player props
         allowed_prop_sports = []
         for label, sport_code, _ in PROPS_SPORT_CONFIG:
             if settings.get(label) is True:
                 allowed_prop_sports.append(sport_code)
-                
-        # If no specific prop sport toggles are checked, fallback to active checked sports
+
         if not allowed_prop_sports:
             allowed_prop_sports = [s for s in sports if s in PROP_MARKETS]
-            
+
         print(f"Player props active sports: {allowed_prop_sports}")
-        update_status(settings_sheet, "Refreshing player props...")
+        if write_sheets and not write_sheets_async:
+            update_status(settings_sheet, "Refreshing player props...")
         props_data, prop_links_map = fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, props_horizon, allowed_prop_sports)
-        
-        # Connect to or create 'Player Props Data' tab
-        try:
-            props_sheet = sheet.worksheet("Player Props Data")
-        except gspread.exceptions.WorksheetNotFound:
-            print("Creating 'Player Props Data' worksheet...")
-            props_sheet = sheet.add_worksheet(title="Player Props Data", rows=max(5000, len(props_data) + 500), cols=15)
-            
-        print(f"Writing {len(props_data)} rows of player props to 'Player Props Data' tab...")
-        props_sheet.clear_basic_filter()
-        props_sheet.clear()
-        
-        props_headers = [
-            "Event ID", "Sport", "Commence Time (ET)", "Matchup",
-            "Player Name", "Prop Market", "Outcome", "Line",
-            "Bookmaker", "Price", "Last Update (ET)"
-        ]
-        
-        if props_data:
-            all_props = [props_headers] + props_data
-            if props_sheet.row_count < len(all_props):
-                print(f"Expanding 'Player Props Data' sheet from {props_sheet.row_count} to {len(all_props) + 500} rows...")
-                props_sheet.resize(rows=len(all_props) + 500, cols=max(15, props_sheet.col_count))
-            chunk_size = 2000
-            for i in range(0, len(all_props), chunk_size):
-                chunk = all_props[i:i + chunk_size]
-                props_sheet.update(range_name=f"A{i + 1}", values=chunk)
+
+    # Export mobile-ready JSON bundle immediately so API callers get fresh lines fast
+    output = export_mobile_data(
+        odds_data_with_liquidity,
+        props_data,
+        links_map,
+        prop_links_map,
+        output_path=output_path,
+    )
+
+    if write_sheets:
+        if write_sheets_async:
+            t = threading.Thread(
+                target=_write_sheets_tabs,
+                args=(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, fetch_props, props_data),
+                daemon=True,
+            )
+            t.start()
         else:
-            props_sheet.update(range_name="A1", values=[props_headers])
-            
-    status_summary = f"Odds refresh complete. Updated {len(odds_data)} game lines"
-    if fetch_props:
-        status_summary += f" & {len(props_data)} player props."
-    else:
-        status_summary += "."
-    update_status(settings_sheet, status_summary)
-    
-    # Export mobile-ready JSON bundle for mobile web app
-    export_mobile_data(odds_data_with_liquidity, props_data, links_map, prop_links_map)
-    
+            _write_sheets_tabs(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, fetch_props, props_data)
+
     print(f"[{get_eastern_now().strftime('%I:%M:%S %p ET')}] Done!")
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Refresh sportsbook & Novig odds")
+    parser.add_argument("--fast", action="store_true", help="Write mobile_data.json immediately and update Google Sheets asynchronously")
+    parser.add_argument("--no-sheets", action="store_true", help="Skip writing back to Google Sheets tabs")
+    parser.add_argument("--output", default="mobile_data.json", help="Output path for mobile_data.json")
+    args = parser.parse_args()
+    run_refresh(
+        write_sheets=not args.no_sheets,
+        write_sheets_async=args.fast,
+        output_path=args.output,
+    )
+
 
 if __name__ == "__main__":
     main()

@@ -564,6 +564,11 @@
                         <input type="text" id="appsScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec"
                             class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-emerald-500 font-mono">
                     </div>
+                    <div>
+                        <label class="block font-semibold text-slate-300 text-[10px] mb-1">Refresh PIN (Optional — Cloud Run):</label>
+                        <input type="password" id="refreshPinInput" placeholder="Leave blank if no PIN is required"
+                            class="w-full bg-slate-950/80 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 text-xs focus:outline-none focus:border-emerald-500 font-mono">
+                    </div>
                     <div class="pt-1">
                         <button onclick="triggerCloudScanFromSettings()" class="w-full py-1.5 bg-gradient-to-r from-amber-500 to-emerald-500 hover:from-amber-400 hover:to-emerald-400 text-slate-950 font-black rounded-lg text-xs transition active:scale-95 shadow-sm">
                             ⚡ Run Cloud Scan Now
@@ -652,7 +657,7 @@
             <div class="bg-slate-950/70 p-2.5 rounded-xl border border-slate-800 text-[10.5px] space-y-1">
                 <div class="flex justify-between text-slate-400">
                     <span>Estimated Duration:</span>
-                    <span class="text-amber-400 font-bold">~45 seconds</span>
+                    <span id="scanModalEstDuration" class="text-amber-400 font-bold">~45 seconds</span>
                 </div>
                 <div class="flex justify-between text-slate-400">
                     <span>Auto-Sync When Done:</span>
@@ -2551,6 +2556,8 @@ function setLiqFilter(val) {
         // Settings Modal
         function openSettingsModal() {
             document.getElementById('appsScriptUrlInput').value = localStorage.getItem('oddshub_apps_script_url') || '';
+            const pinInp = document.getElementById('refreshPinInput');
+            if (pinInp) pinInp.value = localStorage.getItem('oddshub_refresh_pin') || '';
             const stateSel = document.getElementById('userStateSelect');
             if (stateSel) stateSel.value = localStorage.getItem('oddshub_user_state') || '';
             document.getElementById('settingsModal').classList.remove('hidden');
@@ -2566,6 +2573,15 @@ function setLiqFilter(val) {
                 localStorage.setItem('oddshub_apps_script_url', url);
             } else {
                 localStorage.removeItem('oddshub_apps_script_url');
+            }
+            const pinInp = document.getElementById('refreshPinInput');
+            if (pinInp) {
+                const pinVal = pinInp.value.trim();
+                if (pinVal) {
+                    localStorage.setItem('oddshub_refresh_pin', pinVal);
+                } else {
+                    localStorage.removeItem('oddshub_refresh_pin');
+                }
             }
             const stateSel = document.getElementById('userStateSelect');
             if (stateSel) {
@@ -2583,12 +2599,38 @@ function setLiqFilter(val) {
 
         // In-App Cloud Scan Logic
         const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyjTQYiFdNS01kdxJNM6tSHIkZPEozEOM1kYWk_fifiKYPu-E7LqY7wsudKSt1Y-MzL/exec';
+        let hasLiveBackend = false;
+        let backendPinRequired = false;
+
+        async function detectLiveBackend() {
+            try {
+                const res = await fetch('./api/config', { cache: 'no-store' });
+                if (res.ok) {
+                    const cfg = await res.json();
+                    if (cfg && cfg.backend === 'cloud_run') {
+                        hasLiveBackend = true;
+                        backendPinRequired = !!cfg.pin_required;
+                        const estEl = document.getElementById('scanModalEstDuration');
+                        if (estEl) {
+                            estEl.textContent = '~5 seconds (Live Cloud Run)';
+                            estEl.className = 'text-emerald-400 font-bold';
+                        }
+                    }
+                }
+            } catch (e) {
+                // Static hosting (GitHub Pages) - keep default webhook fallback
+            }
+        }
 
         function getWebhookUrl() {
             return (localStorage.getItem('oddshub_apps_script_url') || DEFAULT_APPS_SCRIPT_URL).trim();
         }
 
         function promptTriggerScan() {
+            if (hasLiveBackend) {
+                document.getElementById('scanModal').classList.remove('hidden');
+                return;
+            }
             const url = getWebhookUrl();
             if (!url) {
                 openSettingsModal();
@@ -2613,6 +2655,12 @@ function setLiqFilter(val) {
             if (urlInput) {
                 localStorage.setItem('oddshub_apps_script_url', urlInput);
             }
+            const pinInp = document.getElementById('refreshPinInput');
+            if (pinInp) {
+                const pinVal = pinInp.value.trim();
+                if (pinVal) localStorage.setItem('oddshub_refresh_pin', pinVal);
+                else localStorage.removeItem('oddshub_refresh_pin');
+            }
             closeSettingsModal();
             promptTriggerScan();
         }
@@ -2620,9 +2668,6 @@ function setLiqFilter(val) {
         let scanCountdownTimer = null;
 
         async function startCloudScan() {
-            const url = getWebhookUrl();
-            if (!url) return;
-
             closeScanModal();
 
             const banner = document.getElementById('scanStatusBanner');
@@ -2630,6 +2675,100 @@ function setLiqFilter(val) {
             const sub = document.getElementById('scanStatusSub');
             const countdown = document.getElementById('scanCountdown');
             const spinner = document.getElementById('scanSpinner');
+
+            if (hasLiveBackend) {
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                title.textContent = 'Live Cloud Run Refresh...';
+                title.className = 'font-bold text-amber-300 text-[11px]';
+                sub.textContent = 'Fetching DraftKings, FanDuel, BetMGM & Novig directly';
+                countdown.textContent = '0s';
+                if (spinner) spinner.classList.remove('hidden');
+
+                let elapsed = 0;
+                if (scanCountdownTimer) clearInterval(scanCountdownTimer);
+                scanCountdownTimer = setInterval(() => {
+                    elapsed++;
+                    countdown.textContent = `${elapsed}s`;
+                }, 1000);
+
+                try {
+                    const pin = (localStorage.getItem('oddshub_refresh_pin') || '').trim();
+                    const headers = { 'Content-Type': 'application/json' };
+                    if (pin) headers['X-Refresh-Pin'] = pin;
+
+                    const res = await fetch('./api/refresh', {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify(pin ? { pin } : {})
+                    });
+
+                    clearInterval(scanCountdownTimer);
+                    scanCountdownTimer = null;
+
+                    if (res.status === 401) {
+                        banner.classList.add('hidden');
+                        banner.classList.remove('flex');
+                        openSettingsModal();
+                        const pinEl = document.getElementById('refreshPinInput');
+                        if (pinEl) {
+                            pinEl.focus();
+                            pinEl.classList.add('ring-2', 'ring-amber-500');
+                            setTimeout(() => pinEl.classList.remove('ring-2', 'ring-amber-500'), 3000);
+                        }
+                        alert('A Refresh PIN is required to trigger a live scan. Enter your PIN in Settings and try again.');
+                        return;
+                    }
+
+                    const json = await res.json();
+                    if (!res.ok || !json.ok) {
+                        throw new Error(json.error || `HTTP ${res.status}`);
+                    }
+
+                    if (json.data && json.data.matchups) {
+                        appData = json.data;
+                        try { localStorage.setItem('oddshub_cached_data', JSON.stringify(json.data)); } catch (e) {}
+                        updateSportPills();
+                        renderAll();
+                    } else {
+                        await refreshData();
+                    }
+
+                    const durText = json.cached ? 'Cached (<10s)' : `${json.duration_sec || elapsed}s`;
+                    countdown.textContent = `✓ ${durText}`;
+                    title.textContent = 'Live Refresh Complete!';
+                    title.className = 'font-bold text-emerald-400 text-[11px]';
+                    sub.textContent = 'Fresh sportsbook & Novig lines loaded';
+                    if (spinner) spinner.classList.add('hidden');
+
+                    if (navigator.vibrate) {
+                        try { navigator.vibrate([40, 60, 80]); } catch (e) {}
+                    }
+
+                    setTimeout(() => {
+                        banner.classList.add('hidden');
+                        banner.classList.remove('flex');
+                    }, 3500);
+                } catch (err) {
+                    if (scanCountdownTimer) {
+                        clearInterval(scanCountdownTimer);
+                        scanCountdownTimer = null;
+                    }
+                    countdown.textContent = '✕ Error';
+                    title.textContent = 'Live Refresh Failed';
+                    title.className = 'font-bold text-rose-400 text-[11px]';
+                    sub.textContent = String(err.message || err);
+                    if (spinner) spinner.classList.add('hidden');
+                    setTimeout(() => {
+                        banner.classList.add('hidden');
+                        banner.classList.remove('flex');
+                    }, 5000);
+                }
+                return;
+            }
+
+            const url = getWebhookUrl();
+            if (!url) return;
 
             banner.classList.remove('hidden');
             banner.classList.add('flex');
@@ -2721,7 +2860,8 @@ function setLiqFilter(val) {
             calculateFreeBet();
             updatePayoutEstimate();
 
-            // 2. Fetch fresh live lines from ./mobile_data.json in background
+            // 2. Detect live Cloud Run backend and fetch fresh live lines in background
+            detectLiveBackend();
             await refreshData();
         });
     </script>
