@@ -861,7 +861,7 @@ def find_novig_quote(home_team, away_team, market_key, outcome_name, point, dept
                 
     return None, ""
 
-def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_links_map=None, output_path="mobile_data.json"):
+def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_links_map=None, output_path="mobile_data.json", existing_props=None):
     """Exports lightweight JSON bundle for mobile web app and returns the dict."""
     links_map = links_map or {}
     prop_links_map = prop_links_map or {}
@@ -1425,6 +1425,8 @@ def export_mobile_data(odds_data_with_liq, props_data, links_map=None, prop_link
                     "discrepancy": disc_note,
                     "all_lines": lines_by_book
                 })
+        elif existing_props:
+            props_list = existing_props
 
         all_sport_labels = set(m["sport_label"] for m in matchups_list) | set(o["sport_label"] for o in outrights_list)
         output = {
@@ -1520,7 +1522,7 @@ def _write_sheets_tabs(sheet, settings_sheet, data_sheet, depth_sheet, depth_dat
         print(f"Warning: Background Google Sheets write failed: {e}")
 
 
-def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile_data.json"):
+def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile_data.json", skip_props=False, existing_props=None):
     print(f"[{get_eastern_now().strftime('%I:%M:%S %p ET')}] Connecting to Google Sheets...")
     sheet = get_google_sheet()
 
@@ -1668,10 +1670,11 @@ def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile
 
         print(f"Synthesized {synthesized_count} missing Novig rows directly from Novig GraphQL depth.")
 
-    # 3. Fetch Player Props if enabled
+    # 3. Fetch Player Props if enabled (and not skipped for lines-only refreshes)
+    effective_fetch_props = False if skip_props else fetch_props
     props_data = []
     prop_links_map = {}
-    if fetch_props:
+    if effective_fetch_props:
         allowed_prop_sports = []
         for label, sport_code, _ in PROPS_SPORT_CONFIG:
             if settings.get(label) is True:
@@ -1684,6 +1687,14 @@ def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile
         if write_sheets and not write_sheets_async:
             update_status(settings_sheet, "Refreshing player props...")
         props_data, prop_links_map = fetch_player_props(api_key, events_by_sport, bookmakers, odds_format, props_horizon, allowed_prop_sports)
+    elif skip_props:
+        print("Skipping player props (lines-only refresh); preserving existing props.")
+        if existing_props is None and output_path and os.path.exists(output_path):
+            try:
+                with open(output_path, "r", encoding="utf-8") as ef:
+                    existing_props = json.load(ef).get("props", [])
+            except Exception:
+                existing_props = None
 
     # Export mobile-ready JSON bundle immediately so API callers get fresh lines fast
     output = export_mobile_data(
@@ -1692,18 +1703,19 @@ def run_refresh(write_sheets=True, write_sheets_async=False, output_path="mobile
         links_map,
         prop_links_map,
         output_path=output_path,
+        existing_props=existing_props,
     )
 
     if write_sheets:
         if write_sheets_async:
             t = threading.Thread(
                 target=_write_sheets_tabs,
-                args=(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, fetch_props, props_data),
+                args=(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, effective_fetch_props, props_data),
                 daemon=True,
             )
             t.start()
         else:
-            _write_sheets_tabs(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, fetch_props, props_data)
+            _write_sheets_tabs(sheet, settings_sheet, data_sheet, depth_sheet, depth_data, odds_data, odds_data_with_liquidity, effective_fetch_props, props_data)
 
     print(f"[{get_eastern_now().strftime('%I:%M:%S %p ET')}] Done!")
     return output
@@ -1713,12 +1725,14 @@ def main():
     parser = argparse.ArgumentParser(description="Refresh sportsbook & Novig odds")
     parser.add_argument("--fast", action="store_true", help="Write mobile_data.json immediately and update Google Sheets asynchronously")
     parser.add_argument("--no-sheets", action="store_true", help="Skip writing back to Google Sheets tabs")
+    parser.add_argument("--skip-props", action="store_true", help="Skip player props fetch (lines-only refresh; preserves existing props)")
     parser.add_argument("--output", default="mobile_data.json", help="Output path for mobile_data.json")
     args = parser.parse_args()
     run_refresh(
         write_sheets=not args.no_sheets,
         write_sheets_async=args.fast,
         output_path=args.output,
+        skip_props=args.skip_props,
     )
 
 

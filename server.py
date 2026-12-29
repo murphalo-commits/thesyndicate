@@ -88,12 +88,14 @@ def api_data():
 def api_refresh():
     global LATEST_DATA, LAST_REFRESH_TS
 
+    body = request.get_json(silent=True) or {}
+    if not isinstance(body, dict):
+        body = {}
+
     if REFRESH_PIN:
         provided = (request.headers.get("X-Refresh-Pin") or "").strip()
         if not provided:
-            body = request.get_json(silent=True) or {}
-            if isinstance(body, dict):
-                provided = str(body.get("pin", "")).strip()
+            provided = str(body.get("pin", "")).strip()
         if provided != REFRESH_PIN:
             return jsonify({
                 "ok": False,
@@ -101,12 +103,17 @@ def api_refresh():
                 "pin_required": True,
             }), 401
 
+    skip_props = bool(body.get("skip_props", False)) or (
+        request.args.get("skip_props", "").lower() in ("1", "true", "yes")
+    )
+
     with REFRESH_LOCK:
         now = time.time()
         if LAST_REFRESH_TS > 0 and (now - LAST_REFRESH_TS) < REFRESH_COOLDOWN_SEC and LATEST_DATA.get("matchups"):
             resp = jsonify({
                 "ok": True,
                 "cached": True,
+                "skip_props": skip_props,
                 "duration_sec": 0.0,
                 "data": LATEST_DATA,
             })
@@ -119,6 +126,8 @@ def api_refresh():
                 write_sheets=True,
                 write_sheets_async=True,
                 output_path=DATA_PATH,
+                skip_props=skip_props,
+                existing_props=LATEST_DATA.get("props", []),
             )
             if isinstance(fresh, dict) and "matchups" in fresh:
                 LATEST_DATA = fresh
@@ -127,6 +136,7 @@ def api_refresh():
             resp = jsonify({
                 "ok": True,
                 "cached": False,
+                "skip_props": skip_props,
                 "duration_sec": elapsed,
                 "data": LATEST_DATA,
             })
